@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MERIDIAN | Planning Ideas</title>
-<meta name="description" content="Planning strategies and portfolio tools worth researching, matched to client situations.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<title>MERIDIAN | Planning ideas</title>
+<meta name="description" content="Planning strategies plus Freedom and Capital Group models, matched to client criteria.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217clean">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
@@ -15,51 +15,214 @@
 .calc output{font-weight:650;color:var(--ink)}
 .calc .big{font-size:28px;font-weight:700;color:var(--gold)}
 @media(max-width:800px){.calc{grid-template-columns:1fr}}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.crit h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 8px}
+.crit .pill{min-height:36px;padding:6px 12px;font-size:13.5px}
+.subh{margin:22px 0 12px;font-size:18px}
+.fitlist{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.fitlist{grid-template-columns:1fr}}
+.provcol{display:grid;gap:12px}
+.provh{font-size:14px;color:var(--dim);margin:0}
+.mcard2{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px}
+.mcard2.top{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.mcard2 h3{font-size:17px;margin:0}
+.mcard2 p{margin:0;font-size:14.5px;color:var(--dim)}
+.mcard2 .meta{font-size:13px;color:var(--faint)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prov{font-size:12px;font-weight:650;color:var(--chart)}
+.best{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:3px 10px}
+.fits{display:flex;flex-wrap:wrap;gap:6px}
+.fit{font-size:12.5px;background:color-mix(in srgb,var(--up) 12%,transparent);color:var(--up);border-radius:999px;padding:3px 9px;font-weight:600}
+.lines b{font-size:13px}
+.lines ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.lines li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:4px}
+.lines small{color:var(--faint);white-space:nowrap;flex:none}
+.lines li span{min-width:0}
+.outlist{margin-top:14px;font-size:14px;color:var(--dim)}
+.outlist summary{cursor:pointer;font-weight:600}
+.outlist ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+
 </style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/meridian.js?v=20261217clean"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
 M.nav('innovation');
 await M.load();
-const app=$('app'),AC='#22d3ee';
+const app=$('app');
 
-/* [title, type, text, links, situations] */
+/* ---------- criteria (grouped) ---------- */
+const GROUPS=[
+ ['Goal',[['growth','Long-term growth'],['gi','Growth and income'],['income','Income'],['preserve','Preserve capital'],['retinc','Retirement income']]],
+ ['Risk tolerance',[['cons','Conservative'],['mod','Moderate'],['aggr','Aggressive']]],
+ ['Account size',[['s5','Under $25k'],['s25','$25k to $300k'],['s300','$300k to $2M'],['s2m','$2M or more']]],
+ ['Taxes and account type',[['taxable','Large taxable account'],['highinc','High income, high bracket'],['qualified','IRA or retirement account'],['lowyear','Low-income year']]],
+ ['Preferences',[['lowcost','Keep costs low'],['etf','Prefers ETFs'],['values','Values-based investing'],['sma','Wants separate managers (SMAs)'],['active','Wants active management']]],
+ ['Life situation',[['retire','Nearing or in retirement'],['concentrated','Concentrated stock position'],['charity','Gives to charity'],['kids','Saving for education'],['protect','Wants downside protection']]]];
+const LABEL=Object.fromEntries(GROUPS.flatMap(g=>g[1]));
+const GROUP_OF=Object.fromEntries(GROUPS.flatMap(([g,l])=>l.map(([k])=>[k,g])));
+
+/* [title, type, text, links, criteria] */
 const STRAT=[
- ['Tax overlay','Established strategy','Coordinate tax-loss harvesting, gain budgets and asset location across accounts. Weigh wash sales, tracking error, fees and the deferred tax liability it builds.',[['IRS capital gains','https://www.irs.gov/taxtopics/tc409']],['taxable','highinc']],
- ['Direct indexing','Portfolio tool','Own the individual stocks to customize exposure and possibly harvest losses. Compare costs, tracking error and transition taxes with an ETF.',[['SEC investor education','https://www.investor.gov/']],['taxable','concentrated','highinc']],
- ['Roth conversion planning','Planning strategy','Model several years of tax brackets, Medicare IRMAA, required distributions and estate goals; compare today’s marginal rate with the expected future one.',[['IRS IRAs','https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras']],['lowyear','retire']],
- ['Qualified charitable distributions','Planning strategy','Eligible IRA distributions sent directly to qualifying charities, and how they interact with required distributions. Check current limits and eligibility.',[['IRS','https://www.irs.gov/retirement-plans']],['charity','retire']],
- ['Interval funds and private credit','Product research','Study redemption limits, leverage, valuation methods, fees, suitability and how much the client may need in cash.',[['SEC investor education','https://www.investor.gov/']],['income']],
- ['Defined outcome ETFs','Product research','Study the buffer, cap, outcome period, options exposure and entry-date effects. Downside protection is limited.',[['SEC investor education','https://www.investor.gov/']],['protect','retire']],
+ ['Tax overlay','Established strategy','Coordinate tax-loss harvesting, gain budgets and asset location across accounts. Weigh wash sales, tracking error, fees and the deferred tax liability it builds.',[['IRS capital gains','https://www.irs.gov/taxtopics/tc409']],['taxable','highinc','sma','s300','s2m']],
+ ['Direct indexing','Portfolio tool','Own the individual stocks to customize exposure and possibly harvest losses. Compare costs, tracking error and transition taxes with an ETF.',[['SEC investor education','https://www.investor.gov/']],['taxable','concentrated','highinc','values','s300','s2m']],
+ ['Roth conversion planning','Planning strategy','Model several years of tax brackets, Medicare IRMAA, required distributions and estate goals; compare today’s marginal rate with the expected future one.',[['IRS IRAs','https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras']],['lowyear','retire','qualified']],
+ ['Qualified charitable distributions','Planning strategy','Eligible IRA distributions sent directly to qualifying charities, and how they interact with required distributions. Check current limits and eligibility.',[['IRS','https://www.irs.gov/retirement-plans']],['charity','retire','qualified']],
+ ['Donor-advised fund bunching','Planning strategy','Group several years of gifts into one year to itemize, and contribute appreciated shares instead of cash to avoid the gain.',[['IRS charitable contributions','https://www.irs.gov/charities-non-profits/charitable-organizations']],['charity','highinc','concentrated','taxable']],
+ ['Exchange funds and staged diversification','Product research','Ways to reduce a single-stock position over time: exchange funds, gain budgets, gifting and collars. Check lockups, fees and eligibility.',[['SEC investor education','https://www.investor.gov/']],['concentrated','s2m','protect']],
+ ['Interval funds and private credit','Product research','Study redemption limits, leverage, valuation methods, fees, suitability and how much the client may need in cash.',[['SEC investor education','https://www.investor.gov/']],['income','s300','s2m']],
+ ['Defined outcome ETFs','Product research','Study the buffer, cap, outcome period, options exposure and entry-date effects. Downside protection is limited.',[['SEC investor education','https://www.investor.gov/']],['protect','retire','etf','cons']],
+ ['Retirement income bucket plan','Planning strategy','Split assets into near-term cash, intermediate income and long-term growth so withdrawals do not force selling in a downturn.',[['Investor.gov retirement','https://www.investor.gov/additional-resources/retirement-toolkit']],['retinc','retire','income','protect']],
  ['529 to Roth planning','Client opportunity','Explore moving unused education savings for a beneficiary. Confirm every statutory condition and the state tax consequences.',[['IRS Publication 970','https://www.irs.gov/publications/p970']],['kids']],
- ['Asset location','Portfolio strategy','Place holdings across taxable, tax-deferred and Roth accounts by their tax treatment, withdrawal needs and the household allocation.',[['IRS','https://www.irs.gov/']],['taxable','retire','highinc']]];
-const SIT=[['lowyear','Business owner with a low-income year'],['highinc','High income, high bracket'],['taxable','Large taxable account'],['concentrated','Concentrated stock position'],['retire','Nearing or in retirement'],['charity','Gives to charity'],['kids','Saving for a child’s education'],['protect','Wants downside protection'],['income','Looking for income']];
-const MOT=['idea','markets','benefits','idea','economy','shield','idea','markets'];
+ ['Asset location','Portfolio strategy','Place holdings across taxable, tax-deferred and Roth accounts by their tax treatment, withdrawal needs and the household allocation.',[['IRS','https://www.irs.gov/']],['taxable','qualified','retire','highinc']]];
 
-const hero=M.heroMarkup({eyebrow:'Strategy discovery lab',title:'Planning ideas, matched to the client in front of you',
- lede:'Pick a client situation to see which strategies are worth researching, then test how much a small yearly tax drag costs over decades. These are research ideas, not recommendations.',
- chips:[M.chip(`${STRAT.length} strategies`,AC),M.chip('Confirm Raymond James approval before use')],cta:['#finder','Find a strategy ↓']});
+/* ---------- models ----------
+ risk 1 (most conservative) to 7 (most aggressive), from each model's objective name.
+ goal keys as in GROUPS; min in dollars (null = set by the platform). */
+const RJ='Raymond James Freedom (AMS)',CG='Capital Group';
+const FREEDOM=[
+ {id:'f-active',fam:'Freedom Active',prov:RJ,veh:'Mutual funds',min:25000,risk:[1,7],goals:['growth','gi','income','preserve'],tags:['active'],
+  text:'Multi-manager mutual fund portfolios screened by AMS Manager Research. Not tied to one fund family. Full spectrum of portfolios, built to maximize return at each level of risk.',lineup:'Full spectrum, conservative to aggressive'},
+ {id:'f-passive',fam:'Freedom Passive',prov:RJ,veh:'ETFs (index)',min:25000,risk:[1,7],goals:['growth','gi','income','preserve'],tags:['lowcost','etf','taxeff'],
+  text:'Low-cost, tax-efficient index ETFs with broad market exposure, using the same AMS allocation process. No stock-picking upside.',lineup:'Allocation lineup: confirm in AMS'},
+ {id:'f-ap',fam:'Freedom Active-Passive ETF',prov:RJ,veh:'Active and passive ETFs',min:25000,risk:[1,7],goals:['growth','gi','income','preserve'],tags:['etf','lowcost','active','taxeff'],
+  text:'A curated mix of active ETFs (where research can add value) and passive ETFs (low-cost core) in one account. Daily transparency and potential tax efficiency.',lineup:'Allocation lineup: confirm in AMS'},
+ {id:'f-hybrid',fam:'Freedom Hybrid',prov:RJ,veh:'Mutual funds and ETFs',min:25000,risk:[1,7],goals:['growth','gi','income','preserve'],tags:['active','etf','taxeff','lowcost'],
+  text:'Active mutual funds plus ETFs for a lower-cost route to active management, with fewer positions and greater tax efficiency.',lineup:'Seven core approaches, conservative to aggressive'},
+ {id:'f-focused',fam:'Freedom Focused',prov:RJ,veh:'Mutual funds',min:5000,risk:[2,6],goals:['growth','gi','income'],tags:['active'],
+  text:'The core Freedom process with a smaller minimum, for investors who can let assets grow over the long term.',
+  models:[['Conservative Balanced',2,['gi','income']],['Balanced',3,['gi']],['Equity Income',4,['income','gi']],['Balanced with Growth',4,['gi','growth']],['Growth',6,['growth']]]},
+ {id:'f-sust',fam:'Freedom Sustainable Investing',prov:RJ,veh:'Mutual funds',min:5000,risk:[1,4],goals:['gi','income','preserve'],tags:['values','active'],
+  text:'Aligns the portfolio with personal values. Suited to investors who can let assets grow; can also complement an existing portfolio.',
+  models:[['Conservative',1,['preserve','income']],['Conservative Balanced',2,['income','gi']],['Balanced',3,['gi']],['Balanced with Growth',4,['gi','growth']]]},
+ {id:'f-ris',fam:'Freedom Retirement Income Solution',prov:RJ,veh:'Mutual funds',min:25000,risk:[1,3],goals:['retinc','income'],tags:['active','retire'],
+  text:'Built for longevity risk and distribution needs. Keeps an equity sleeve for growth with fixed income sized to the stage of retirement.',
+  models:[['Conservative',1,['retinc','income']],['Conservative Balanced',2,['retinc','income']],['Balanced',3,['retinc','income']]]},
+ {id:'f-uma',fam:'Freedom UMA',prov:RJ,veh:'SMAs, mutual funds and ETFs',min:300000,risk:[1,7],goals:['growth','gi','income','preserve'],tags:['sma','active','taxeff','concentrated'],
+  text:'Several separately managed accounts and funds under one account number. AMS handles trading, with room to monitor tax impact and set reasonable trade restrictions. More managers at each higher minimum.',lineup:'Allocations by objective; diversification rises with each minimum tier'},
+ {id:'f-hnw',fam:'Freedom UMA High-Net-Worth',prov:RJ,veh:'SMAs, mutual funds and ETFs',min:2000000,risk:[1,6],goals:['growth','gi','income','preserve'],tags:['sma','active','taxeff','concentrated'],
+  text:'Fully diversified core and satellite portfolios mixing SMAs, mutual funds and ETFs, for high-net-worth households.',lineup:'Conservative to growth'}];
+
+/* Capital Group lineups, from the model names (risk inferred from the objective in the name) */
+const OBJ={'Preservation and Income':[1,['preserve','income']],'Tax-Exempt Preservation and Income':[1,['preserve','income']],'Conservative Income':[2,['income']],'Moderate Income':[2,['income']],
+ 'Retirement Income - Conservative':[2,['retinc','income']],'Retirement Income - Moderate':[3,['retinc','income']],'Retirement Income - Enhanced':[4,['retinc','income','gi']],
+ 'Conservative Income and Growth':[3,['income','gi']],'Conservative Growth and Income':[3,['gi']],'Moderate Growth and Income':[4,['gi']],'Growth and Income':[5,['gi','growth']],
+ 'Moderate Growth':[5,['growth']],'Growth':[6,['growth']],'Global Growth':[7,['growth']]};
+const cgFam=(id,fam,veh,tags,text,names)=>({id,fam,prov:CG,veh,min:null,tags,text,models:names.map(n=>{const tax=/^Tax-/.test(n),base=n.replace(/^Tax-Aware /,'');const [r,g]=OBJ[base]||OBJ[n];return[n,r,g,tax]})});
+const CORE=['Preservation and Income','Conservative Income','Conservative Income and Growth','Conservative Growth and Income','Moderate Growth and Income','Growth and Income','Moderate Growth','Growth','Global Growth'];
+const RET=['Retirement Income - Conservative','Retirement Income - Moderate','Retirement Income - Enhanced'];
+const TAX=['Tax-Exempt Preservation and Income','Tax-Aware Conservative Income','Tax-Aware Moderate Income','Tax-Aware Conservative Growth and Income','Tax-Aware Moderate Growth and Income','Tax-Aware Growth and Income','Tax-Aware Moderate Growth'];
+const CAPGROUP=[
+ cgFam('cg-mf','Capital Group mutual fund models (formerly American Funds)','Mutual funds',['active'],'Actively managed American Funds mutual funds, the original Capital Group model lineup. Strong fit for qualified accounts, where fund distributions are not taxed each year.',[...CORE,...RET]),
+ cgFam('cg-etf','Capital Group ETF models','Active ETFs',['active','etf','taxeff'],'Capital Group active ETFs, including a tax-aware lineup. ETF structure usually distributes fewer capital gains, which helps in taxable accounts.',[...CORE.filter(n=>n!=='Preservation and Income'),...TAX]),
+ cgFam('cg-ap','Capital Group Active-Passive models','Active funds and index ETFs',['active','etf','lowcost','taxeff'],'Pairs Capital Group active funds with low-cost index ETFs to bring total cost down while keeping an active core. Includes retirement income and tax-aware lineups.',[...CORE,...RET,...TAX])];
+CAPGROUP.forEach(f=>{f.risk=[Math.min(...f.models.map(m=>m[1])),Math.max(...f.models.map(m=>m[1]))];f.goals=[...new Set(f.models.flatMap(m=>m[2]))];if(f.models.some(m=>m[3]))f.tags.push('taxaware')});
+const MODELS=[...FREEDOM,...CAPGROUP];
+
+const RISK={cons:[1,3],mod:[3,5],aggr:[5,7]};
+const SIZE={s5:24999,s25:299999,s300:1999999,s2m:Infinity};
+const riskWord=r=>r<=2?'Conservative':r<=4?'Moderate':r<=5?'Moderate-aggressive':'Aggressive';
+
+/* score a single model line (name, risk, goals, taxAware) of a family against the picks */
+const fitLine=(f,[name,r,g,tax],pick)=>{let ok=true,why=[];
+ const goals=[...pick].filter(k=>GROUP_OF[k]==='Goal'),risks=[...pick].filter(k=>RISK[k]);
+ if(goals.length){const hit=goals.filter(k=>g.includes(k));if(!hit.length)ok=false;else why.push(...hit)}
+ if(risks.length){const hit=risks.filter(k=>r>=RISK[k][0]&&r<=RISK[k][1]);if(!hit.length)ok=false;else why.push(...hit)}
+ if((pick.has('taxable')||pick.has('highinc'))&&tax)why.push('taxable');
+ if(pick.has('qualified')&&tax)ok=false; /* tax-aware sleeves give little benefit inside an IRA */
+ if(pick.has('retire')&&g.includes('retinc'))why.push('retire');
+ if(pick.has('protect')&&r<=2)why.push('protect');
+ return ok?{name,r,why:[...new Set(why)],tax}:null};
+
+const scoreModel=(f,pick)=>{const why=new Set(),warn=[];let score=0;
+ /* account size is a hard check against the minimum */
+ const size=[...pick].filter(k=>SIZE[k]).map(k=>SIZE[k]);
+ if(size.length&&f.min!=null&&Math.max(...size)<f.min)return{out:true,reason:`Minimum is $${f.min.toLocaleString('en-US')}`};
+ if(size.length){score++;size.forEach(()=>{});[...pick].filter(k=>SIZE[k]&&(f.min==null||SIZE[k]>=f.min)).forEach(k=>why.add(k));if(f.min==null)warn.push('Minimum set by the platform; confirm at Raymond James')}
+ const goals=[...pick].filter(k=>GROUP_OF[k]==='Goal'),risks=[...pick].filter(k=>RISK[k]);
+ if(goals.length){const hit=goals.filter(k=>f.goals.includes(k));if(!hit.length)return{out:true,reason:'No model for this goal'};hit.forEach(k=>why.add(k));score+=hit.length}
+ if(risks.length){const hit=risks.filter(k=>f.risk[0]<=RISK[k][1]&&f.risk[1]>=RISK[k][0]);if(!hit.length)return{out:true,reason:'Outside this risk range'};hit.forEach(k=>why.add(k));score+=hit.length}
+ const T=new Set(f.tags);
+ const pref=[['lowcost','lowcost'],['etf','etf'],['values','values'],['sma','sma'],['active','active'],['concentrated','concentrated']];
+ pref.forEach(([k,t])=>{if(pick.has(k)){if(T.has(t)){why.add(k);score+=1.5}else score-=.5}});
+ if(pick.has('values')&&!T.has('values'))score-=1;
+ if(pick.has('sma')&&!T.has('sma'))score-=1;
+ ['taxable','highinc'].forEach(k=>{if(pick.has(k)){if(T.has('taxaware')){why.add(k);score+=2}else if(T.has('taxeff')){why.add(k);score+=1}}});
+ if(pick.has('qualified')&&!T.has('taxaware')&&!T.has('etf')){why.add('qualified');score+=.5}
+ if(pick.has('retire')&&f.goals.includes('retinc')){why.add('retire');score+=1.5}
+ if(pick.has('protect')&&f.risk[0]<=2){why.add('protect');score+=.5}
+ const lines=(f.models||[]).map(m=>fitLine(f,m,pick)).filter(Boolean);
+ if(f.models&&!lines.length)return{out:true,reason:'No model in the lineup matches every pick'};
+ return{out:false,score,why:[...why],warn,lines}};
+
+const hero=M.heroMarkup({eyebrow:'Strategy discovery lab',title:'Planning ideas and models, matched to the client in front of you',
+ lede:'Pick the client’s goal, risk tolerance, account size, tax picture and preferences. You will see the strategies worth researching and the Freedom and Capital Group models that could fit. For your own decision-making, not for clients.',
+ chips:[M.chip(`${STRAT.length} strategies`),M.chip(`${MODELS.length} model families`),M.chip('Confirm Raymond James approval before use')],cta:['#finder','Find a fit ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:AC,motif:'circuit',nodes:STRAT.map(s=>({key:s[0],label:s[0].replace(' planning','').replace('Qualified charitable distributions','QCDs').replace('Interval funds and private credit','Private credit'),d:0})),mood:.5});
+const art=M.hero(hero);
+{const sp=M.S('SP500');if(sp)art.ribbon({label:sp.label,series:sp,obs:M.win(sp)},'SP500','')}
 
 const W=el('div',{class:'wrap'});app.append(W);
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#finder','Strategy finder'],['#models','Model library'],['#drag','Tax drag'],['#tools','Research tools']].map(([h,t])=>el('a',{href:h,text:t}))));
 
-/* finder */
-let pick=new Set();
-const pills=el('div',{class:'pillrow',role:'group','aria-label':'Client situations'});
-const count=el('p',{class:'note',role:'status',style:'margin:12px 0 16px'});
-const box=el('div',{class:'cards'});
-const render=()=>{[...pills.children].forEach(b=>b.setAttribute('aria-pressed',String(pick.has(b.dataset.k))));
+/* ---------- finder ---------- */
+let pick=new Set(M.store.get('finderPick',[]));
+const groupsBox=el('div',{class:'crit'});
+const count=el('p',{class:'note',role:'status',style:'margin:14px 0 10px'});
+const modelBox=el('div',{class:'fitlist'}),stratBox=el('div',{class:'cards'});
+const clear=el('button',{type:'button',class:'btn small',text:'Clear all',onclick:()=>{pick.clear();render()}});
+const tag=(k,cls='')=>el('span',{class:'fit '+cls,text:LABEL[k]||k});
+const usdMin=v=>v==null?'Platform minimum':v>=1e6?`$${v/1e6}M minimum`:`$${(v/1e3).toLocaleString('en-US')}k minimum`;
+const modelCard=(f,res,rank)=>el('article',{class:'mcard2'+(rank===0?' top':'')},
+ el('div',{class:'mh'},el('span',{class:'prov',text:f.prov}),rank===0?el('span',{class:'best',text:'Top match'}):null),
+ el('h3',{text:f.fam}),
+ el('p',{class:'meta',text:`${f.veh} · ${usdMin(f.min)} · ${riskWord(f.risk[0])} to ${riskWord(f.risk[1]).toLowerCase()}`}),
+ el('p',{text:f.text}),
+ res&&res.why.length?el('div',{class:'fits'},res.why.map(k=>tag(k))):null,
+ res&&res.lines&&res.lines.length?el('div',{class:'lines'},el('b',{text:pick.size?'Models in this lineup that fit:':'Lineup:'}),el('ul',{},res.lines.map(l=>el('li',{},el('span',{text:l.name}),el('small',{text:riskWord(l.r)+(l.tax?' · tax-aware':'')}))))):f.lineup?el('p',{class:'note',text:'Lineup: '+f.lineup}):null,
+ res&&res.warn.length?el('p',{class:'note',text:res.warn.join(' ')}):null);
+const render=()=>{M.store.set('finderPick',[...pick]);
+ groupsBox.querySelectorAll('button.pill').forEach(b=>b.setAttribute('aria-pressed',String(pick.has(b.dataset.k))));
+ /* strategies */
  const list=STRAT.map((s,i)=>({s,i,score:s[4].filter(k=>pick.has(k)).length})).filter(x=>!pick.size||x.score).sort((a,b)=>b.score-a.score||a.i-b.i);
- count.textContent=pick.size?`${list.length} of ${STRAT.length} strategies fit ${pick.size===1?'this situation':'these situations'}, best matches first.`:'Showing every strategy. Select one or more situations to narrow the list.';
- M.infoCards(box,list.map(({s,i,score})=>({tag:s[1],title:s[0],text:s[2],links:s[3],motif:MOT[i],color:AC,status:pick.size?{label:score>1?`Fits ${score} situations`:'Fits this situation',kind:'supportive'}:null,
-  extra:el('p',{class:'note',text:'Fits: '+s[4].map(k=>SIT.find(x=>x[0]===k)[1].toLowerCase()).join(' · ')})})))};
-SIT.forEach(([k,t])=>pills.append(el('button',{type:'button',class:'pill','data-k':k,text:t,onclick:()=>{pick.has(k)?pick.delete(k):pick.add(k);render()}})));
-W.append(M.section('finder','Strategy finder','What fits this client?','Research ideas, not recommendations or firm-approved products. Confirm suitability, tax implications and Raymond James approval before client use.',pills,count,box));render();
+ M.infoCards(stratBox,list.map(({s,score})=>({tag:s[1],title:s[0],text:s[2],links:s[3],status:pick.size?{label:score>1?`Fits ${score} picks`:'Fits 1 pick',kind:'supportive'}:null,
+  extra:el('p',{class:'note',text:'Fits: '+s[4].map(k=>LABEL[k]).join(' · ')})})),{art:false});
+ if(!list.length)stratBox.replaceChildren(el('p',{class:'note',text:'No planning strategy is tagged for these picks. The models below may still fit.'}));
+ /* models */
+ const scored=MODELS.map(f=>({f,res:scoreModel(f,pick)}));
+ const fit=scored.filter(x=>!x.res.out).sort((a,b)=>b.res.score-a.res.score),out=scored.filter(x=>x.res.out);
+ count.textContent=pick.size?`${fit.length} of ${MODELS.length} model families and ${list.length} of ${STRAT.length} strategies fit your ${pick.size} pick${pick.size>1?'s':''}. Best matches first.`:'Showing everything. Pick criteria in any group to narrow and rank the results.';
+ const byProv=p=>fit.filter(x=>x.f.prov===p);
+ modelBox.replaceChildren(
+  ...[RJ,CG].map(p=>el('div',{class:'provcol'},el('h3',{class:'provh',text:p===RJ?'Freedom (Raymond James AMS)':'Capital Group'}),
+   ...(byProv(p).length?byProv(p).map((x,i)=>modelCard(x.f,x.res,pick.size&&x===fit[0]?0:pick.size&&i===0?0:-1)):[el('p',{class:'note',text:'None fit these picks.'})]))),
+  out.length&&pick.size?el('details',{class:'outlist'},el('summary',{text:`${out.length} model families ruled out`}),el('ul',{},out.map(x=>el('li',{},el('b',{text:x.f.fam}),' · '+x.res.reason)))):null)};
+GROUPS.forEach(([g,items])=>groupsBox.append(el('div',{class:'cg'},el('h4',{text:g}),el('div',{class:'pillrow',role:'group','aria-label':g},items.map(([k,t])=>el('button',{type:'button',class:'pill','data-k':k,text:t,onclick:()=>{
+ /* risk and size are one-of groups */
+ if(['Account size'].includes(g)&&!pick.has(k))items.forEach(([o])=>pick.delete(o));
+ pick.has(k)?pick.delete(k):pick.add(k);render()}}))))));
+W.append(M.section('finder','Strategy finder','What fits this client?',el('div',{style:'display:grid;gap:8px;justify-items:end'},el('p',{text:'For your own research and decision-making, not for clients. Confirm suitability, current lineups and Raymond James approval before use.'}),clear),
+ groupsBox,count,
+ el('h3',{class:'subh',text:'Models that could fit'}),modelBox,
+ el('h3',{class:'subh',text:'Planning strategies to research'}),stratBox));
+render();
+
+/* ---------- model library ---------- */
+const libBody=el('div');
+const libFilter=el('div',{class:'pillrow',role:'group','aria-label':'Provider'});let libProv='all';
+const drawLib=()=>{libFilter.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===libProv)));
+ const rows=MODELS.filter(f=>libProv==='all'||f.prov===libProv);
+ libBody.replaceChildren(M.table(rows.map(f=>[f.fam,f.veh,f.min==null?'Platform':('$'+f.min.toLocaleString('en-US')),`${riskWord(f.risk[0])} to ${riskWord(f.risk[1]).toLowerCase()}`,f.models?String(f.models.length):'—',
+   [f.tags.includes('taxaware')?'Tax-aware lineup':f.tags.includes('taxeff')?'Tax-efficient':'',f.tags.includes('lowcost')?'Lower cost':'',f.tags.includes('values')?'Values-based':'',f.tags.includes('sma')?'SMAs':''].filter(Boolean).join(', ')||'—']),['Model family','Vehicle','Minimum','Risk range','Models listed','Notes']),
+  el('div',{class:'cards',style:'margin-top:14px'},rows.map(f=>modelCard(f,{why:[],warn:[],lines:(f.models||[]).map(([name,r,g,tax])=>({name,r,tax}))},-1))))};
+[['all','All'],[RJ,'Freedom'],[CG,'Capital Group']].forEach(([p,t])=>libFilter.append(el('button',{type:'button',class:'pill','data-p':p,text:t,onclick:()=>{libProv=p;drawLib()}})));
+W.append(M.section('models','Model library','Freedom and Capital Group models','Every model family in one place. Freedom details come from the AMS Freedom Programs brochure; Capital Group lineups from capitalgroup.com (December 2026). Risk levels are read from each model’s objective name.',
+ libFilter,el('div',{style:'margin-top:12px'},libBody),
+ el('p',{class:'note',style:'margin-top:12px'},'Sources: ',M.ext('Capital Group model portfolios','https://www.capitalgroup.com/advisor/investments/model-portfolios/returns'),' · Raymond James, “The Freedom Programs” brochure (AMS). Fees, allocations and lineups change; confirm in the current fact sheets.')));
+drawLib();
 
 /* tax drag illustration */
 const amt=el('input',{type:'range',min:25000,max:1000000,step:25000,value:250000,id:'amt'}),ret=el('input',{type:'range',min:3,max:10,step:.5,value:7,id:'ret'}),drag=el('input',{type:'range',min:.25,max:2.5,step:.25,value:1,id:'drag'}),yrs=el('input',{type:'range',min:10,max:40,step:5,value:30,id:'yrs'});
@@ -82,8 +245,8 @@ W.append(M.section('drag','Why tax-aware investing matters','The cost of a small
 calc();
 
 /* tools */
-const TOOLS=[['Research lab','Compare ideas side by side','toolkit.html#lab'],['Stock screener','Screen for opportunities','toolkit.html#opportunity'],['Market leaders','Who is leading and lagging','toolkit.html#leaders'],['Stock tracker','Follow a watchlist','toolkit.html#stockTracker']];
-W.append(M.section('tools','Toolkit tools','Go deeper','These open in the Toolkit.',el('div',{class:'cards'},TOOLS.map(([t,p,u])=>el('a',{class:'card',href:u,style:'text-decoration:none'},el('div',{class:'body'},el('p',{class:'tag',text:'Tool'}),el('h3',{text:t+' →'}),el('p',{text:p})))))));
+const TOOLS=[['Company ideas','Thematic research candidates','tools.html#gallery'],['Stock tracker','Follow companies over time','tools.html#universe'],['Portfolio snapshot','Weights, income and concentration','tools.html#portfolio'],['Outlooks','Compare independent market views','tools.html#outlooks']];
+W.append(M.section('tools','Research tools','Go deeper','These open on the Research tools page.',el('div',{class:'cards'},TOOLS.map(([t,p,u])=>el('a',{class:'card',href:u,style:'text-decoration:none'},el('div',{class:'body'},el('p',{class:'tag',text:'Tool'}),el('h3',{text:t+' →'}),el('p',{text:p})))))));
 
 W.append(M.studyPanel([['Tax-loss harvesting','https://www.investor.gov/'],['Direct indexing','https://www.investor.gov/'],['Roth conversions','https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras',true],['Defined outcome ETFs','https://www.investor.gov/']],'innovation'));
 M.footer(['Strategies are research ideas, not recommendations or firm-approved products. Confirm suitability, tax implications and Raymond James approval before client use.']);
