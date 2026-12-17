@@ -77,6 +77,33 @@
 .deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:var(--r);padding:14px 16px}
 .deptlink:hover{border-color:var(--c)}.deptlink span{color:var(--dim);font-size:14px}
 .skeleton{min-height:60vh;display:grid;place-items:center;color:var(--dim)}
+.plain{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.qa{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px;align-content:start;box-shadow:var(--shadow)}
+.qa .q{font:600 16px/1.3 "Red Hat Display",system-ui;color:var(--accent)}.qa .a{font-size:15px;line-height:1.5}
+.srcnote{font-size:13px;color:var(--faint);margin-top:10px}
+.asks{display:grid;gap:12px}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 22px}
+.ask h3{grid-column:1/-1;font-size:18px;line-height:1.3}.ask h3 a{color:inherit}
+.ask .what{color:var(--dim);font-size:15px}.ask .src{grid-column:1/-1}
+.ask .cq{font-style:italic;font-size:15px;margin-bottom:6px}.ask .sayit{background:var(--panel2);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.5}
+.ask .avoid{font-size:13.5px;color:var(--warn);margin-top:6px}.ask .lbl{font-size:12px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+@media(max-width:800px){.ask{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.nitem{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--chart);border-radius:var(--r);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.nitem .area{font-size:12px;font-weight:700;color:var(--chart);text-transform:uppercase;letter-spacing:.04em}.nitem h3{font-size:16px;line-height:1.3}.nitem p{font-size:14.5px;color:var(--dim)}.nitem .eff{font-size:13px;color:var(--ink)}
+.keynums{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 16px}
+.keynums summary{cursor:pointer;padding:14px 0;font-weight:650}.keynums[open] summary{border-bottom:1px solid var(--line)}
+.keynums table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 12px}.keynums td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.keynums td:first-child{color:var(--dim);width:45%}.keynums tr.h td{font-weight:700;color:var(--ink);padding-top:14px;border-bottom:0}
+.official{margin-top:14px}.official ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.official li{font-size:14.5px}.official li span{color:var(--faint);font-size:13px}
+.train{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:start}
+@media(max-width:900px){.train{grid-template-columns:1fr}}
+.routine{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.routine h3,.coach h3{font-size:17px;margin-bottom:8px}.routine ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.routine label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px;cursor:pointer}.routine input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.routine small{display:block;color:var(--faint);font-size:13px}.routine .prog{font-size:13.5px;color:var(--dim);margin-top:10px}
+.coach{display:grid;gap:12px}.coach>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.coach .tag{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}.coach p{font-size:15px;line-height:1.5}
+.coach details{margin-top:8px}.coach summary{cursor:pointer;color:var(--chart);font-weight:600;font-size:14.5px}
 #notice{background:none;border:0;max-width:1240px;margin:14px auto 0;padding:0 var(--g)}#notice p{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14.5px}
 </style>
 </head>
@@ -107,6 +134,11 @@
    <div id="sowhatBody"></div>
   </section>
 
+  <section class="block" id="plainSec" aria-labelledby="plainH">
+   <div class="sechead"><div><p class="eyebrow">Say it plainly</p><h2 id="plainH">What to tell clients about the market today</h2></div><p>Plain-English answers to the questions you will hear most. Read one out loud before your first call.</p></div>
+   <div class="plain" id="plain"></div><p class="srcnote" id="plainNote"></p>
+  </section>
+
   <section class="block" id="markets" aria-labelledby="mktH">
    <div class="sechead"><div><p class="eyebrow">Market pulse</p><h2 id="mktH">Where things closed</h2></div><p id="asof"></p></div>
    <div class="tiles" id="tiles"></div>
@@ -121,6 +153,11 @@
   <section class="block" id="talk" aria-labelledby="talkH">
    <div class="sechead"><div><p class="eyebrow">For client conversations</p><h2 id="talkH">Talking points for today</h2></div><p>Copy any point to your notes before a meeting.</p></div>
    <div class="talk"><div class="feature" id="feature"></div><div class="points" id="points"></div></div>
+  </section>
+
+  <section class="block" id="asksSec" aria-labelledby="asksH">
+   <div class="sechead"><div><p class="eyebrow">In the news</p><h2 id="asksH">Headlines clients will ask about</h2></div><p>What happened, the question you will get, and a professional way to answer it.</p></div>
+   <div class="asks" id="asks"></div><p class="srcnote" id="asksNote"></p>
   </section>
 
   <section class="block" id="storiesSec" aria-labelledby="storyH">
@@ -141,6 +178,13 @@
    <div class="stats" id="stats"></div>
   </section>
 
+  <section class="block" id="newSec" aria-labelledby="newH">
+   <div class="sechead"><div><p class="eyebrow">For you, not clients</p><h2 id="newH">What’s new in the finance world</h2></div><p>New limits, rules and policy changes worth knowing before they come up.</p></div>
+   <div class="news" id="news"></div>
+   <details class="keynums" id="keynums"><summary>2027 key numbers cheat sheet</summary><div id="keyBody"></div></details>
+   <div class="panel official" id="official" hidden><h3>Latest official releases</h3><p class="note">Straight from the Fed, SEC, Labor Department and BEA feeds.</p><ul id="offList"></ul></div>
+  </section>
+
   <section class="block" id="weekSec" aria-labelledby="weekH">
    <div class="sechead"><div><p class="eyebrow">Plan ahead</p><h2 id="weekH">The week ahead</h2></div></div>
    <div class="week" id="week"></div>
@@ -148,6 +192,11 @@
 
   <section class="block" id="learnSec" aria-label="Concept of the day">
    <div class="learn"><svg viewBox="0 0 72 72" aria-hidden="true"><defs><radialGradient id="lg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#c9a7ff"/><stop offset="1" stop-color="#3b2a7a"/></radialGradient></defs><circle cx="36" cy="36" r="34" fill="#1b1846" stroke="#7c5cff66"/><circle cx="36" cy="33" r="14" fill="url(#lg)"/><path d="M30 50h12M31 55h10" stroke="#f5c76b" stroke-width="2.5" stroke-linecap="round"/><path d="M36 13v4M17 33h4M51 33h4M22 19l3 3M50 19l-3 3" stroke="#f5c76b" stroke-width="2" stroke-linecap="round"/></svg><div><h3 id="learnT"></h3><p id="learnB"></p></div></div>
+  </section>
+
+  <section class="block" id="trainSec" aria-labelledby="trainH">
+   <div class="sechead"><div><p class="eyebrow">Advisor in training</p><h2 id="trainH">Your 15-minute morning routine</h2></div><p>The habits that make a new advisor sound calm, current and prepared. Tick them off as you go.</p></div>
+   <div class="train"><div class="routine" id="routine"></div><div class="coach" id="coach"></div></div>
   </section>
 
   <section class="done" aria-label="Finished">
@@ -408,9 +457,61 @@ function render(B){
  const src=new Set(stories.map(s=>s.source).filter(Boolean));$('sources').textContent=(src.size?'Story sources: '+[...src].join(', ')+'. ':'')+(M?'Market and economic series: Federal Reserve Bank of St. Louis (FRED).':'');
 
  // reading time from the core sections
- const words=['quick','talk'].map(id=>$(id).innerText).join(' ').split(/\s+/).length+(leads.length?120:0);
+ const words=['quick','talk','plainSec'].map(id=>$(id).innerText).join(' ').split(/\s+/).length+(leads.length?120:0);
  $('readTime').lastChild.textContent='≈ '+Math.max(2,Math.round(words/220))+' min read';
  $('app').setAttribute('aria-busy','false');
+}
+
+
+/* ---------- advisor sections: plain English, headlines, what's new, training ---------- */
+let ADV=null,RES=null;
+const KEY27=[['Retirement accounts'],['401(k), 403(b), 457, TSP deferral','$25,500'],['Catch-up, age 50+','$8,500 (ages 60–63: $11,750)'],['IRA contribution','$7,500 + $1,100 catch-up at 50+'],['SIMPLE IRA','$17,500 + $4,000 catch-up'],['Roth IRA phase-out, single','$158,000–$173,000'],['Roth IRA phase-out, joint','$250,000–$260,000'],['Traditional IRA deduction phase-out (covered, single)','$83,000–$93,000'],['Traditional IRA deduction phase-out (covered, joint)','$133,000–$153,000'],
+ ['Health'],['HSA, self-only / family','$4,500 / $9,000 (+$1,000 at 55+)'],['HDHP minimum deductible','$1,750 self / $3,500 family'],['Medicare Part B premium','$209.40 a month'],['Medicare Part A deductible','$1,776'],
+ ['Social Security'],['Cost-of-living increase','3.6%'],['Taxable wage maximum','$192,300'],['Earnings test before full retirement age','$25,560 ($1 withheld per $2 over)'],['Earnings test, year you reach full retirement age','$67,920'],['Maximum benefit at full retirement age','$4,188 a month'],
+ ['Taxes, estate and gifts'],['Standard deduction','$16,600 single · $33,200 joint · $24,925 head of household'],['37% bracket starts','$661,375 single · $793,650 joint'],['Annual gift exclusion','$20,000 per recipient'],['Estate and gift exemption','$15.48 million per person'],['Child tax credit','$2,300 (up to $1,800 refundable)']];
+const KEY27SRC='Sources: IRS (Nov 2026 releases and Rev. Proc. 2026-35, 2026-24), SSA 2027 fact sheet, CMS via Milliman. Confirm figures before using them in a client document.';
+function autoPlain(){if(!M)return[];const out=[],sp=series('SP500'),cpi=series('CPIAUCSL'),ff=series('DFF'),un=series('UNRATE'),mt=series('MORTGAGE30US'),vx=series('VIXCLS');
+ if(sp?.obs?.length>6){const o=sp.obs,last=o.at(-1)[1],wk=o.at(-6)[1],q3=o.length>63?o.at(-64)[1]:null,ytd=q3?(last/q3-1)*100:null,w=(last/wk-1)*100;
+  out.push({q:'How is the market doing?',a:`The S&P 500 is ${w>=0?'up':'down'} ${Math.abs(w).toFixed(1)}% over the past week`+(ytd!=null?` and ${ytd>=0?'up':'down'} ${Math.abs(ytd).toFixed(1)}% over the past three months`:'')+`. `+(vx?(vx.obs.at(-1)[1]>22?'Markets are more nervous than usual, so expect bigger daily swings. That is normal from time to time and is why your plan keeps near-term money out of stocks.':'Day-to-day swings are fairly normal right now.'):'')})}
+ if(cpi&&ff)out.push({q:'What is happening with prices and interest rates?',a:`Prices are rising about ${cpi.obs.at(-1)[1].toFixed(1)}% a year, and the Fed's short-term rate is about ${ff.obs.at(-1)[1].toFixed(2)}%. `+(cpi.obs.at(-1)[1]>2.5?'Inflation is still above the Fed’s 2% goal, so rates are likely to stay elevated. That helps savers in cash and new bonds, and keeps borrowing expensive.':'Inflation is close to the Fed’s goal, which gives it room to ease over time.')});
+ if(un)out.push({q:'Is the economy OK?',a:`Unemployment is ${un.obs.at(-1)[1].toFixed(1)}%. `+(un.obs.at(-1)[1]<4.6?'Most people who want a job have one, which supports spending. Slowdowns can still happen, which is why the plan holds a cushion.':'The job market is softening, so we keep an eye on cash reserves and avoid taking more risk than the plan needs.')});
+ if(mt)out.push({q:'What about mortgage rates?',a:`The average 30-year fixed rate is about ${mt.obs.at(-1)[1].toFixed(2)}%. Budget at today’s rate and treat a future refinance as a bonus, not a plan.`});
+ return out}
+function renderAdvisor(){
+ const A=ADV,fresh=A&&A.date===todayNY,dayTxt=A?fmtDay(A.date,{weekday:'long',month:'short',day:'numeric'}):'';
+ // 1. plain English
+ const pl=$('plain');pl.replaceChildren();let items=(A?.plain||[]).filter(x=>x&&x.q&&x.a),note='';
+ if(fresh&&items.length)note=`Written for ${dayTxt}${A.updated?', '+A.updated:''}.`;
+ else{const auto=autoPlain();if(auto.length){items=auto;note='Written automatically from the latest official data'+(A?`, because today’s written version has not arrived yet (last one: ${dayTxt})`:'')+'.'}else if(items.length)note=`Written for ${dayTxt}. Today’s version has not arrived yet.`}
+ items.forEach(x=>pl.append(el('article',{class:'qa'},el('p',{class:'q',text:x.q}),el('p',{class:'a',text:x.a}),el('div',{class:'row'},copyBtn(x.a)))));
+ $('plainNote').textContent=note;if(!items.length)$('plainSec').hidden=true;
+ // 2. headlines
+ const as=$('asks');as.replaceChildren();const hs=(A?.headlines||[]).filter(h=>h&&h.title);
+ hs.forEach(h=>{const u=safeUrl(h.url);as.append(el('article',{class:'ask'},el('h3',{},u?el('a',{href:u,target:'_blank',rel:'noopener',text:h.title}):h.title),
+  el('div',{},el('p',{class:'lbl',text:'What happened'}),el('p',{class:'what',text:h.what||''})),
+  el('div',{},el('p',{class:'lbl',text:'What a client may ask'}),el('p',{class:'cq',text:h.ask||''}),el('p',{class:'lbl',text:'How to discuss it'}),el('p',{class:'sayit',text:h.say||''}),h.avoid?el('p',{class:'avoid',text:'Avoid: '+h.avoid}):null,el('div',{class:'row',style:'margin-top:8px'},copyBtn(`${h.title}\n\nClient may ask: ${h.ask||''}\nHow to discuss: ${h.say||''}`))),
+  h.source?el('p',{class:'src',text:'Source: '+h.source}):null))});
+ $('asksNote').textContent=hs.length?(fresh?`Picked for ${dayTxt}.`:`From ${dayTxt}. Today’s headlines have not arrived yet.`):'';
+ if(!hs.length)$('asksSec').hidden=true;
+ // 3. what's new
+ const nw=$('news');nw.replaceChildren();(A?.whatsnew||[]).filter(n=>n&&n.title).forEach(n=>{const u=safeUrl(n.url);nw.append(el('article',{class:'nitem'},el('span',{class:'area',text:n.area||'Update'}),el('h3',{text:n.title}),el('p',{text:n.detail||''}),n.effective?el('p',{class:'eff'},el('b',{text:'When: '}),n.effective):null,el('p',{class:'src'},'Source: ',u?el('a',{href:u,target:'_blank',rel:'noopener',text:n.source||'link'}):(n.source||''))))});
+ if(!nw.children.length)nw.hidden=true;
+ const kb=$('keyBody'),t=el('table');KEY27.forEach(r=>t.append(r.length===1?el('tr',{class:'h'},el('td',{colspan:'2',text:r[0]})):el('tr',{},el('td',{text:r[0]}),el('td',{text:r[1]}))));kb.replaceChildren(t,el('p',{class:'srcnote',text:KEY27SRC}));
+ const items2=(RES?.items||[]).filter(x=>x&&x.title&&safeUrl(x.url)).slice(0,8);
+ if(items2.length){$('official').hidden=false;$('offList').replaceChildren(...items2.map(x=>el('li',{},el('a',{href:x.url,target:'_blank',rel:'noopener',text:x.title}),' ',el('span',{text:`${x.source}${x.published?' · '+new Date(x.published).toLocaleDateString('en-US',{month:'short',day:'numeric'}):''}`}))))}
+ // 4. training
+ const steps=[['Read the 30-second version','2 min · know the three things everyone is talking about'],['Read one “Say it plainly” answer out loud','2 min · say it in your own words until it sounds natural'],['Pick one headline and rehearse “How to discuss it”','3 min · the client question is the one you will get today'],['Learn one item from “What’s new”','2 min · one rule or limit you could mention on a call'],['Do today’s drill and role-play','4 min · write your answer before you look at the model'],['Glance at the week ahead','1 min · know what could move markets before it happens']];
+ const key='meridianRoutine:'+todayNY;let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+ const prog=el('p',{class:'prog'});const upd=()=>{prog.textContent=done.length===steps.length?'All done. You are ready for today’s calls.':`${done.length} of ${steps.length} done today`};
+ const ol=el('ol');steps.forEach(([a,b],i)=>{const cb=el('input',{type:'checkbox'});cb.checked=done.includes(i);cb.addEventListener('change',()=>{done=cb.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}upd()});ol.append(el('li',{},el('label',{},cb,el('span',{},a,el('small',{text:b})))))});
+ upd();$('routine').replaceChildren(el('h3',{text:'Every morning'}),ol,prog);
+ const T=A?.training,co=$('coach');co.replaceChildren();
+ if(T){if(T.term?.t)co.append(el('div',{},el('span',{class:'tag',text:'Term to know'}),el('h3',{text:T.term.t}),el('p',{text:T.term.b||''})));
+  if(T.drill)co.append(el('div',{},el('span',{class:'tag',text:'Today’s drill'+(T.focus?' · '+T.focus:'')}),el('p',{text:T.drill}),T.model?el('details',{},el('summary',{text:'Show a model answer'}),el('p',{text:T.model})):null));
+  if(T.roleplay)co.append(el('div',{},el('span',{class:'tag',text:'Role-play'}),el('p',{text:T.roleplay})));
+  if(T.read?.title&&safeUrl(T.read.url))co.append(el('div',{},el('span',{class:'tag',text:'Five-minute read'}),el('p',{},el('a',{href:T.read.url,target:'_blank',rel:'noopener',text:T.read.title}))));
+  if(!fresh)co.append(el('p',{class:'srcnote',text:`Drill from ${dayTxt}.`}))}
+ else co.append(el('div',{},el('span',{class:'tag',text:'Today’s drill'}),el('p',{text:'Explain today’s biggest market move to a client in two sentences, without jargon. Then explain what, if anything, it changes in their plan.'})));
 }
 
 const TICK_ID=[[/s&p|500/i,'SP500'],[/dow/i,'DJIA'],[/nasdaq/i,'NASDAQCOM'],[/vix/i,'VIXCLS'],[/10.?y|10-year|treasury/i,'DGS10'],[/oil|crude|wti/i,'DCOILWTICO']];
@@ -462,7 +563,7 @@ if(localStorage.getItem('merlinBriefRead')===todayNY){$('readBtn').textContent='
 /* ---------- load ---------- */
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 heroArt();
-Promise.all([get('data/brief.json'),get('data/markets.json')]).then(([B,mk])=>{M=mk&&Array.isArray(mk.series)?mk:null;if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B)});
+Promise.all([get('data/brief.json'),get('data/markets.json'),get('data/advisor.json'),get('data/research.json')]).then(([B,mk,AD,RS])=>{M=mk&&Array.isArray(mk.series)?mk:null;ADV=AD&&typeof AD==='object'?AD:null;RES=RS;if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B);try{renderAdvisor()}catch(e){console.error(e)}});
 })();
 </script>
 <script>window.MERIDIAN&&MERIDIAN.nav('brief')</script>

@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-17",
+  "updated": "3:30 PM ET",
+  "mood": "A sharp rebound day after a rough two weeks",
+  "plain": [
+    {
+      "q": "What's going on in the market?",
+      "a": "Stocks had a tough start to December. The Dow briefly gave back all of its gains for the year, and the S&P 500 fell to its lowest close since April. Today they bounced hard, with technology leading. Swings like this are uncomfortable, but they are normal: in a typical year the S&P 500 has a sizable dip at some point, and it has still finished higher in roughly three out of four years."
+    },
+    {
+      "q": "Why are interest rates still going up?",
+      "a": "Prices are still rising faster than the Fed wants, at about 3.7% a year on the main measure. So the Fed raised its rate again on December 9, to 4 to 4.25%. Higher rates make borrowing more expensive, but they also mean cash and new bonds pay more than they have in years."
+    },
+    {
+      "q": "Is a recession coming?",
+      "a": "Nobody can time that, but the job market is still holding up. Unemployment is 4.0%, and fewer people filed for unemployment last week than economists expected. A slowdown is possible, which is why your plan holds bonds and cash for near-term needs instead of relying only on stocks."
+    },
+    {
+      "q": "Should we get out until things calm down?",
+      "a": "Days like today are why we don't. Some of the best days in the market come right after some of the worst, and missing them is costly. If the recent swings made you lose sleep, that is worth a conversation about your mix, not a reason to sell everything."
+    },
+    {
+      "q": "What about mortgage rates?",
+      "a": "The 30-year fixed rate is around 7.15%, still high by recent standards. If you are buying, budget at today's rate and treat any future refinance as a bonus, not a plan."
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Stocks rebound after the Dow dipped below where it started 2026",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+      "what": "After five straight losing days, the Nasdaq jumped about 4% and the S&P 500 about 3% on Thursday. Chip stocks led after reports of a large AI chip order for Nvidia.",
+      "ask": "“I saw the Dow was negative for the year. Should I be worried?”",
+      "say": "“It has been a choppy few weeks, and today shows how quickly that can turn. Your plan was built expecting years like this. Let’s look at whether your near-term cash needs are covered, because if they are, the long-term money can ride this out.”",
+      "avoid": "Predicting where the market ends the year, or calling the bottom."
+    },
+    {
+      "title": "The Fed raised rates again, and other central banks are following",
+      "source": "Global Banking & Finance",
+      "url": "https://www.globalbankingandfinance.com/take-five-2026s-last-act/",
+      "what": "The Fed raised its rate a quarter point on December 9. The European Central Bank raised its rate to 2.75% today, and Japan is expected to raise on Friday. Inflation is lower than its post-COVID peak but still above targets.",
+      "ask": "“Why is the Fed raising rates? I thought they were supposed to be cutting.”",
+      "say": "“Inflation has stayed above the Fed’s 2% goal, so they are leaning against it. For you, the upside is that cash, CDs and new bonds pay more. The trade-off is that borrowing costs stay high for a while.”",
+      "avoid": "Guessing the Fed's next move as if it were certain."
+    },
+    {
+      "title": "Nvidia, chip smuggling and the Commerce Secretary's Senate hearing",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+      "what": "Commerce Secretary Lutnick testified about Nvidia chips being smuggled into China. Nvidia rose about 12% today on reports of a roughly $17 billion chip order, but it is still far below its October high.",
+      "ask": "“Is the AI trade over? Do I own too much Nvidia?”",
+      "say": "“AI stocks have been the market’s biggest winners and its biggest swingers. Rather than guess on one company, let’s check how much of your total portfolio sits in the largest tech names, including inside your funds, and make sure it fits your risk level.”",
+      "avoid": "Recommending a single stock in conversation."
+    },
+    {
+      "title": "Oil and gold are climbing again",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+      "what": "Oil rose to about $80 a barrel after attacks on tankers in the Middle East. Gold rose about 2.5% to around $3,730 an ounce.",
+      "ask": "“Should I buy gold?”",
+      "say": "“Gold can help when people are nervous, but it pays no income and can sit flat for years. If you want a hedge, we would size it as a small slice, not a bet.”",
+      "avoid": "Treating a short-term price move as a reason to change the plan."
+    },
+    {
+      "title": "Robinhood applies to become a national bank",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+      "what": "The trading app applied for a national bank charter, which would let it offer more banking products directly.",
+      "ask": "“My kids use Robinhood. Why do I need an advisor?”",
+      "say": "“Apps are great for placing trades. What we do is the plan around the trades: taxes, retirement income, insurance, estate planning and keeping you on track when markets get loud, like this month.”",
+      "avoid": "Criticizing a competitor or a client's family member."
+    }
+  ],
+  "whatsnew": [
+    {
+      "area": "Retirement",
+      "title": "2027 401(k) limit rises to $25,500",
+      "detail": "Catch-up for 50 and older rises to $8,500, and the ages 60–63 catch-up is $11,750. The IRA limit stays $7,500, with a $1,100 catch-up. Roth IRA phase-outs rise to $158,000–$173,000 (single) and $250,000–$260,000 (joint).",
+      "effective": "January 1, 2027",
+      "source": "IRS",
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+    },
+    {
+      "area": "Social Security",
+      "title": "3.6% cost-of-living raise for 2027",
+      "detail": "The largest increase in five years. The taxable wage maximum rises to $192,300, and the earnings test limit before full retirement age is $25,560.",
+      "effective": "January 2027 payments",
+      "source": "SSA",
+      "url": "https://www.ssa.gov/cola/factsheets/2027.html"
+    },
+    {
+      "area": "Medicare",
+      "title": "Part B premium rises to $209.40 a month",
+      "detail": "Up from $202.90 in 2026. The Part A hospital deductible rises to $1,776. Clients will see the premium taken out of their Social Security check, which eats part of the COLA.",
+      "effective": "January 2027",
+      "source": "Milliman summary of CMS",
+      "url": "https://www.milliman.com/en/insight/2027-health-plan-limits-aca-medicare-premiums-deductibles"
+    },
+    {
+      "area": "Estate and gifts",
+      "title": "Estate exemption $15.48 million, annual gift exclusion $20,000",
+      "detail": "Married couples can shield $30.96 million. The annual exclusion rises from $19,000 to $20,000 per recipient.",
+      "effective": "Gifts and deaths in 2027",
+      "source": "IRS",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+    },
+    {
+      "area": "Taxes",
+      "title": "2027 standard deduction is $33,200 for couples",
+      "detail": "$16,600 for single filers and $24,925 for heads of household. The 37% bracket starts above $661,375 (single) and $793,650 (joint).",
+      "effective": "Tax year 2027",
+      "source": "IRS",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+    },
+    {
+      "area": "Health savings",
+      "title": "HSA limits: $4,500 self-only, $9,000 family",
+      "detail": "The age-55 catch-up stays $1,000. A high-deductible plan needs a deductible of at least $1,750 (self) or $3,500 (family).",
+      "effective": "2027",
+      "source": "Journal of Accountancy",
+      "url": "https://www.journalofaccountancy.com/news/2026/jun/hsa-inflation-adjusted-maximum-contribution-amounts-for-2027-announced.html"
+    },
+    {
+      "area": "Banking rules",
+      "title": "Fed proposes updating 20+ dollar thresholds in bank rules",
+      "detail": "The Fed is asking for comment on raising fixed-dollar thresholds that have not kept up with the economy. Worth watching if you work with business owners who bank with community banks.",
+      "effective": "Proposal, open for comment",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+    }
+  ],
+  "training": {
+    "focus": "Explaining a rate hike to a retiree",
+    "term": {
+      "t": "Sequence of returns risk",
+      "b": "The danger that a big market drop arrives just as someone starts withdrawing money. Losses early in retirement hurt more than the same losses later, because you are selling shares while they are down. This is why retirees keep one to two years of spending in cash or short bonds."
+    },
+    "drill": "In two sentences, explain to a 70-year-old why the Fed raising rates can be good news for them.",
+    "model": "“When the Fed raises rates, the cash and short-term bonds in your account start paying more, which helps your income. It can make stocks bumpy for a while, which is why we keep your next couple of years of spending out of the stock market.”",
+    "roleplay": "A client calls: “The Dow is negative for the year and I’m 64. Should I delay retirement?” Practice: acknowledge the worry, ask what their spending plan looks like, then walk through how their cash and bond bucket covers the next two years.",
+    "read": {
+      "title": "IRS: 2027 retirement plan limits",
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+    }
+  }
+}
