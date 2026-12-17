@@ -120,6 +120,16 @@ const CAPGROUP=[
  cgFam('cg-etf','Capital Group ETF models','Active ETFs',['active','etf','taxeff'],'Capital Group active ETFs, including a tax-aware lineup. ETF structure usually distributes fewer capital gains, which helps in taxable accounts.',[...CORE.filter(n=>n!=='Preservation and Income'),...TAX]),
  cgFam('cg-ap','Capital Group Active-Passive models','Active funds and index ETFs',['active','etf','lowcost','taxeff'],'Pairs Capital Group active funds with low-cost index ETFs to bring total cost down while keeping an active core. Includes retirement income and tax-aware lineups.',[...CORE,...RET,...TAX])];
 CAPGROUP.forEach(f=>{f.risk=[Math.min(...f.models.map(m=>m[1])),Math.max(...f.models.map(m=>m[1]))];f.goals=[...new Set(f.models.flatMap(m=>m[2]))];if(f.models.some(m=>m[3]))f.tags.push('taxaware')});
+/* Capital Group strategies in the Raymond James Consulting Services (RJCS) program, from the RJCS Investment Discipline List (IMAC 12/2026).
+   [name, risk, goals, taxAware, minimum]. Equity models default to the $100k program minimum unless a lower one is listed. */
+const RJCS=[['Global Equity (model)',6,['growth'],false,100000],['Global Growth (model)',7,['growth'],false,100000],['International Equity (model)',6,['growth'],false,100000],
+ ['International Growth (model)',7,['growth'],false,100000],['U.S. Core (model)',5,['growth'],false,100000],['U.S. Equity (model)',6,['growth'],false,100000],['U.S. Growth (model)',7,['growth'],false,100000],
+ ['U.S. Income and Growth (model)',5,['gi','income'],false,70000],['World Dividend Growers (model)',5,['gi','income'],false,70000],
+ ['Core Bond (SMA)',2,['income','preserve'],false,200000],['Short Municipal (SMA)',1,['preserve','income'],true,250000],
+ ['Intermediate Municipal (SMA)',2,['income','preserve'],true,250000],['Long Municipal (SMA)',3,['income'],true,250000]];
+CAPGROUP.push({id:'cg-rjcs',fam:'Capital Group in RJCS (separate accounts)',prov:CG,veh:'Equity models and bond SMAs',min:70000,tags:['active','sma','taxaware'],
+ text:'Single-strategy Capital Group sleeves in Raymond James Consulting Services: equity models (AMS has discretion) and fixed income SMAs (Capital Group has discretion). Building blocks, not a full allocation. Municipal SMAs suit high-bracket taxable accounts.',
+ models:RJCS,risk:[1,7],goals:['growth','gi','income','preserve']});
 const MODELS=[...FREEDOM,...CAPGROUP];
 
 const RISK={cons:[1,3],mod:[3,5],aggr:[5,7]};
@@ -127,7 +137,8 @@ const SIZE={s5:24999,s25:299999,s300:1999999,s2m:Infinity};
 const riskWord=r=>r<=2?'Conservative':r<=4?'Moderate':r<=5?'Moderate-aggressive':'Aggressive';
 
 /* score a single model line (name, risk, goals, taxAware) of a family against the picks */
-const fitLine=(f,[name,r,g,tax],pick)=>{let ok=true,why=[];
+const fitLine=(f,[name,r,g,tax,min],pick)=>{let ok=true,why=[];
+ const sz=[...pick].filter(k=>SIZE[k]).map(k=>SIZE[k]);if(min&&sz.length&&Math.max(...sz)<min)return null;
  const goals=[...pick].filter(k=>GROUP_OF[k]==='Goal'),risks=[...pick].filter(k=>RISK[k]);
  if(goals.length){const hit=goals.filter(k=>g.includes(k));if(!hit.length)ok=false;else why.push(...hit)}
  if(risks.length){const hit=risks.filter(k=>r>=RISK[k][0]&&r<=RISK[k][1]);if(!hit.length)ok=false;else why.push(...hit)}
@@ -135,7 +146,7 @@ const fitLine=(f,[name,r,g,tax],pick)=>{let ok=true,why=[];
  if(pick.has('qualified')&&tax)ok=false; /* tax-aware sleeves give little benefit inside an IRA */
  if(pick.has('retire')&&g.includes('retinc'))why.push('retire');
  if(pick.has('protect')&&r<=2)why.push('protect');
- return ok?{name,r,why:[...new Set(why)],tax}:null};
+ return ok?{name,r,why:[...new Set(why)],tax,min}:null};
 
 const scoreModel=(f,pick)=>{const why=new Set(),warn=[];let score=0;
  /* account size is a hard check against the minimum */
@@ -182,7 +193,7 @@ const modelCard=(f,res,rank)=>el('article',{class:'mcard2'+(rank===0?' top':'')}
  el('p',{class:'meta',text:`${f.veh} · ${usdMin(f.min)} · ${riskWord(f.risk[0])} to ${riskWord(f.risk[1]).toLowerCase()}`}),
  el('p',{text:f.text}),
  res&&res.why.length?el('div',{class:'fits'},res.why.map(k=>tag(k))):null,
- res&&res.lines&&res.lines.length?el('div',{class:'lines'},el('b',{text:pick.size?'Models in this lineup that fit:':'Lineup:'}),el('ul',{},res.lines.map(l=>el('li',{},el('span',{text:l.name}),el('small',{text:riskWord(l.r)+(l.tax?' · tax-aware':'')}))))):f.lineup?el('p',{class:'note',text:'Lineup: '+f.lineup}):null,
+ res&&res.lines&&res.lines.length?el('div',{class:'lines'},el('b',{text:pick.size?'Models in this lineup that fit:':'Lineup:'}),el('ul',{},res.lines.map(l=>el('li',{},el('span',{text:l.name}),el('small',{text:riskWord(l.r)+(l.tax?' · tax-aware':'')+(l.min?' · $'+(l.min/1e3)+'k min':'')}))))):f.lineup?el('p',{class:'note',text:'Lineup: '+f.lineup}):null,
  res&&res.warn.length?el('p',{class:'note',text:res.warn.join(' ')}):null);
 const render=()=>{M.store.set('finderPick',[...pick]);
  groupsBox.querySelectorAll('button.pill').forEach(b=>b.setAttribute('aria-pressed',String(pick.has(b.dataset.k))));
@@ -217,11 +228,11 @@ const drawLib=()=>{libFilter.querySelectorAll('button').forEach(b=>b.setAttribut
  const rows=MODELS.filter(f=>libProv==='all'||f.prov===libProv);
  libBody.replaceChildren(M.table(rows.map(f=>[f.fam,f.veh,f.min==null?'Platform':('$'+f.min.toLocaleString('en-US')),`${riskWord(f.risk[0])} to ${riskWord(f.risk[1]).toLowerCase()}`,f.models?String(f.models.length):'—',
    [f.tags.includes('taxaware')?'Tax-aware lineup':f.tags.includes('taxeff')?'Tax-efficient':'',f.tags.includes('lowcost')?'Lower cost':'',f.tags.includes('values')?'Values-based':'',f.tags.includes('sma')?'SMAs':''].filter(Boolean).join(', ')||'—']),['Model family','Vehicle','Minimum','Risk range','Models listed','Notes']),
-  el('div',{class:'cards',style:'margin-top:14px'},rows.map(f=>modelCard(f,{why:[],warn:[],lines:(f.models||[]).map(([name,r,g,tax])=>({name,r,tax}))},-1))))};
+  el('div',{class:'cards',style:'margin-top:14px'},rows.map(f=>modelCard(f,{why:[],warn:[],lines:(f.models||[]).map(([name,r,g,tax,min])=>({name,r,tax,min}))},-1))))};
 [['all','All'],[RJ,'Freedom'],[CG,'Capital Group']].forEach(([p,t])=>libFilter.append(el('button',{type:'button',class:'pill','data-p':p,text:t,onclick:()=>{libProv=p;drawLib()}})));
-W.append(M.section('models','Model library','Freedom and Capital Group models','Every model family in one place. Freedom details come from the AMS Freedom Programs brochure; Capital Group lineups from capitalgroup.com (December 2026). Risk levels are read from each model’s objective name.',
+W.append(M.section('models','Model library','Freedom and Capital Group models','Every model family in one place. Freedom details come from the AMS Freedom Programs brochure; Capital Group lineups from capitalgroup.com and the RJCS Investment Discipline List (December 2026). Risk levels are read from each model’s objective name.',
  libFilter,el('div',{style:'margin-top:12px'},libBody),
- el('p',{class:'note',style:'margin-top:12px'},'Sources: ',M.ext('Capital Group model portfolios','https://www.capitalgroup.com/advisor/investments/model-portfolios/returns'),' · Raymond James, “The Freedom Programs” brochure (AMS). Fees, allocations and lineups change; confirm in the current fact sheets.')));
+ el('p',{class:'note',style:'margin-top:12px'},'Sources: ',M.ext('Capital Group model portfolios','https://www.capitalgroup.com/advisor/investments/model-portfolios/returns'),' · Raymond James, “The Freedom Programs” brochure (AMS) · RJCS Program Investment Discipline List (IMAC 12/2026). Fees, allocations and lineups change; confirm in the current fact sheets.')));
 drawLib();
 
 /* tax drag illustration */
