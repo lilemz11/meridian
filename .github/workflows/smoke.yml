@@ -14,6 +14,7 @@ on:
       - industry.html
       - resource-atlas.html
       - learn.html
+      - tools.html
       - assets/**
       - index.html
       - data/brief.json

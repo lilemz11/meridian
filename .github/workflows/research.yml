@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: jarvis-research
+  group: meridian-research
   cancel-in-progress: false
 jobs:
   collect:
@@ -20,6 +20,12 @@ jobs:
       - run: python scripts/research.py
       - name: Collect market and economic series
         run: python scripts/markets.py
+        continue-on-error: true
+      - name: Pull the latest morning brief (written by hand in the original dashboard)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/joshfouraker-lab/Market-Intelligence-/main/data/brief.json -o /tmp/brief.json
+          python -c "import json; json.load(open('/tmp/brief.json'))"
+          cp /tmp/brief.json data/brief.json
         continue-on-error: true
       - run: |
           git config user.name "MERIDIAN research bot"
