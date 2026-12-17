@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Planning Ideas</title>
+<meta name="description" content="Planning strategies and portfolio tools worth researching, matched to client situations.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
+<style>:root{--accent:#22d3ee}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.calc .ctl{display:grid;gap:14px}
+.calc label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+.calc input[type=range]{accent-color:var(--accent);width:100%}
+.calc output{font-weight:650;color:var(--ink)}
+.calc .big{font-size:28px;font-weight:700;color:var(--gold)}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('innovation');
+await M.load();
+const app=$('app'),AC='#22d3ee';
+
+/* [title, type, text, links, situations] */
+const STRAT=[
+ ['Tax overlay','Established strategy','Coordinate tax-loss harvesting, gain budgets and asset location across accounts. Weigh wash sales, tracking error, fees and the deferred tax liability it builds.',[['IRS capital gains','https://www.irs.gov/taxtopics/tc409']],['taxable','highinc']],
+ ['Direct indexing','Portfolio tool','Own the individual stocks to customize exposure and possibly harvest losses. Compare costs, tracking error and transition taxes with an ETF.',[['SEC investor education','https://www.investor.gov/']],['taxable','concentrated','highinc']],
+ ['Roth conversion planning','Planning strategy','Model several years of tax brackets, Medicare IRMAA, required distributions and estate goals; compare today’s marginal rate with the expected future one.',[['IRS IRAs','https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras']],['lowyear','retire']],
+ ['Qualified charitable distributions','Planning strategy','Eligible IRA distributions sent directly to qualifying charities, and how they interact with required distributions. Check current limits and eligibility.',[['IRS','https://www.irs.gov/retirement-plans']],['charity','retire']],
+ ['Interval funds and private credit','Product research','Study redemption limits, leverage, valuation methods, fees, suitability and how much the client may need in cash.',[['SEC investor education','https://www.investor.gov/']],['income']],
+ ['Defined outcome ETFs','Product research','Study the buffer, cap, outcome period, options exposure and entry-date effects. Downside protection is limited.',[['SEC investor education','https://www.investor.gov/']],['protect','retire']],
+ ['529 to Roth planning','Client opportunity','Explore moving unused education savings for a beneficiary. Confirm every statutory condition and the state tax consequences.',[['IRS Publication 970','https://www.irs.gov/publications/p970']],['kids']],
+ ['Asset location','Portfolio strategy','Place holdings across taxable, tax-deferred and Roth accounts by their tax treatment, withdrawal needs and the household allocation.',[['IRS','https://www.irs.gov/']],['taxable','retire','highinc']]];
+const SIT=[['lowyear','Business owner with a low-income year'],['highinc','High income, high bracket'],['taxable','Large taxable account'],['concentrated','Concentrated stock position'],['retire','Nearing or in retirement'],['charity','Gives to charity'],['kids','Saving for a child’s education'],['protect','Wants downside protection'],['income','Looking for income']];
+const MOT=['idea','markets','benefits','idea','economy','shield','idea','markets'];
+
+const hero=M.heroMarkup({eyebrow:'Strategy discovery lab',title:'Planning ideas, matched to the client in front of you',
+ lede:'Pick a client situation to see which strategies are worth researching, then test how much a small yearly tax drag costs over decades. These are research ideas, not recommendations.',
+ chips:[M.chip(`${STRAT.length} strategies`,AC),M.chip('Confirm Raymond James approval before use')],cta:['#finder','Find a strategy ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:AC,motif:'circuit',nodes:STRAT.map(s=>({key:s[0],label:s[0].replace(' planning','').replace('Qualified charitable distributions','QCDs').replace('Interval funds and private credit','Private credit'),d:0})),mood:.5});
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* finder */
+let pick=new Set();
+const pills=el('div',{class:'pillrow',role:'group','aria-label':'Client situations'});
+const count=el('p',{class:'note',role:'status',style:'margin:12px 0 16px'});
+const box=el('div',{class:'cards'});
+const render=()=>{[...pills.children].forEach(b=>b.setAttribute('aria-pressed',String(pick.has(b.dataset.k))));
+ const list=STRAT.map((s,i)=>({s,i,score:s[4].filter(k=>pick.has(k)).length})).filter(x=>!pick.size||x.score).sort((a,b)=>b.score-a.score||a.i-b.i);
+ count.textContent=pick.size?`${list.length} of ${STRAT.length} strategies fit ${pick.size===1?'this situation':'these situations'}, best matches first.`:'Showing every strategy. Select one or more situations to narrow the list.';
+ M.infoCards(box,list.map(({s,i,score})=>({tag:s[1],title:s[0],text:s[2],links:s[3],motif:MOT[i],color:AC,status:pick.size?{label:score>1?`Fits ${score} situations`:'Fits this situation',kind:'supportive'}:null,
+  extra:el('p',{class:'note',text:'Fits: '+s[4].map(k=>SIT.find(x=>x[0]===k)[1].toLowerCase()).join(' · ')})})))};
+SIT.forEach(([k,t])=>pills.append(el('button',{type:'button',class:'pill','data-k':k,text:t,onclick:()=>{pick.has(k)?pick.delete(k):pick.add(k);render()}})));
+W.append(M.section('finder','Strategy finder','What fits this client?','Research ideas, not recommendations or firm-approved products. Confirm suitability, tax implications and Raymond James approval before client use.',pills,count,box));render();
+
+/* tax drag illustration */
+const amt=el('input',{type:'range',min:25000,max:1000000,step:25000,value:250000,id:'amt'}),ret=el('input',{type:'range',min:3,max:10,step:.5,value:7,id:'ret'}),drag=el('input',{type:'range',min:.25,max:2.5,step:.25,value:1,id:'drag'}),yrs=el('input',{type:'range',min:10,max:40,step:5,value:30,id:'yrs'});
+const o={amt:el('output'),ret:el('output'),drag:el('output'),yrs:el('output')},gap=el('p',{class:'big'}),gapNote=el('p',{class:'note'});
+const chart=el('div',{class:'chart'}),tblBox=el('div',{hidden:true}),tblBtn=el('button',{type:'button',class:'btn small',text:'Show table','aria-expanded':'false'});
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US'),usdK=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':'$'+Math.round(v/1e3)+'k';
+const calc=()=>{const P=+amt.value,r=+ret.value/100,d=+drag.value/100,n=+yrs.value;
+ o.amt.textContent=usd(P);o.ret.textContent=(+ret.value).toFixed(1)+'%';o.drag.textContent=(+drag.value).toFixed(2)+'% a year';o.yrs.textContent=n+' years';
+ const a=[],b=[];for(let y=0;y<=n;y++){a.push([y,P*(1+r)**y]);b.push([y,P*(1+r-d)**y])}
+ M.lineChart(chart,[{obs:a,label:'No yearly tax drag',color:'#f5c76b'},{obs:b,label:`${(+drag.value).toFixed(2)}% yearly tax drag`,color:'#9cc8ff',dash:true}],{fmt:usdK,xfmt:y=>'Year '+y,height:260});
+ const g=a.at(-1)[1]-b.at(-1)[1];gap.textContent=usd(g);gapNote.textContent=`less after ${n} years: ${usd(b.at(-1)[1])} instead of ${usd(a.at(-1)[1])}, a ${((1-b.at(-1)[1]/a.at(-1)[1])*100).toFixed(0)}% smaller ending balance.`;
+ tblBox.replaceChildren(M.table(a.filter((_,i)=>i%5===0||i===n).map(([y,v])=>['Year '+y,usd(v),usd(b[y][1]),usd(v-b[y][1])]),['Year','No drag','With drag','Gap']))};
+[amt,ret,drag,yrs].forEach(x=>x.addEventListener('input',calc));
+tblBtn.onclick=()=>{const on=tblBox.hidden;tblBox.hidden=!on;tblBtn.textContent=on?'Hide table':'Show table';tblBtn.setAttribute('aria-expanded',String(on))};
+const lab=(t,inp,out)=>el('label',{for:inp.id},el('span',{},t+': ',out),inp);
+W.append(M.section('drag','Why tax-aware investing matters','The cost of a small yearly tax drag','Taxes paid each year on dividends and realized gains compound against the client. Move the sliders.',
+ el('div',{class:'panel'},el('div',{class:'calc'},el('div',{},el('div',{class:'legend',style:'margin-bottom:8px'},el('span',{},el('i',{style:'--c:#f5c76b'}),'No yearly tax drag'),el('span',{},el('i',{class:'dash',style:'--c:#9cc8ff'}),'With yearly tax drag')),chart),
+  el('div',{class:'ctl'},lab('Starting amount',amt,o.amt),lab('Return before taxes',ret,o.ret),lab('Tax drag',drag,o.drag),lab('Time',yrs,o.yrs),el('div',{},gap,gapNote))),
+  el('div',{style:'margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap'},tblBtn,el('span',{class:'note',text:'Hypothetical illustration with a constant return and no withdrawals. Not a projection of any investment.'})),tblBox)));
+calc();
+
+/* tools */
+const TOOLS=[['Research lab','Compare ideas side by side','toolkit.html#lab'],['Stock screener','Screen for opportunities','toolkit.html#opportunity'],['Market leaders','Who is leading and lagging','toolkit.html#leaders'],['Stock tracker','Follow a watchlist','toolkit.html#stockTracker']];
+W.append(M.section('tools','Toolkit tools','Go deeper','These open in the Toolkit.',el('div',{class:'cards'},TOOLS.map(([t,p,u])=>el('a',{class:'card',href:u,style:'text-decoration:none'},el('div',{class:'body'},el('p',{class:'tag',text:'Tool'}),el('h3',{text:t+' →'}),el('p',{text:p})))))));
+
+W.append(M.studyPanel([['Tax-loss harvesting','https://www.investor.gov/'],['Direct indexing','https://www.investor.gov/'],['Roth conversions','https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras',true],['Defined outcome ETFs','https://www.investor.gov/']],'innovation'));
+M.footer(['Strategies are research ideas, not recommendations or firm-approved products. Confirm suitability, tax implications and Raymond James approval before client use.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

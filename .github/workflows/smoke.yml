@@ -1,0 +1,35 @@
+name: MERIDIAN browser smoke tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - toolkit.html
+      - brief.html
+      - signals.html
+      - markets.html
+      - economy.html
+      - politics.html
+      - financial-policy.html
+      - planning.html
+      - industry.html
+      - resource-atlas.html
+      - learn.html
+      - assets/**
+      - index.html
+      - data/brief.json
+      - tests/**
+      - .github/workflows/smoke.yml
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/smoke.cjs

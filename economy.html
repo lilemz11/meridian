@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Economy</title>
+<meta name="description" content="Jobs, inflation, consumers, housing and construction, credit, the Fed and global conditions, from official data.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
+<style>:root{--accent:#2dd4bf}.bigpic{border-left:4px solid #f5c76b}.bigpic .tag{font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#f5c76b}.bigpic h3{font-size:22px;margin:6px 0 8px}.bigpic p{color:#d7dcf3;max-width:80ch}.bigpic .say{margin-top:10px;color:#e8edff}
+.meangrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}.mean-card{display:grid;gap:4px;align-content:start}.mean-card .k{font-size:13px;color:#a9b3d6}.mean-card>b{font-size:22px}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('economy');
+await M.load();
+const app=$('app');
+if(!M.markets){app.append(el('div',{class:'wrap block'},el('p',{class:'notice',text:'Economic data could not load. Refresh in a moment; the Toolkit is still available.'})));return}
+const S=M.S,L=id=>M.latest(S(id));
+M.derive('PAYEMS','PAYEMS_CH','Monthly job gains');M.derive('USCONS','USCONS_CH','Construction job gains');
+
+/* ---------- headline from the data ---------- */
+const cpi=L('CPIAUCSL'),core=L('PCEPILFE'),un=S('UNRATE'),jobs=L('PAYEMS_CH');
+const unNow=un?.obs.at(-1)[1],un3=un?.obs.at(-4)?.[1];
+const infl=core?.v??cpi?.v;
+const inflTxt=infl==null?null:infl>=3?'Inflation is running hot':infl>=2.3?'Inflation is above the Fed’s goal':'Inflation is near the Fed’s goal';
+const labTxt=unNow==null?null:unNow-un3>=.3?'unemployment is rising':unNow-un3<=-.2?'unemployment is falling':'the job market is holding steady';
+const title=inflTxt&&labTxt?`${inflTxt} while ${labTxt}`:'The economy, from official data';
+const tiles=[];
+const push=(id,over={})=>{const s=S(id);if(!s)return;const Lx=M.latest(s);tiles.push({key:id,label:s.label,value:M.fmtVal(s,Lx.v),change:Lx.ch.t,d:0,series:s,obs:M.win(s),ctx:M.dateLabel(s),...over})};
+push('UNRATE');push('PAYEMS_CH',{label:'Jobs added'});push('CPIAUCSL');push('PCEPILFE');push('GDPC1');push('ICSA');push('MORTGAGE30US');push('UMCSENT');
+const hero=M.heroMarkup({eyebrow:'Economic intelligence center',title,lede:[unNow!=null&&`Unemployment ${unNow.toFixed(1)}%`,jobs&&`${jobs.v>=0?'+':''}${Math.round(jobs.v)}k jobs last month`,cpi&&`CPI inflation ${cpi.v.toFixed(1)}%`,core&&`core PCE ${core.v.toFixed(1)}%`].filter(Boolean).join(' · ')+'. Every chart below reads in plain English and links to its official source.',
+ chips:[M.chip('Official data via FRED','#2dd4bf'),M.chip(`${M.markets.series.length} series tracked`)],cta:['#desks','Explore the desks ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:'#2dd4bf',motif:'skyline',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:0})),mood:.6});
+const showRib=key=>{const t=tiles.find(x=>x.key===key)||tiles[0];art.ribbon(t,key&&t.key===key?key:null,key?'':M.hint())};showRib(null);
+
+const W=el('div',{class:'wrap'});app.append(W);
+const tbox=el('div',{class:'tiles'});
+W.append(M.section('glance','At a glance','The headline numbers','Latest official readings. Click a tile for its chart.',tbox));
+M.tiles(tbox,tiles,{onActive:showRib});
+
+/* ---------- is this good or bad? ---------- */
+{const iK=infl==null?null:infl>=3?'hot':infl>=2.3?'above':'near',lK=unNow==null?null:unNow-un3>=.3?'rising':unNow-un3<=-.2?'falling':'steady';
+
+ const mx=iK&&lK?M.MIX[iK+'|'+lK]:null;
+ if(mx){const cards=['PCEPILFE','UNRATE','PAYEMS_CH','GDPC1','MORTGAGE30US','UMCSENT'].map(S).filter(Boolean).map(s=>{const x=M.meaning(s),L=M.latest(s);return x?el('div',{class:'panel mean-card'},el('span',{class:'k',text:s.label}),el('b',{class:'num',text:M.fmtVal(s,L.v)}),M.meaningBox(s)):null}).filter(Boolean);
+  W.append(M.section('meaning','So what?','Is this good or bad?','The headline above, explained in plain English. Every chart on this page has its own verdict too.',
+   el('div',{class:'panel bigpic'},el('span',{class:'tag',text:mx[0]}),el('h3',{text:title+'. What does that mean?'}),el('p',{text:mx[1]}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),mx[2]),el('p',{class:'note'},'New to this? ',el('a',{href:'learn.html#cheat',text:'Open the good-or-bad cheat sheet →'}))),
+   el('div',{class:'meangrid'},cards)))}}
+
+/* ---------- desks ---------- */
+const DESKS=[
+ ['jobs','Jobs & wages','Is hiring holding up, and are paychecks keeping pace with prices?',['PAYEMS_CH','UNRATE','ICSA','JTSJOL','CES0500000003','CIVPART','ECIALLCIV']],
+ ['inflation','Inflation','How fast prices are rising, and whether it is broad or concentrated.',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','CPIMEDSL','T10YIE']],
+ ['consumers','Consumers','Spending is two-thirds of the economy. Watch real income and savings for staying power.',['PCEC96','RRSFS','DSPIC96','PSAVERT','UMCSENT']],
+ ['construction','Housing & construction','Leading indicators for residential and commercial contractors.',['TTLCONS','TLRESCONS','TLNRESCONS','HOUST','PERMIT','USCONS_CH','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017','MORTGAGE30US','CSUSHPINSA']],
+ ['growth','Growth & business','Total output, factories and business investment.',['GDPC1','INDPRO','DGORDER']],
+ ['credit','Credit','Whether households and businesses can still borrow.',['BUSLOANS','DRTSCILM','DRCCLACBS','BAMLH0A0HYM2','BAMLC0A0CM']],
+ ['fed','Fed & liquidity','Policy rates, the Fed’s balance sheet and the money supply.',['DFF','T10Y2Y','WALCL','M2SL','RRPONTSYD']],
+ ['global','Global','The dollar, oil and trade.',['DTWEXBGS','DCOILWTICO','BOPGSTB']]];
+const tabs=el('div',{class:'tabs',role:'tablist','aria-label':'Economic desks'});
+const panel=el('div',{role:'tabpanel',id:'deskPanel'});
+const intro=el('p',{class:'lead',style:'margin-bottom:14px'});
+const grid=el('div',{class:'cgrid'});panel.append(intro,grid);
+const pick=key=>{const d=DESKS.find(x=>x[0]===key)||DESKS[0];[...tabs.children].forEach(b=>{const on=b.dataset.k===d[0];b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});panel.setAttribute('aria-labelledby','tab-'+d[0]);intro.textContent=d[2];M.chartCards(grid,d[3]);history.replaceState(null,'','#'+d[0])};
+DESKS.forEach(([k,label])=>tabs.append(el('button',{type:'button',role:'tab',id:'tab-'+k,'data-k':k,'aria-controls':'deskPanel','aria-selected':'false',text:label,onclick:()=>pick(k)})));
+tabs.addEventListener('keydown',e=>{const b=[...tabs.children],i=b.indexOf(document.activeElement);if(i<0)return;const n=e.key==='ArrowRight'?(i+1)%b.length:e.key==='ArrowLeft'?(i-1+b.length)%b.length:-1;if(n>=0){b[n].focus();b[n].click();e.preventDefault()}});
+W.append(M.section('desks','Economic desks','Eight desks, one view each','Charts show the latest window; hover or use arrow keys to read values.',tabs,panel));
+pick(DESKS.some(d=>'#'+d[0]===location.hash)?location.hash.slice(1):'jobs');
+
+/* ---------- calendar ---------- */
+const cal=(M.brief?.calendar||[]).filter(c=>c.date>=M.todayNY);
+const week=el('div',{class:'cards'},cal.map(c=>el('article',{class:'card'},el('div',{class:'body'},el('p',{class:'tag',text:M.fmtDay(c.date,{weekday:'short',month:'short',day:'numeric'})+(c.date===M.todayNY?' · Today':'')}),el('h3',{text:c.what}),c.note?el('p',{text:c.note}):null))));
+const links=[['BLS release calendar','https://www.bls.gov/schedule/'],['BEA release schedule','https://www.bea.gov/news/schedule'],['Fed meeting calendar','https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],['Census economic indicators','https://www.census.gov/economic-indicators/']];
+W.append(M.section('calendar','Release calendar','What is coming up',el('div',{class:'card',style:'border:0;background:none'},el('div',{class:'links'},links.map(([t,u])=>el('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t+' ↗'})))),cal.length?week:el('p',{class:'lead',text:'Upcoming releases arrive with the Morning Brief.'})));
+
+/* ---------- stories and releases ---------- */
+const st=(M.brief?.stories||[]).filter(s=>s.dept==='economy'||s.dept==='trades');
+if(st.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In the news','Economy and trades stories from today’s brief','Tap a story for why it matters.',box));M.storyCards(box,st)}
+const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the BEA and the Federal Reserve','Collected automatically from official feeds.',rel));
+if(!M.releases(rel,{sources:['BEA','Federal Reserve','DOL'],limit:8}))rel.closest('section').hidden=true;
+
+M.footer([`Data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Monthly and quarterly figures are revised after release.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

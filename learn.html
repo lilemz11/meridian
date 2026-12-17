@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Learn</title>
+<meta name="description" content="Quick lessons tied to live data, a searchable financial dictionary and a 12-week learning plan.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
+<style>:root{--accent:#c084fc}
+.lesson .live{display:flex;align-items:center;gap:12px;background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:8px 10px}
+.lesson .live svg{width:72px;height:30px;flex:none}
+.lesson .live b{font-size:16px}.lesson .live small{display:block;color:var(--faint);font-size:12px}
+.lesson .ex{background:#c084fc14;border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:14.5px}
+.cotd{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.cotd .glyph{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f3e9ff,#b48cff 40%,#3a1f8f);font:700 28px Georgia,serif;color:#fffaf0}
+.cotd h3{font-size:20px}
+.cheat{display:grid;gap:8px}.cgroup{margin:16px 0 4px;font-size:16px;color:#f5c76b}.crow{display:grid;grid-template-columns:minmax(200px,1.1fr) 1fr 1fr;gap:10px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.cname{display:grid;gap:4px;align-content:start}.cname small{color:#a9b3d6;font-size:12.5px}.today{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--tc)}
+.cs{border-left:3px solid var(--tc);padding-left:10px}.cs .cv{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--tc);text-transform:uppercase}.cs p{margin:3px 0 0;font-size:13.5px;color:#d7dcf3}
+.t-g{--tc:#4f9bff}.t-b{--tc:#f0645a}.t-m{--tc:#f5c76b}.t-n{--tc:#8c97c2}
+@media(max-width:760px){.crow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('learn');
+await M.load();
+const app=$('app'),AC='#c084fc';
+
+/* [term, definition, example, live series id or null] */
+const LESSONS=[
+ ['VIX','Expected S&P 500 swings over roughly the next 30 days, read from option prices. A rising VIX means investors expect bigger moves, not that a decline is certain.','A VIX of 30 implies the market expects annualized swings of about 30%, roughly ±8.7% over a month (30 ÷ √12). Below about 15 is calm; above 30 is fear.','VIXCLS'],
+ ['Credit spread','The extra yield a borrower pays over a comparable Treasury. Widening spreads can signal rising concern about defaults.','If a 5-year Treasury yields 4% and a riskier company’s 5-year bond yields 7%, the spread is 3 percentage points (300 basis points).','BAMLH0A0HYM2'],
+ ['Yield curve','Yields across maturities, from months to 30 years. Inverted means short yields are above long yields. It is not a precise recession timer.','If 2-year Treasuries pay 4.5% and 10-year pay 4.0%, the 10y–2y spread is −0.5: inverted.','T10Y2Y'],
+ ['Sector rotation','Changes in which sectors lead the market. Returns alone do not prove money actually moved between funds.','Utilities and staples beating technology for a month is a rotation toward defensive sectors.',null],
+ ['Market breadth','How widely gains or losses are shared across stocks.','An index up 1% while most of its stocks fell means a few large companies did the lifting: narrow breadth.',null],
+ ['P/E ratio','Share price divided by earnings per share. Compare with growth, quality and peers; a low P/E is not automatically cheap.','A $50 stock earning $2.50 a share trades at 20 times earnings.',null],
+ ['Free cash flow','Cash from operations minus capital spending, under the common definition.','A contractor with $3M of operating cash flow that spends $1M on equipment has $2M of free cash flow.',null],
+ ['Duration','About how much a bond’s price moves when yields change. Higher duration means more sensitivity.','A bond fund with a duration of 6 would fall about 6% if yields rose 1 percentage point.','DGS10'],
+ ['Fund flows','Money added to or taken out of funds, separate from changes caused by market returns.','A fund growing from $100M to $110M during a 6% market gain took in about $4M of new money.',null],
+ ['Drawdown','A decline from a prior peak, usually shown as a percentage.','A portfolio that peaked at $500k and fell to $425k is in a 15% drawdown. It needs about a 17.6% gain to recover.','SP500']];
+const TERMS=[['Alpha','Return above what a stated model would predict for the risk taken.'],['Beta','How much returns move with a benchmark. Not the same as total risk.'],['R-squared','Share of return variation explained by a regression model.'],['Sharpe ratio','Excess return per unit of total volatility.'],['Sortino ratio','Excess return relative to downside volatility only.'],['Duration','Approximate bond price sensitivity to yield changes.'],['Convexity','Curvature of the bond price–yield relationship.'],['Credit spread','Yield premium over a comparable benchmark.'],['Yield curve','Yields across maturities.'],['ROIC','After-tax operating profit relative to invested capital.'],['Free cash flow','Operating cash flow less capital expenditures, under a common definition.'],['P/E','Share price divided by earnings per share.'],['EV/EBITDA','Enterprise value relative to earnings before interest, taxes, depreciation and amortization.'],['Drawdown','Decline from a previous peak.'],['Liquidity','Ability to trade or raise cash without substantial cost or delay.'],['Market breadth','How widely stocks take part in a market move.'],['VIX','Options-implied expected S&P 500 volatility over roughly 30 days.'],['Tax overlay','Tax-aware management layered over an investment strategy.'],['Direct indexing','Holding individual securities to replicate or customize index exposure.'],['Wash sale','A loss is disallowed if substantially identical securities are bought within 30 days before or after the sale.'],['Asset location','Placing investments across account tax types.'],['Private credit','Lending to companies outside public bond markets.'],['RMD','Required minimum distribution from applicable retirement accounts.'],['IRMAA','Income-related adjustment to Medicare premiums.'],['Fund flows','Net money in or out of funds, not price changes.'],['Tracking error','Volatility of return differences versus a benchmark.'],['Backlog','Signed work not yet done, often measured in months at the current pace.'],['Basis point','One hundredth of a percentage point: 0.25% is 25 basis points.']];
+const WEEKS=['Market mechanics','Macroeconomics','The Federal Reserve','Fixed income','Corporate accounting','Valuation','Capital allocation','Technical analysis','Portfolio construction','Behavioral finance','Industry research','Building an investment thesis'];
+
+/* hero: compound growth ribbon */
+const hero=M.heroMarkup({eyebrow:'Financial intelligence academy',title:'Build confidence one concept at a time',
+ lede:'Short lessons tied to today’s numbers, a searchable dictionary and a 12-week plan that remembers your progress. Built for explaining ideas clearly to clients.',
+ chips:[M.chip(`${LESSONS.length} quick lessons`,AC),M.chip(`${TERMS.length} terms`),M.chip('12-week plan')],cta:['#lessons','Start learning ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:AC,motif:'constellation',nodes:LESSONS.slice(0,8).map(l=>({key:l[0],label:l[0],d:0})),mood:.3});
+const grow=Array.from({length:31},(_,y)=>[y,10000*1.07**y]);
+art.ribbon({label:'$10,000 compounding at 7% a year',obs:grow,caption:'30 years, hypothetical',fmt:p=>['Year '+p[0],'$'+Math.round(p[1]).toLocaleString('en-US')]},null,'hover the curve: compounding starts slow, then accelerates');
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* concept of the day */
+const lt=M.brief?.learn;
+if(lt?.t)W.append(M.section('today','From today’s brief','Concept of the day','',el('div',{class:'panel cotd'},el('span',{class:'glyph','aria-hidden':'true',text:'M'}),el('div',{},el('h3',{text:(x=>x.charAt(0).toUpperCase()+x.slice(1))(lt.t.replace(/^Concept of the day:\s*/i,''))}),el('p',{style:'margin-top:6px;color:#cfd4ec',text:lt.b||''})))));
+
+/* lessons */
+const lbox=el('div',{class:'cards'});
+LESSONS.forEach(([t,d,ex,id],i)=>{const s=id&&M.S(id),L=s&&M.latest(s);const exBox=el('p',{class:'ex',hidden:true,id:'ex'+i,text:ex});
+ const b=el('button',{type:'button',class:'btn small','aria-expanded':'false','aria-controls':'ex'+i,text:'Show an example',onclick:()=>{const o=exBox.hidden;exBox.hidden=!o;b.textContent=o?'Hide the example':'Show an example';b.setAttribute('aria-expanded',String(o))}});
+ lbox.append(el('article',{class:'card lesson'},el('span',{class:'art'},M.cardArt(t,['markets','economy','idea','shield','policy'][i%5],AC,Math.floor(i/5))),
+  el('div',{class:'body'},el('p',{class:'tag',text:'Lesson '+(i+1)}),el('h3',{text:t}),el('p',{text:d}),
+   L?el('div',{class:'live'},M.spark(M.win(s),{w:72,h:30}),el('div',{},el('small',{text:s.label+' · '+M.dateLabel(s)}),el('b',{text:M.fmtVal(s,L.v)}),el('small',{text:M.read(s)}))):null,b,exBox)))});
+W.append(M.section('lessons','Quick lessons','Ten ideas clients ask about','Where a lesson has a live number, it shows today’s reading.',lbox));
+
+/* dictionary */
+const q=el('input',{type:'search',placeholder:`Search ${TERMS.length} terms`,'aria-label':'Search the dictionary'});
+const list=el('dl',{class:'terms'}),none=el('p',{class:'note',hidden:true,text:'No matching term.'});
+const filt=()=>{const v=q.value.trim().toLowerCase();let n=0;[...list.children].forEach(c=>{const on=!v||c.textContent.toLowerCase().includes(v);c.hidden=!on;n+=on});none.hidden=n>0};
+TERMS.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([t,d])=>list.append(el('div',{class:'term'},el('dt',{text:t}),el('dd',{text:d}))));
+q.addEventListener('input',filt);
+/* ---------- good or bad cheat sheet, from the same rules every chart uses ---------- */
+if(M.markets){const GR=[['Inflation',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','CPIMEDSL','T10YIE']],['Jobs and pay',['UNRATE','PAYEMS','ICSA','JTSJOL','CES0500000003','CIVPART','ECIALLCIV']],['Consumers and growth',['PCEC96','RRSFS','DSPIC96','PSAVERT','UMCSENT','GDPC1','INDPRO','DGORDER']],['Construction and the trades',['TTLCONS','TLRESCONS','TLNRESCONS','HOUST','PERMIT','USCONS','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017','CSUSHPINSA']],['Rates and borrowing',['DFF','DGS3MO','DGS2','DGS10','MORTGAGE30US','T10Y2Y']],['Markets and credit',['SP500','VIXCLS','DCOILWTICO','BAMLH0A0HYM2','DRTSCILM','DRCCLACBS']]];
+ const T=M.TONE,cell=(x,dir)=>el('div',{class:'cs t-'+x[0]},el('span',{class:'cv',text:dir+' '+T[x[0]][1]+' '+T[x[0]][0]}),el('p',{text:x[1]}));
+ const body=el('div',{class:'cheat'});
+ GR.forEach(([g,ids])=>{const rows=ids.map(id=>{const s=M.S(id),m=M.MEAN[id];if(!s||!m)return null;const now=M.meaning(s);
+   return el('div',{class:'crow'},el('div',{class:'cname'},el('b',{text:s.label}),now?el('span',{class:'today t-'+now.tone,text:'Today: '+now.icon+' '+now.label}):null,el('small',{text:m[2]})),cell(m[0],'Rising ▲'),cell(m[1],'Falling ▼'))}).filter(Boolean);
+  if(rows.length)body.append(el('h3',{class:'cgroup',text:g}),...rows)});
+ W.append(M.section('cheat','Good or bad?','How to read the numbers','When a number rises or falls, is that good news? The answer depends on who you ask. This sheet gives the usual reading and what it means for your clients. It uses the same rules as every chart on the site.',
+  el('p',{class:'note',style:'margin-bottom:12px',text:'Rule of thumb: the economy works best in the middle. Too hot (fast inflation) and the Fed raises rates; too cold (rising unemployment) and demand dries up. “Mixed” means it helps some people and hurts others: higher rates are good for savers and bad for borrowers.'}),body))}
+W.append(M.section('dictionary','Financial dictionary','Look it up in plain English','',el('label',{class:'search'},el('span',{'aria-hidden':'true',text:'⌕'}),q),list,none));
+
+/* academy */
+const meter=el('i'),mtext=el('p',{class:'note',role:'status'}),wk=el('div',{class:'weeks'});
+const draw=()=>{const done=M.store.get('academy',{});const n=WEEKS.filter((_,i)=>done[i]).length;meter.style.width=(n/WEEKS.length*100)+'%';mtext.textContent=`${n} of ${WEEKS.length} weeks complete`;
+ wk.replaceChildren(...WEEKS.map((t,i)=>{const cb=el('input',{type:'checkbox',class:'chk',checked:!!done[i],'aria-label':'Mark week '+(i+1)+' complete',onchange:e=>{const d=M.store.get('academy',{});if(e.target.checked)d[i]=1;else delete d[i];M.store.set('academy',d);draw()}});
+  return el('div',{class:'week'+(done[i]?' done':'')},el('div',{class:'row'},el('span',{class:'wk',text:'Week '+(i+1)}),cb),el('h3',{text:t}),M.ext('Practice with AI','https://chatgpt.com/?q='+encodeURIComponent(`Teach me ${t} as a financial advisor, with examples, a quiz and a client explanation.`),'linkpill'))}))};
+W.append(M.section('academy','12-week plan','A structured learning roadmap','Tick off each week as you finish. Progress stays in this browser.',el('div',{class:'meter','aria-hidden':'true'},meter),mtext,wk));draw();
+
+W.append(M.studyPanel([['Compound interest','https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial'],['Stocks and bonds','https://www.khanacademy.org/economics-finance-domain/core-finance/current-economics/credit-crisis/v/bonds-vs-stocks',true],['Retirement planning','https://www.khanacademy.org/economics-finance-domain/core-finance'],['Macroeconomics','https://www.khanacademy.org/economics-finance-domain/macroeconomics'],['Valuation','https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds']],'learn'));
+M.footer(['Lessons explain general concepts. Check current tax and regulatory rules against primary sources.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

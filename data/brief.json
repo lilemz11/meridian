@@ -1,0 +1,310 @@
+{
+ "calendar": [
+  {
+   "date": "2026-12-16",
+   "note": "Lennar is a read on homebuilding demand",
+   "what": "Lennar and Nike report after the close"
+  },
+  {
+   "date": "2026-12-17",
+   "note": "8:30 AM ET",
+   "what": "Housing starts, building permits and weekly jobless claims"
+  },
+  {
+   "date": "2026-12-18",
+   "note": "Trading can be heavier than usual",
+   "what": "Quarterly options and futures expiration"
+  },
+  {
+   "date": "2026-12-23",
+   "note": "8:30 AM ET. PCE is the Fed's preferred inflation gauge",
+   "what": "Third-quarter GDP (third estimate), PCE inflation and durable goods"
+  },
+  {
+   "date": "2026-12-25",
+   "note": "",
+   "what": "US markets closed for Christmas"
+  }
+ ],
+ "date": "2026-12-16",
+ "gaps": "",
+ "learn": {
+  "b": "Backlog is signed work not yet done, measured in months at a company's current pace. An 8.6-month backlog means crews would stay busy that long with no new contracts. It tells you about the jobs already won, not the profit in them, so pair it with a question about margins.",
+  "t": "Concept of the day: backlog"
+ },
+ "marketsAsOf": "Markets at the close on Tuesday, Dec 15. Fed rate set Dec 9.",
+ "sectorNote": "Sector funds, Tuesday Dec 15. Health care was missing from the source (DeanFi).",
+ "sectors": [
+  {
+   "n": "Real estate",
+   "v": -0.07
+  },
+  {
+   "n": "Utilities",
+   "v": -0.62
+  },
+  {
+   "n": "Communication",
+   "v": -0.77
+  },
+  {
+   "n": "Technology",
+   "v": -0.78
+  },
+  {
+   "n": "Staples",
+   "v": -1.29
+  },
+  {
+   "n": "Discretionary",
+   "v": -1.53
+  },
+  {
+   "n": "Financials",
+   "v": -1.58
+  },
+  {
+   "n": "Industrials",
+   "v": -1.83
+  },
+  {
+   "n": "Materials",
+   "v": -2.24
+  },
+  {
+   "n": "Energy",
+   "v": -2.26
+  }
+ ],
+ "sp5": [
+  {
+   "n": "Wed Dec 9",
+   "v": 0.01
+  },
+  {
+   "n": "Thu Dec 10",
+   "v": -2.91
+  },
+  {
+   "n": "Fri Dec 11",
+   "v": 0.28
+  },
+  {
+   "n": "Mon Dec 14",
+   "v": -1.15
+  },
+  {
+   "n": "Tue Dec 15",
+   "v": -1.3
+  }
+ ],
+ "stories": [
+  {
+   "art": "market",
+   "body": "The Dow lost 786 points Tuesday, its fifth straight decline, and the Nasdaq also slipped below where it started 2026. The S&P 500 closed at 6,893, about 48 points above its starting level for the year. Index futures were higher before today's open, led by technology.",
+   "date": "2026-12-15",
+   "dept": "markets",
+   "lead": true,
+   "short": "Stocks fell broadly Tuesday. The S&P 500 had its lowest close since April, and futures pointed higher early today.",
+   "source": "The Company Chronicle",
+   "title": "The Dow is now down for the year",
+   "url": "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026",
+   "why": "Clients will see negative-for-the-year headlines. It helps to have each household's own year-to-date figure ready, because most portfolios don't match the Dow."
+  },
+  {
+   "art": "trades",
+   "body": "Associated Builders and Contractors says backlog is up half a month from both October and a year ago, across all three industry categories. Confidence in sales, margins and staffing slipped. Nearly 15% of contractors expect staffing cuts, the highest share since October 2021. Its chief economist says the momentum is concentrated in data centers.",
+   "date": "2026-12-15",
+   "dept": "trades",
+   "lead": true,
+   "short": "Work on the books rose half a month in November, but contractors feel less confident about the next six.",
+   "source": "Construction Business Owner",
+   "title": "Contractor backlog bounced back to 8.6 months",
+   "url": "https://constructionbusinessowner.com/abcs-construction-backlog-indicator-rebounds-in-november-confidence-slips",
+   "why": "A full backlog can hide a thinner pipeline behind it. It's a natural opening to ask owners how far out they are booked and whether next year's benefits and retirement contributions still fit."
+  },
+  {
+   "art": "health",
+   "body": "KFF reviewed filings from 295 insurers and found a median proposed small-group increase of 14% for 2027. Insurers put underlying medical cost growth at 10.8%. Some employers are looking at level-funded plans, which KFF researchers warn could weaken the fully insured pool that remains.",
+   "date": "2026-12-04",
+   "dept": "benefits",
+   "lead": true,
+   "short": "That is the median increase insurers proposed for 2027, up from 11% requested for 2026.",
+   "source": "Insurance Business",
+   "title": "Small-group health renewals are running near 14%",
+   "url": "https://www.insurancebusinessmag.com/us/news/benefits/smallgroup-health-renewals-are-heading-for-14-increases-599972.aspx",
+   "why": "Contractor clients with January renewals are deciding now. These are proposed, national figures, so compare them with each client's actual renewal letter."
+  },
+  {
+   "art": "steel",
+   "body": "Materials prices fell 1.5% from October as oil and fuel costs dropped, according to federal producer price data. They are still 9.4% higher than a year earlier.",
+   "date": "2026-12-15",
+   "dept": "trades",
+   "source": "ENR",
+   "title": "Construction materials got cheaper in November",
+   "url": "https://enr.com/articles/64544-declining-oil-costs-cause-materials-prices-to-fall-in-november",
+   "why": "The monthly dip gives some relief on fuel-heavy inputs, but jobs bid a year ago were priced in a much cheaper market."
+  },
+  {
+   "art": "trades",
+   "body": "In a Minneapolis Fed survey, 53% of construction firms expect less activity over the next six months than a year earlier. Only 19% reported higher activity this fall, down from 32% last fall. Industrial work held up best.",
+   "date": "2026-12-15",
+   "dept": "trades",
+   "source": "Construction Dive",
+   "title": "Upper Midwest builders expect a slower six months",
+   "url": "https://constructiondive.com/news/minneapolis-fed-construction-survey-shrinking-backlogs-higher-costs/877336",
+   "why": "This covers one region, not Delaware or Pennsylvania, but it shows how fast a pipeline can thin once current jobs finish."
+  },
+  {
+   "art": "steel",
+   "body": "The Associated General Contractors' read of federal data puts prices for materials and consumables on new nonresidential work 11.5% above last November. That is about triple consumer inflation of 3.7%. Metals and petroleum products are the main drivers, with tariffs adding to metal prices.",
+   "date": "2026-12-16",
+   "dept": "trades",
+   "source": "Construction Briefing",
+   "title": "Nonresidential input costs are up 11.5% in a year",
+   "url": "https://constructionbriefing.com/news/non-residential-construction-prices-jump-115/8139468.article",
+   "why": "Owners on fixed-price contracts absorb this directly. It affects cash flow, and with it what they can commit to a plan."
+  },
+  {
+   "art": "market",
+   "body": "All 11 S&P sector funds closed lower on the day the New York Fed's president called inflation much too high. Energy, materials and industrials lost the most among the sectors we could confirm. Real estate was almost flat.",
+   "date": "2026-12-15",
+   "dept": "markets",
+   "source": "The Company Chronicle",
+   "title": "Every sector fund fell on Tuesday",
+   "url": "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026",
+   "why": "There was nowhere to hide inside US stocks that day, which is a simple way to explain what diversification across asset types is for."
+  },
+  {
+   "art": "sail",
+   "body": "Through Tuesday, Japan's Nikkei was up 15.6% for 2026 and South Korea's Kospi 18.9%. The S&P 500 was up 0.7%.",
+   "date": "2026-12-16",
+   "dept": "markets",
+   "source": "CNBC",
+   "title": "Overseas markets are far ahead of the US this year",
+   "url": "https://www.cnbc.com/2026/12/16/stock-markets-outperform-wall-street-dow-nasdaq.html",
+   "why": "Useful context when a client asks why they hold international funds. One year's lead doesn't predict the next."
+  },
+  {
+   "art": "shop",
+   "body": "November retail sales were unchanged from October, in this morning's Commerce Department report. Gas station sales fell 5.3%. Online sales rose 0.9% and restaurants 0.8%. The figures aren't adjusted for inflation.",
+   "date": "2026-12-16",
+   "dept": "economy",
+   "lead": true,
+   "short": "Leave out gas stations and November spending rose 0.5%.",
+   "source": "Associated Press",
+   "title": "Retail sales were flat, but only because gas got cheaper",
+   "url": "https://dailyjournal.net/2026/12/16/retail-sales-flatten-in-november-from-october-as-shoppers-spent-less-on-gas/",
+   "why": "Shoppers are still spending outside the pump, which gives the Fed less reason to ease off on rates."
+  },
+  {
+   "art": "dome",
+   "body": "The Federal Reserve lifted its target range by a quarter point to 4 to 4.25%, with all 12 voters in favor. It said the economy is expanding at a strong pace and inflation remains elevated.",
+   "date": "2026-12-09",
+   "dept": "economy",
+   "source": "Federal Reserve",
+   "title": "The Fed raised rates a week ago",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "why": "Equipment loans and credit lines tied to prime usually follow the Fed. Owners with floating-rate debt may feel it on their next statements."
+  },
+  {
+   "art": "sail",
+   "body": "That is $1,000 more than 2026. The standard catch-up for people 50 and over goes to $8,500, and the IRA limit stays at $7,500.",
+   "date": "2026-11-12",
+   "dept": "benefits",
+   "source": "IRS",
+   "title": "The 2027 401(k) limit rises to $25,500",
+   "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+   "why": "Payroll elections need updating before the first January pay run. Owners who max out will want the new number now."
+  },
+  {
+   "art": "sail",
+   "body": "For 2027 the SIMPLE deferral limit is $17,500, or $19,100 at employers with 25 or fewer employees. The overall limit for defined contribution plans is $75,000, up from $72,000.",
+   "date": "2026-12-02",
+   "dept": "benefits",
+   "source": "RSM",
+   "title": "SIMPLE and SEP plans go up too",
+   "url": "https://www.rsmus.com/insights/tax-alerts/2026/2027-retirement-fringe-benefit-plan-limits",
+   "why": "Many small trade shops run a SIMPLE. The higher small-employer limit is easy to miss."
+  },
+  {
+   "art": "dome",
+   "body": "The proposal would narrow which written communications advisers must keep, allow outsourced recordkeeping, and create a safe harbor for some off-channel messages at firms with policies to prevent them. Comments are open for 60 days after it is published in the Federal Register.",
+   "date": "2026-12-10",
+   "dept": "policy",
+   "source": "SEC",
+   "title": "SEC proposes easing adviser recordkeeping",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+   "why": "This one affects your own practice. It's only a proposal, so your firm's current texting and archiving rules still apply."
+  },
+  {
+   "art": "dome",
+   "body": "The SEC published supplementary guidance on advisers' responsibilities when they vote proxies for clients.",
+   "date": "2026-12-02",
+   "dept": "policy",
+   "source": "SEC",
+   "title": "New SEC guidance on advisers' proxy voting",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
+   "why": "Worth forwarding to your compliance contact if your firm votes proxies on clients' behalf."
+  },
+  {
+   "art": "dome",
+   "body": "The Small Business Tax Cut Act would increase the qualified business income deduction. It was introduced in April and sent to the House Ways and Means Committee, its latest listed action.",
+   "date": "2026-04-21",
+   "dept": "policy",
+   "source": "Congress.gov",
+   "title": "A bigger pass-through deduction is still just a bill",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8415/text",
+   "why": "Many contractors are pass-through businesses and may ask about it. It isn't law, so it shouldn't be in anyone's 2026 plan."
+  }
+ ],
+ "talk": {
+  "q": "“Your health renewal may come in high this year. Before you accept it, can we look at what else is available and what it does to your retirement plan budget?”",
+  "why": "Insurers proposed a median 14% increase for small groups in 2027, and January renewals are close."
+ },
+ "ticks": [
+  {
+   "c": "−1.30%",
+   "d": -1,
+   "n": "S&P 500",
+   "v": "6,893.46"
+  },
+  {
+   "c": "−1.62%",
+   "d": -1,
+   "n": "Dow",
+   "v": "47,713.51"
+  },
+  {
+   "c": "−0.87%",
+   "d": -1,
+   "n": "Nasdaq",
+   "v": "23,106.43"
+  },
+  {
+   "c": "−1.34%",
+   "d": -1,
+   "n": "Russell 2000",
+   "v": "2,585.55"
+  },
+  {
+   "c": "−0.02 points",
+   "d": 0,
+   "n": "10-year yield",
+   "v": "4.84%"
+  },
+  {
+   "c": "up from 24.61",
+   "d": 0,
+   "n": "VIX",
+   "v": "25.40"
+  },
+  {
+   "c": "raised 0.25 on Dec 9",
+   "d": 0,
+   "n": "Fed funds target",
+   "v": "4–4.25%"
+  }
+ ],
+ "updated": "9:20 AM ET"
+}

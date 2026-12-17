@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Overview</title>
+<meta name="description" content="MERIDIAN Overview: what happened since your last visit and where to put your attention first.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
+<style>
+*{box-sizing:border-box}
+:root{--accent:#5ee7ff;--gold:#f5c76b;--line:#5ee7ff2e;--ink:#e8edff;--mute:#a9b3d6;--hudbar:34px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#050913;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden;padding-bottom:calc(var(--hudbar) + 8px)}
+a{color:inherit}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:8px 12px;border-radius:8px}.skip:focus{left:8px}
+header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px 8px;flex-wrap:wrap}
+.logo{text-decoration:none}.logo b{display:block;font:500 clamp(20px,2.4vw,30px) Georgia,serif;letter-spacing:.24em}.logo small{color:var(--mute);font-size:12px;letter-spacing:.04em}
+.links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:9px;border:1px solid #ffffff2e;background:#0b1328b3;color:var(--ink);text-decoration:none;font:600 14px system-ui;cursor:pointer;backdrop-filter:blur(6px)}
+.btn:hover{border-color:var(--accent)}.btn.gold{background:linear-gradient(135deg,#f5c76b,#e9a84b);color:#1a1207;border:0;box-shadow:0 0 22px -6px #f5c76b}
+.btn.ghost{background:transparent}
+.btn:focus-visible,.att:focus-visible,.dock a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:clamp(290px,22vw,560px) minmax(0,1fr) clamp(320px,25vw,620px);grid-template-areas:"since center attn";gap:18px 22px;padding:6px 28px 24px;min-height:calc(100vh - 90px)}
+.center{grid-area:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:4px;min-height:560px}
+.center .eyebrow{font:600 11.5px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.center h1{font-size:clamp(26px,2.7vw,40px);line-height:1.12;margin:10px 0 8px;letter-spacing:-.01em;text-shadow:0 2px 24px #050913}
+.center .sit{color:#cfd6f3;max-width:56ch;margin:0;text-shadow:0 1px 12px #050913}
+.center .spacer{flex:1;min-height:300px;align-self:stretch}
+.center .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.glass{position:relative;background:linear-gradient(160deg,#0c1630d9,#080f22c4);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;backdrop-filter:blur(10px);box-shadow:0 20px 50px -30px #000}
+.glass::before{content:"";position:absolute;inset:-1px;border-radius:16px;pointer-events:none;background:linear-gradient(var(--accent),var(--accent)) 0 0/16px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/2px 16px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 100%/2px 16px no-repeat;opacity:.7}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ph h2{margin:0;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ph small{color:var(--mute);font-size:12px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.since{grid-area:since}.attn{grid-area:attn}
+/* attention queue */
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.att{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 10px;padding:9px 12px;border-radius:12px;background:#0f1a36cc;border:1px solid #ffffff14;border-left:3px solid var(--c);text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.att:hover,.att.on{transform:translateX(-3px);background:#14224acc;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.att .rank{grid-row:span 3;font:700 20px ui-monospace,Menlo,monospace;color:var(--c);line-height:1.1}
+.att .tag{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fb0dd}
+.att b{font-size:15px;line-height:1.3}
+.att p{margin:0;color:#c3cbea;font-size:13px;line-height:1.4}
+.att .meter{grid-column:2;display:flex;align-items:center;gap:8px;margin-top:4px;font:500 10.5px ui-monospace,Menlo,monospace;color:#8c97c2}
+.att .meter span{flex:1;height:4px;border-radius:9px;background:#ffffff14;overflow:hidden}.att .meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),#fff)}
+.up{color:#7fb6ff}.down{color:#ff8a80}
+/* feed */
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:340px;overflow:auto;scrollbar-width:thin}
+.feed li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;padding:8px 4px;border-top:1px solid #ffffff0f;font-size:13px}
+.feed li:first-child{border-top:0}
+.feed time{font:500 11px ui-monospace,Menlo,monospace;color:#8c97c2;padding-top:2px}
+.feed .src{display:inline-block;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:1px 6px;border-radius:5px;margin-right:6px;background:#ffffff12;color:var(--c,#cfd6f3);vertical-align:1px}
+.feed a{text-decoration:none}.feed a:hover{text-decoration:underline}
+.note{color:var(--mute);font-size:12.5px;margin:8px 0 0}
+.clock{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clock li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:13px}
+.clock .d{font:700 11px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.06em;padding-top:2px}.clock .d.today{color:#fff}
+.clock small{display:block;color:var(--mute)}
+/* department dock */
+.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:14px;text-align:left}
+.dock a{position:relative;display:grid;gap:2px;padding:8px 10px 9px;border-radius:12px;background:#0b1430d0;border:1px solid #ffffff17;text-decoration:none;backdrop-filter:blur(8px);overflow:hidden}
+.dock a::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c);opacity:calc(.25 + var(--h,0)*.75);box-shadow:0 0 calc(var(--h,0)*18px) var(--c)}
+.dock a:hover,.dock a.on{border-color:var(--c);background:#111d40e0}
+.dock b{font-size:13px}.dock span{font:500 11px ui-monospace,Menlo,monospace;color:#9fb0dd}
+.dock .heat{height:4px;border-radius:9px;background:#ffffff12;overflow:hidden;margin-top:4px}.dock .heat i{display:block;height:100%;background:var(--c)}
+.controls{position:relative;z-index:3;display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:0 28px 18px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
+.voicebox{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.voicehint{color:var(--mute);max-width:46ch}
+.controls select,.controls button{background:#0b1328;color:var(--ink);border:1px solid #ffffff2e;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.controls p{margin:0 auto 0 0;max-width:80ch}
+.voicewave{display:inline-flex;gap:2px;align-items:center;height:14px}.voicewave i{width:2px;height:4px;background:var(--accent);border-radius:2px}
+.voicewave.on i{animation:vw .9s ease-in-out infinite}.voicewave i:nth-child(2n){animation-delay:.2s}.voicewave i:nth-child(3n){animation-delay:.4s}
+@keyframes vw{50%{height:14px}}
+.stage::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#02040bcc 100%),linear-gradient(180deg,#02040b99 0,transparent 18%)}
+.center .spacer{position:relative}
+.corekey{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);margin:0;display:flex;gap:6px 8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:100%;font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.04em;color:#b9c3e8;text-shadow:0 1px 8px #050913}
+.corekey span{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#070d22b3;border:1px solid #ffffff17}
+.corekey i{width:14px;height:3px;border-radius:2px;background:var(--k)}
+.corekey i.bars{height:9px;background:repeating-linear-gradient(90deg,#a99bff 0 2px,transparent 2px 4px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.loading{color:var(--mute)}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(300px,340px)}.dock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+ header.hq{padding:14px 16px 4px}
+ .stage{display:flex;flex-direction:column;padding:4px 16px 18px;gap:14px}
+ .center{display:contents}.center>*{text-align:center;align-self:center}.center .spacer{min-height:420px;order:0;width:100%}
+ .corekey{font-size:10px;letter-spacing:0;gap:5px}
+ .center .ctas{order:1}.attn{order:2}.since{order:3}.center .dock{order:4;margin-top:0}
+ .feed{max-height:none}
+ .dock{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .controls{padding:0 16px 16px}
+}
+@media(prefers-reduced-motion:reduce){.att,.att:hover{transition:none;transform:none}.voicewave.on i{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#attnH">Skip to what needs attention</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main class="stage" id="app" aria-busy="true">
+ <section class="center" aria-labelledby="headline">
+  <span class="eyebrow" id="eyebrow">MERIDIAN Overview</span>
+  <h1 id="headline">Reading the overnight data…</h1>
+  <p class="sit" id="sit"></p>
+  <div class="spacer" id="coreZone"><p class="corekey" id="coreKey" hidden></p></div>
+  <div class="ctas"><button type="button" class="btn" id="speak">▶ Brief me out loud</button><span class="voicewave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="btn ghost" id="cmd">⌘K Search everything</button></div>
+  <nav class="dock" id="dock" aria-label="Departments"></nav>
+ </section>
+ <section class="col since" aria-labelledby="sinceH">
+  <div class="glass"><div class="ph"><h2 id="sinceH">Since you were last here</h2><small id="sinceWhen"></small></div><ul class="feed" id="feed"><li class="loading">Loading…</li></ul><p class="note" id="sinceNote"></p></div>
+  <div class="glass"><div class="ph"><h2 id="clockH">On the clock</h2><small>From the brief’s calendar</small></div><ul class="clock" id="clock" aria-labelledby="clockH"></ul></div>
+ </section>
+ <section class="col attn" aria-labelledby="attnH">
+  <div class="glass"><div class="ph"><h2 id="attnH">Direct your attention</h2><small>Ranked by MERIDIAN</small></div><ol class="queue" id="queue"></ol><p class="note">Points come from unusual data moves (against each series’ own history), the calendar, the brief’s talking point, new advisor rules and your tracked bills.</p></div>
+ </section>
+</main>
+<div class="controls"><p id="foot"></p><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('home');
+await M.load();
+const S=M.S,now=Date.now();
+const DEPT={
+ brief:['Morning Brief','brief.html','#f5c76b'],
+ markets:['Markets','markets.html','#a77bff'],
+ economy:['Economy','economy.html','#2dd4bf'],
+ industry:['Industry','industry.html','#f5a35b'],
+ politics:['Politics','politics.html','#e879f9'],
+ fp:['Financial Policy','financial-policy.html','#60a5fa'],
+ innovation:['Planning ideas','planning.html','#a3e635'],
+ learn:['Learn','learn.html','#cbd5e1']};
+const GROUP={labor:['economy','Jobs','economy.html#jobs'],inflation:['economy','Inflation','economy.html#inflation'],consumer:['economy','Consumers','economy.html#consumers'],trades:['industry','Construction','industry.html#construction'],growth:['economy','Growth','economy.html#growth'],credit:['economy','Credit','economy.html#credit'],liquidity:['economy','Fed & liquidity','economy.html#fed'],global:['economy','Global','economy.html#global'],markets:['markets','Markets','markets.html#pulse'],rates:['markets','Rates','markets.html#rates']};
+const FREQ={d:'daily',w:'weekly',m:'monthly',q:'quarterly'};
+const series=(M.markets?.series||[]).filter(s=>s.obs?.length>3&&!s.id.endsWith('_CH'));
+
+/* ---- visit memory: what changed since the last visit on this device ---- */
+const lastDates=Object.fromEntries(series.map(s=>[s.id,s.obs.at(-1)[0]]));
+const prev=M.store.get('hq',null);
+let base=null;
+if(prev){base=now-prev.seen<30*60e3?(prev.base||null):{t:prev.seen,last:prev.last||{}}}
+M.store.set('hq',{seen:now,last:lastDates,base});
+const since=base?base.t:now-24*36e5;
+const ago=t=>{const m=Math.max(0,Math.round((now-t)/6e4));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+
+/* ---- signals ---- */
+const reg=M.markets?M.regime():null,mkt=M.marketStatus();
+const moves=series.map(s=>{const z=M.surprise(s);if(!z)return null;return{s,z:z.z,L:M.latest(s)}}).filter(Boolean).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
+const brief=M.brief,briefCur=brief?.date===M.todayNY,lead=brief?.stories?.find(x=>x.lead)||brief?.stories?.[0],talk=[].concat(brief?.talk||[])[0];
+const rel=(M.research?.items||[]).map(r=>({...r,t:Date.parse(r.published||r.collected)})).filter(r=>r.t).sort((a,b)=>b.t-a.t);
+const ADV=/advis|retire|401|fiduciar|erisa|broker|custod|marketing rule|investor|annuit|health|benefit|small business/i;
+const items=[];
+// 1. unusual moves, one item per data group
+const byG={};moves.filter(m=>Math.abs(m.z)>=2).forEach(m=>(byG[m.s.group]=byG[m.s.group]||[]).push(m));
+Object.entries(byG).forEach(([g,ms])=>{const[dep,gl,href]=GROUP[g]||['economy',g,'economy.html'],top=ms[0],z=Math.abs(top.z),verb=top.L.ch.d>0?'rose':top.L.ch.d<0?'fell':'held';
+ items.push({dep,href,score:Math.min(96,46+z*12+(ms.length-1)*4),tag:`${DEPT[dep][0]} · ${gl}`,title:`${top.s.label} ${verb} ${top.L.ch.t.replace(/^\+/,'')}${ms.length>1?` (+${ms.length-1} more)`:''}`,
+  why:`${(x=>x?x.label+': '+x.why+' ':'')(M.meaning(top.s))}${z.toFixed(1)}× its typical ${FREQ[top.s.freq]||''} move, ${M.dateLabel(top.s)}.${ms.length>1?' Also unusual: '+ms.slice(1,3).map(m=>m.s.label).join(', ')+'.':''}`})});
+// 2. client talking point and lead story
+if(talk)items.push({dep:'brief',href:'brief.html#talk',score:briefCur?74:38,tag:'Brief · Say it to a client',title:'A client conversation is ready',why:talk.why||talk.q});
+if(lead)items.push({dep:'brief',href:'brief.html#stories',score:briefCur?60:30,tag:'Brief · Lead story',title:lead.title,why:lead.why||lead.short||''});
+// 3. calendar: today and tomorrow
+const dayDiff=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(M.todayNY+'T12:00:00'))/864e5);
+const calDept=w=>/hous|build|homebuild|construct|lennar/i.test(w)?'industry':/gdp|pce|inflation|cpi|jobs|claims|payroll|retail|durable/i.test(w)?'economy':'markets';
+(brief?.calendar||[]).forEach(c=>{const k=dayDiff(c.date);if(k<0||k>1)return;const dep=calDept(c.what);items.push({dep,href:DEPT[dep][1],score:k===0?64:48,tag:`${k===0?'Today':'Tomorrow'} · Calendar`,title:c.what,why:c.note||'On the calendar.'})});
+// 4. market posture
+const vix=S('VIXCLS'),vx=vix?M.latest(vix).v:null;
+if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`, with the VIX at ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
+else if(reg)items.push({dep:'markets',href:'markets.html#regime',score:22,tag:'Markets · Regime',title:`Markets read ${reg.lean}`,why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals.`});
+// 5. advisor-related official releases
+const newRel=rel.filter(r=>r.t>since),advRel=(newRel.length?newRel:rel.filter(r=>r.t>now-3*864e5)).filter(r=>(r.source==='SEC'||r.source==='DOL')&&ADV.test(r.title+' '+(r.summary||'')));
+if(advRel.length)items.push({dep:'fp',href:'financial-policy.html#releases',score:Math.min(70,36+advRel.length*7),tag:'Financial Policy · SEC & DOL',title:`${advRel.length} SEC/DOL release${advRel.length>1?'s':''} touch advisors, plans or investors`,why:'Latest: '+advRel[0].title});
+const fedRel=rel.filter(r=>r.t>Math.min(since,now-2*864e5)&&r.source==='Federal Reserve');
+if(fedRel.length)items.push({dep:'markets',href:'markets.html#releases',score:24+fedRel.length*3,tag:'Markets · Federal Reserve',title:`${fedRel.length} Federal Reserve release${fedRel.length>1?'s':''}`,why:'Latest: '+fedRel[0].title});
+// 6. trades stories, your tracked bills, learning
+const trades=(brief?.stories||[]).filter(s=>s.dept==='trades');
+if(trades.length>=2)items.push({dep:'industry',href:'industry.html',score:briefCur?40:22,tag:'Industry · The trades',title:`${trades.length} trades stories in the brief`,why:trades.slice(0,2).map(s=>s.title).join(' · ')});
+const pol=(brief?.stories||[]).filter(s=>s.dept==='policy');
+if(pol.length)items.push({dep:'politics',href:'politics.html',score:briefCur?30:16,tag:'Politics · Policy stories',title:pol[0].title,why:pol.length>1?`Plus ${pol.length-1} more policy stor${pol.length>2?'ies':'y'} today.`:(pol[0].why||'')});
+const bills=M.store.get('bills',[]);
+if(bills.length)items.push({dep:'politics',href:'politics.html',score:26,tag:'Politics · Your tracker',title:`${bills.length} bill${bills.length>1?'s':''} on your watch list`,why:'Check for status changes: '+bills.slice(0,2).map(b=>b.name).join(', ')});
+const acad=Object.keys(M.store.get('academy',{})).length;
+items.push({dep:'learn',href:'learn.html#academy',score:12,tag:'Learn · Academy',title:acad>=12?'Academy complete':`Week ${acad+1} of 12 is next`,why:brief?.learn?.t?'Today’s concept: '+brief.learn.t:'A few minutes keeps the streak.'});
+items.push({dep:'innovation',href:'planning.html',score:10,tag:'Innovation · Strategy finder',title:'Match a strategy to a client situation',why:'Nine owner situations, with a tax-drag calculator.'});
+items.sort((a,b)=>b.score-a.score);
+const heat={};Object.keys(DEPT).forEach(k=>heat[k]=0);items.forEach(i=>heat[i.dep]+=i.score);
+const hMax=Math.max(1,...Object.values(heat));
+const top=items.slice(0,5),urgent=Math.min(5,items.filter(i=>i.score>=50).length);
+
+/* ---- headline ---- */
+const hr=+new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'});
+const greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+$('eyebrow').textContent='MERIDIAN Overview · '+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'});
+$('headline').textContent=`${greet}. ${urgent?`${urgent>1?['','','Two','Three','Four','Five'][urgent]+' things deserve':'One thing deserves'} your attention.`:'A quiet tape. Nothing urgent.'}`;
+const msTxt=(x=>x.charAt(0).toUpperCase()+x.slice(1))(mkt.text.replace(' · ',', ').toLowerCase().replace('nyse','NYSE'));
+
+/* ---- since feed ---- */
+const feed=[];
+newRel.slice(0,12).forEach(r=>feed.push({t:r.t,src:r.source,c:r.source==='SEC'?'#60a5fa':r.source==='BEA'?'#2dd4bf':r.source==='DOL'?'#f472b6':'#a77bff',title:r.title,url:M.safeUrl(r.url)}));
+let printed=[];
+if(base){printed=series.filter(s=>base.last[s.id]&&base.last[s.id]!==lastDates[s.id]);const gen=Date.parse(M.markets.generated)||now;
+ printed.slice(0,10).forEach(s=>{const L=M.latest(s);feed.push({t:gen,src:'DATA',c:'#f5c76b',title:`${s.label} ${M.fmtVal(s,L.v)} (${L.ch.t||'unchanged'}), ${M.dateLabel(s)}`,go:GROUP[s.group]?.[2]})})}
+if(brief&&Date.parse(brief.date+'T09:00:00-05:00')>since)feed.push({t:Date.parse(brief.date+'T09:00:00-05:00'),src:'BRIEF',c:'#f5c76b',title:`Morning Brief published (${brief.updated||'today'}): ${lead?.title||''}`,go:'brief.html'});
+feed.sort((a,b)=>b.t-a.t);
+$('sinceWhen').textContent=base?'since '+when(base.t):'last 24 hours';
+$('feed').replaceChildren(...(feed.length?feed.map(f=>el('li',{},el('time',{datetime:new Date(f.t).toISOString(),text:ago(f.t)}),el('div',{},el('span',{class:'src',style:`--c:${f.c}`,text:f.src}),f.url?el('a',{href:f.url,target:'_blank',rel:'noopener',text:f.title}):f.go?el('a',{href:f.go,text:f.title}):el('span',{text:f.title})))):[el('li',{},el('time',{text:'—'}),el('span',{text:'Nothing new from the official feeds since your last visit.'}))]));
+$('sinceNote').textContent=base?`${newRel.length} official release${newRel.length===1?'':'s'} and ${printed.length} new data print${printed.length===1?'':'s'} since ${when(base.t)}.`:'First visit on this device, so this shows the last 24 hours. Next time it starts from your last visit.';
+$('sit').textContent=[base?`Since ${when(base.t)}: ${newRel.length} release${newRel.length===1?'':'s'}, ${printed.length} new data print${printed.length===1?'':'s'}`:`${newRel.length} official release${newRel.length===1?'':'s'} in the last day`,reg&&`markets read ${reg.lean}`,msTxt].filter(Boolean).join(' · ')+'.';
+
+/* ---- calendar ---- */
+const cal=(brief?.calendar||[]).filter(c=>dayDiff(c.date)>=0).slice(0,5);
+$('clock').replaceChildren(...(cal.length?cal.map(c=>{const k=dayDiff(c.date);return el('li',{},el('span',{class:'d'+(k===0?' today':''),text:k===0?'TODAY':k===1?'TOMORROW':M.fmtDay(c.date,{weekday:'short',month:'short',day:'numeric'}).toUpperCase()}),el('div',{},el('span',{text:c.what}),c.note?el('small',{text:c.note}):null))}):[el('li',{},el('span',{class:'d',text:'—'}),el('span',{text:'No dated events in the latest brief.'}))]));
+
+/* ---- attention queue ---- */
+let focus=null;const setFocus=k=>{focus=k;document.querySelectorAll('[data-dep]').forEach(n=>n.classList.toggle('on',n.dataset.dep===k));if(paused)draw()};
+$('queue').replaceChildren(...top.map((it,i)=>{const a=el('a',{class:'att',href:it.href,'data-dep':it.dep,style:`--c:${DEPT[it.dep][2]}`},el('span',{class:'rank',text:String(i+1).padStart(2,'0')}),el('span',{class:'tag',text:it.tag}),el('b',{text:it.title}),el('p',{text:it.why}),el('span',{class:'meter'},el('span',{},el('i',{style:`width:${Math.round(it.score)}%`})),Math.round(it.score)+' pts'));
+ a.addEventListener('pointerenter',()=>setFocus(it.dep));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(it.dep));a.addEventListener('blur',()=>setFocus(null));return el('li',{},a)}));
+
+/* ---- department dock ---- */
+const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC/DOL items',innovation:'9 situations',learn:acad+' of 12 weeks'};
+$('dock').replaceChildren(...Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length,hv=heat[k]/hMax;const a=el('a',{href:h,'data-dep':k,style:`--c:${c};--h:${hv.toFixed(2)}`},el('b',{text:l}),el('span',{text:live[k]||''}),el('span',{text:n?`${n} signal${n>1?'s':''}`:'calm'}),el('span',{class:'heat'},el('i',{style:`width:${Math.round(hv*100)}%`})));
+ a.addEventListener('pointerenter',()=>setFocus(k));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(k));a.addEventListener('blur',()=>setFocus(null));return a}));
+$('foot').textContent=`Data: FRED (collected ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}), Fed, SEC and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser. For your own research; not investment advice.`;
+
+/* ---- voice ---- */
+const wave=$('wave'),sp=$('speak');
+if(!M.voice.ok)sp.hidden=true;else $('pause').before(M.voice.picker());
+sp.onclick=()=>{if(M.voice.speaking()){M.voice.stop();return}const txt=[$('headline').textContent,$('sit').textContent,...top.map((it,i)=>`${['First','Second','Third','Fourth','Fifth'][i]}: ${it.title.replace(/[.!?]$/,'')}. ${/[.!?]$/.test(it.why)?it.why:it.why+'.'}`),'That’s the picture. Have a great day.'].join(' ');
+ M.voice.speak(txt,{onstart:()=>{wave.classList.add('on');sp.textContent='■ Stop'},onend:()=>{wave.classList.remove('on');sp.textContent='▶ Brief me out loud'}})};
+$('cmd').onclick=()=>M.command();
+$('app').setAttribute('aria-busy','false');
+
+/* ---- the scene: a core with every department in orbit; brightness = how much needs attention there ---- */
+const cv=$('sky'),ctx=cv.getContext('2d');if(!ctx)return;
+const FX=M.fx({accent:'#8f7bff'});const spx=S('SP500'),ring=spx?M.win(spx).map(o=>o[1]):null;
+const stars=Array.from({length:240},(_,i)=>{const r=Math.sin(i*127.1)*43758.5453;const f=x=>x-Math.floor(x);return[f(r),f(r*1.7),f(r*2.3)*1.3+.2,f(r*3.1)*6]});
+const deps=Object.keys(DEPT);
+let W=0,H=0,t=M.reduced?6:0,last=0,raf=0,paused=M.reduced,rate=1,ptr=null,hit=[],CI=null;
+const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
+/* ---- environment depth: a prerendered planet (city lights, trade routes, atmosphere), a spinning orbital disk,
+   shockwaves and a corona from the core, an energy arc to the busiest department, and foreground dust.
+   Phones get fewer layers; reduced motion keeps everything still. ---- */
+const LITE=M.perf.tier<2||innerWidth<700,hexA=M.hexA;
+const sprite=(col,w=64,h=64)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.translate(w/2,h/2);g.scale(w/2,h/2);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,hexA(col,1));gr.addColorStop(.3,hexA(col,.35));gr.addColorStop(1,hexA(col,0));g.fillStyle=gr;g.fillRect(-1,-1,2,2);return c};
+const SPR={gold:sprite('#f5c76b'),violet:sprite('#a99bff'),cyan:sprite('#5ee7ff'),white:sprite('#ffffff'),spike:sprite('#d9ccff',128,8)};
+const fr=x=>x-Math.floor(x),hrand=(a,b=0)=>fr(Math.sin(a*12.9898+b*78.233)*43758.5453);
+/* ---- night Earth along the bottom of the screen: real coastlines (Natural Earth land mask in assets/earth-land.png),
+   city lights, shipping lanes with ships under way, and flights between hubs. The globe itself is drawn once per
+   resize into the env canvas; only ships, flights and a few glints move each frame. Counts scale with M.perf.detail(). ---- */
+let env=null,envTop=0,DPR=1,E=null,landData=null,LW=0,LH=0,lanes=[],ships=[],flights=[],hubs=[],links=[],lastE=0;
+const D2R=Math.PI/180;
+{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');LW=c.width=img.width;LH=c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);landData=g.getImageData(0,0,LW,LH).data;if(W){buildEnv();draw()}};img.src='assets/earth-land.png?v=20261216'}
+const landF=(lat,lon)=>{if(!landData)return 0;const fx=(lon+180)/360*LW-.5,fy=(90-lat)/180*LH-.5,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0,at=(x,y)=>landData[((Math.min(LH-1,Math.max(0,y)))*LW+(((x%LW)+LW)%LW))*4]>127?1:0;return(at(x0,y0)*(1-ax)+at(x0+1,y0)*ax)*(1-ay)+(at(x0,y0+1)*(1-ax)+at(x0+1,y0+1)*ax)*ay};
+const isLand=(lat,lon)=>{if(!landData)return false;const x=((Math.floor((lon+180)/360*LW)%LW)+LW)%LW,y=Math.min(LH-1,Math.max(0,Math.floor((90-lat)/180*LH)));return landData[(y*LW+x)*4]>127};
+// [lat, lon, weight 1..10]: the Atlantic world, which is what faces the camera
+const CITIES=[[40.7,-74,10],[42.4,-71.1,6],[39.95,-75.2,6],[38.9,-77,6],[39.3,-76.6,4],[35.2,-80.8,4],[33.75,-84.4,7],[25.8,-80.2,7],[28.5,-81.4,4],[27.95,-82.5,4],[30.3,-81.7,3],[32.8,-79.9,2],[36.85,-76.3,3],[35.8,-78.6,3],[36.2,-86.8,4],[38.25,-85.8,3],[39.1,-84.5,3],[39.96,-83,4],[41.5,-81.7,4],[40.4,-80,4],[42.9,-78.9,3],[43.05,-76.15,2],[42.3,-83,6],[41.9,-87.6,9],[43.05,-87.9,4],[44.98,-93.3,5],[38.6,-90.2,5],[39.1,-94.6,4],[39.77,-86.15,4],[35.15,-90.05,3],[29.95,-90.1,4],[29.76,-95.4,8],[32.8,-96.8,8],[30.3,-97.75,5],[29.4,-98.5,5],[35.5,-97.5,3],[36.15,-95.99,3],[33.5,-86.8,3],[30.7,-88.04,2],[39.74,-105,5],[33.45,-112.07,6],[45.5,-73.6,6],[43.65,-79.4,8],[45.4,-75.7,4],[46.8,-71.2,3],[44.65,-63.6,2],[47.56,-52.7,1],[49.9,-97.1,2],[23.1,-82.4,4],[18.5,-69.9,4],[18.45,-66.1,4],[18.0,-76.8,3],[19.4,-99.1,9],[20.7,-103.35,5],[25.7,-100.3,5],[21.0,-89.6,3],[19.2,-96.1,2],[14.6,-90.5,3],[13.7,-89.2,2],[12.1,-86.25,2],[9.9,-84.1,3],[8.98,-79.5,3],[10.5,-66.9,5],[10.65,-71.6,3],[4.7,-74.1,6],[6.25,-75.6,4],[10.4,-75.5,3],[-0.2,-78.5,3],[-2.2,-79.9,3],[-12.05,-77.05,6],[-3.7,-38.5,4],[-8.05,-34.9,4],[-12.97,-38.5,4],[-15.8,-47.9,4],[-19.9,-43.9,5],[-22.9,-43.2,8],[-23.55,-46.6,10],[-25.4,-49.3,4],[-30.0,-51.2,4],[-34.6,-58.4,8],[-34.9,-56.2,3],[-33.45,-70.65,6],[-1.45,-48.5,3],[51.5,-0.1,9],[53.5,-2.25,5],[52.5,-1.9,5],[53.4,-3.0,3],[55.95,-3.2,2],[55.85,-4.25,3],[53.35,-6.25,4],[51.45,-2.6,2],[48.85,2.35,9],[45.75,4.85,4],[43.3,5.4,4],[43.6,1.45,3],[44.85,-0.6,3],[47.2,-1.55,2],[50.6,3.05,3],[50.85,4.35,5],[51.2,4.4,4],[52.37,4.9,5],[51.9,4.5,5],[52.5,13.4,7],[53.55,10,5],[50.1,8.7,5],[48.15,11.6,5],[51.2,6.8,6],[51.45,7.0,6],[50.95,6.95,5],[48.8,9.2,4],[47.4,8.55,4],[46.2,6.15,3],[45.45,9.2,7],[45.05,7.7,4],[41.9,12.5,6],[40.85,14.25,5],[44.5,11.35,3],[43.8,11.25,3],[45.45,12.3,3],[38.1,13.35,3],[40.4,-3.7,7],[41.4,2.15,6],[39.45,-0.4,4],[37.4,-6.0,4],[36.7,-4.4,3],[43.3,-2.95,3],[38.7,-9.15,5],[41.15,-8.6,4],[48.2,16.4,5],[50.1,14.4,4],[47.5,19.05,4],[52.25,21,5],[50.05,19.95,3],[44.4,26.1,4],[42.7,23.3,3],[44.8,20.45,3],[37.95,23.7,5],[40.6,22.95,3],[41.0,28.95,9],[39.9,32.85,5],[38.4,27.15,4],[55.7,12.55,4],[59.9,10.75,3],[59.3,18.05,4],[60.15,24.95,3],[55.75,37.6,9],[59.95,30.3,6],[50.45,30.5,5],[46.5,30.7,3],[30.05,31.25,9],[31.2,29.9,6],[36.8,10.2,4],[36.75,3.05,5],[35.7,-0.6,3],[33.6,-7.6,5],[34.0,-6.85,3],[31.6,-8.0,3],[35.75,-5.8,3],[32.9,13.2,3],[14.7,-17.45,4],[5.6,-0.2,4],[6.45,3.4,8],[9.05,7.5,4],[12.0,8.5,4],[5.35,-4.0,5],[6.3,-10.8,2],[3.85,11.5,3],[4.05,9.7,3],[-4.3,15.3,6],[-8.85,13.25,5],[32.1,34.8,5],[33.9,35.5,4],[31.95,35.9,4],[33.5,36.3,4],[24.7,46.7,6],[21.5,39.2,5],[25.2,55.3,6],[29.4,47.95,4],[33.3,44.4,6],[15.6,32.5,5],[9.0,38.75,5],[-1.3,36.8,5],[-26.2,28.05,7],[-33.9,18.4,5],[-29.85,31.0,4],[64.15,-21.9,1],[21.3,-157.85,2],[37.77,-122.4,7],[34.05,-118.25,9],[47.6,-122.3,6],[45.5,-122.7,4],[32.7,-117.15,5],[36.17,-115.14,4],[40.76,-111.9,3]];
+// shipping lanes as ocean waypoints [lat, lon]
+const LANES=[[[40.4,-73.8],[40.6,-69],[42,-55],[46,-35],[48.6,-15],[49.6,-5],[50.6,0.5],[51.9,3.8]],[[36.0,-5.8],[36.3,-12],[38,-35],[39.8,-60],[40.3,-73]],[[9.4,-79.9],[13,-77.5],[17.5,-74.6],[20.1,-73.6],[24,-72],[33,-74],[40.2,-73.6]],[[29.3,-94.6],[27,-90],[24.2,-83],[24.6,-80],[27.5,-79.6],[33,-75],[45,-35],[49.5,-6],[51.5,2.5]],[[-23.9,-46.3],[-20,-38],[-5,-32],[10,-25],[25,-18],[35.9,-7],[36.0,-5.6]],[[36.0,-5.6],[36.8,0],[37.6,10],[36,15],[34,25],[31.5,32.3]],[[44.5,-63.3],[46,-50],[51,-25],[53.3,-6.5],[53.4,-3.3]],[[6.3,3.3],[4.5,-5],[8,-15],[15,-19],[27,-17],[36,-10],[43.5,-9.5],[48.5,-5.5],[50.5,0.5],[51.9,3.9]],[[-34,18.3],[-25,10],[-5,2],[4,-5]],[[18.3,-64.8],[20,-50],[30,-30],[38,-12],[36.1,-6]],[[25.8,-80],[26.5,-77],[22,-70],[18.6,-67],[15,-62],[10.7,-61.6]],[[37.8,-122.6],[33.7,-118.3]],[[10.5,-75.6],[12,-72],[11,-64],[10.7,-61.5]]];
+function proj(lat,lon,alt=0){const dl=lon-E.lon0,cl=Math.cos(lat),r=E.R*(1+alt),x=r*cl*Math.sin(dl),y=r*(E.cl0*Math.sin(lat)-E.sl0*cl*Math.cos(dl)),z=E.sl0*Math.sin(lat)+E.cl0*cl*Math.cos(dl);return[E.cx+x,E.cy-y,z]}
+function along(pts,u){const n=pts.length-1,f=Math.min(n-1e-6,Math.max(0,u*n)),i=Math.floor(f),k=f-i,a=pts[i],b=pts[i+1];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+function densify(wp){const out=[];for(let i=0;i+1<wp.length;i++){const[a1,o1]=wp[i],[a2,o2]=wp[i+1],n=Math.max(2,Math.ceil(Math.hypot(a2-a1,o2-o1)/.6));for(let j=0;j<n;j++)out.push([(a1+(a2-a1)*j/n)*D2R,(o1+(o2-o1)*j/n)*D2R])}out.push(wp.at(-1).map(v=>v*D2R));return out}
+function gc(a,b,n=48){const[la1,lo1]=a,[la2,lo2]=b,v=(la,lo)=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],p=v(la1,lo1),q=v(la2,lo2),d=Math.acos(Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2]))||1e-6,out=[];
+ for(let i=0;i<=n;i++){const k=i/n,s1=Math.sin((1-k)*d)/Math.sin(d),s2=Math.sin(k*d)/Math.sin(d),x=s1*p[0]+s2*q[0],y=s1*p[1]+s2*q[1],z=s1*p[2]+s2*q[2];out.push([Math.asin(z),Math.atan2(y,x),Math.sin(k*Math.PI)*Math.min(.035,d*.05)])}return out}
+function buildEnv(){
+ const narrow=W<960,det=M.perf.detail?M.perf.detail():1;
+ const R=narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=H*(narrow?.76:.64),lat0=(narrow?-40:-22)*D2R,lon0=(narrow?-68:-22)*D2R;
+ E={R,cx:W/2,cy:limb+R,lat0,lon0,cl0:Math.cos(lat0),sl0:Math.sin(lat0),limb};
+ envTop=Math.max(0,Math.floor(limb-H*.12));const eh=Math.max(1,H-envTop);
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*DPR));c.height=Math.max(1,Math.round(eh*DPR));const g=c.getContext('2d');g.scale(DPR,DPR);g.translate(0,-envTop);
+ // atmosphere glow above the limb
+ const at=g.createRadialGradient(E.cx,E.cy,R*.998,E.cx,E.cy,R+H*.12);at.addColorStop(0,'rgba(110,180,255,.5)');at.addColorStop(.1,'rgba(90,150,255,.2)');at.addColorStop(.5,'rgba(124,92,255,.06)');at.addColorStop(1,'rgba(124,92,255,0)');g.fillStyle=at;g.fillRect(0,envTop,W,eh);
+ // the globe, raster at reduced resolution: ocean, land, glowing coastlines
+ if(landData){const s=narrow?.75:1,gw=Math.ceil(W/s),gh=Math.ceil((H-limb)/s)+1,img=g.createImageData?null:null,oc=document.createElement('canvas');oc.width=gw;oc.height=gh;const og=oc.getContext('2d'),id=og.createImageData(gw,gh),px=id.data,land=new Uint8Array(gw*gh),zz=new Float32Array(gw*gh);
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const x=(i*s-E.cx)/R,y=(E.cy-(limb+j*s))/R,rho=Math.hypot(x,y);if(rho>=1)continue;const cz=Math.sqrt(1-rho*rho),sc=rho,lat=Math.asin(cz*E.sl0+(rho?y*sc*E.cl0/rho:0)),lon=lon0+Math.atan2(x*sc,rho*cz*E.cl0-y*sc*E.sl0);const k=j*gw+i;zz[k]=cz;land[k]=1+Math.round(landF(lat/D2R,lon/D2R)*254)}
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const k=j*gw+i,L=land[k];if(!L)continue;const z=zz[k],rim=Math.pow(1-z,6),o=k*4,cov=(L-1)/254,coast=1-Math.min(1,Math.abs(cov-.5)*2.2);
+   px[o]=4+cov*12+rim*28+coast*40;px[o+1]=10+cov*20+rim*48+coast*110;px[o+2]=28+cov*34+rim*88+coast*170;px[o+3]=255}
+  og.putImageData(id,0,0);g.imageSmoothingEnabled=true;g.drawImage(oc,0,limb,gw*s,gh*s)}
+ else{const pg=g.createRadialGradient(E.cx,E.cy-R,R*.15,E.cx,E.cy,R);pg.addColorStop(0,'#173a7a');pg.addColorStop(.2,'#0b1a3f');pg.addColorStop(1,'#050913');g.fillStyle=pg;g.beginPath();g.arc(E.cx,E.cy,R,0,7);g.fill()}
+ g.save();g.beginPath();g.arc(E.cx,E.cy,R,0,7);g.clip();g.globalCompositeOperation='lighter';
+ // faint graticule
+ g.strokeStyle='rgba(94,231,255,.06)';g.lineWidth=1;for(let la=-30;la<=75;la+=15){g.beginPath();let m=0;for(let lo=-180;lo<=60;lo+=2){const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}
+ for(let lo=-180;lo<=60;lo+=15){g.beginPath();let m=0;for(let la=-60;la<=80;la+=2){const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}
+ // city lights: clustered around real cities, only on land
+ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,gauss=()=>(rnd()+rnd()+rnd()-1.5)*1.15;hubs=[];
+ if(landData)for(const[la,lo,w]of CITIES){const[x0,y0,z0]=proj(la*D2R,lo*D2R);if(z0<.02||y0<limb-4||x0<-60||x0>W+60)continue;const n=Math.round((16+w*w*4.5)*det),spr=.25+w*.07;
+  for(let i=0;i<n;i++){const a=la+gauss()*spr,b=lo+gauss()*spr*1.3;if(!isLand(a,b))continue;const[x,y,z]=proj(a*D2R,b*D2R);if(z<0)continue;const hot=rnd();g.fillStyle=hot<.12?'rgba(255,244,220,.95)':`rgba(255,${190+rnd()*40|0},${100+rnd()*60|0},${.35+rnd()*.55})`;const sz=hot<.12?1.8:1.3;g.fillRect(x,y,sz,sz*Math.max(.5,z))}
+  const gs=(6+w*3.2)*(.6+z0*.6);g.globalAlpha=.3+w*.045;g.drawImage(SPR.gold,x0-gs,y0-gs*z0*.8,gs*2,gs*2*z0*.8);g.globalAlpha=1;hubs.push({x:x0,y:y0,z:z0,w,la:la*D2R,lo:lo*D2R})}
+ // rural scatter
+ if(landData)for(let i=0;i<2600*det;i++){const la=-35+rnd()*95,lo=-130+rnd()*175;if(!isLand(la,lo))continue;const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0||y<limb||x<0||x>W)continue;g.fillStyle=`rgba(255,205,140,${.12+rnd()*.3})`;g.fillRect(x,y,1,1)}
+ // shipping lanes
+ lanes=LANES.map(densify);g.setLineDash([3,5]);g.strokeStyle='rgba(120,200,255,.16)';for(const L of lanes){g.beginPath();let m=0;for(const[la,lo]of L){const[x,y,z]=proj(la,lo);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}g.setLineDash([]);
+ g.restore();
+ // bright rim
+ g.globalCompositeOperation='lighter';g.strokeStyle='rgba(150,205,255,.75)';g.lineWidth=1.6;g.beginPath();g.arc(E.cx,E.cy,R,Math.PI*1.02,Math.PI*1.98);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.strokeStyle='rgba(90,160,255,.6)';g.stroke();g.globalAlpha=1;
+ env=c;
+ // moving traffic
+ const nS=Math.max(6,Math.round((narrow?14:26)*det));ships=Array.from({length:nS},(_,i)=>({l:i%lanes.length,u:hrand(i,5),v:(.006+hrand(i,6)*.006)*(hrand(i,7)<.5?1:-1)}));
+ const big=hubs.filter(h=>h.w>=5&&h.z>.05);flights=[];if(big.length>2){const nF=Math.max(3,Math.round((narrow?6:12)*det));for(let i=0;i<nF;i++)flights.push(newFlight(big,i))}
+ links=big.sort((a,b)=>b.w-a.w).slice(0,narrow?3:5)}
+function newFlight(big,i){const a=big[Math.floor(Math.random()*big.length)];let b=a;for(let k=0;k<6&&(b===a||Math.hypot(b.x-a.x,b.y-a.y)<60);k++)b=big[Math.floor(Math.random()*big.length)];return{p:gc([a.la,a.lo],[b.la,b.lo]),u:i===undefined?0:Math.random(),v:.05+Math.random()*.05,c:Math.random()<.5?SPR.cyan:SPR.white}}
+function earthLive(t,{cx,cy,cr}){if(!E)return;const dt=lastE?Math.min(.1,Math.max(0,t-lastE)):0;lastE=t;ctx.save();ctx.globalCompositeOperation='lighter';
+ // the core's reflection on the night side
+ if(cy<E.limb){ctx.globalAlpha=.3;ctx.drawImage(SPR.violet,cx-cr*1.6,E.limb-cr*.4,cr*3.2,H-E.limb+cr);ctx.globalAlpha=1}
+ // data uplinks from the core down to the biggest cities
+ links.forEach((h,i)=>{const mx=(cx+h.x)/2,my=Math.min(cy,h.y)+(h.y-cy)*.15;ctx.strokeStyle='rgba(245,199,107,.16)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy+cr);ctx.quadraticCurveTo(mx,my,h.x,h.y);ctx.stroke();
+  const k=fr(t*.22+i*.37),q=1-k,x=q*q*cx+2*q*k*mx+k*k*h.x,y=q*q*(cy+cr)+2*q*k*my+k*k*h.y;ctx.globalAlpha=.8;ctx.drawImage(SPR.gold,x-5,y-5,10,10);ctx.globalAlpha=.35+.3*Math.sin(t*2+i);ctx.drawImage(SPR.gold,h.x-12,h.y-6,24,12);ctx.globalAlpha=1});
+ // ships with short wakes
+ for(const s of ships){s.u+=s.v*dt;if(s.u>1)s.u-=1;if(s.u<0)s.u+=1;const L=lanes[s.l];const[la,lo]=along(L,s.u),[x,y,z]=proj(la,lo);if(z<.01||y<E.limb||x<-10||x>W+10)continue;
+  const[lb,ob]=along(L,Math.min(1,Math.max(0,s.u-Math.sign(s.v)*.04))),[xb,yb]=proj(lb,ob);ctx.strokeStyle='rgba(170,220,255,.5)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(xb,yb);ctx.lineTo(x,y);ctx.stroke();
+  const sz=5+z*7,bl=.75+.25*Math.sin(t*5+s.l*3+s.u*40);ctx.globalAlpha=bl;ctx.drawImage(SPR.white,x-sz/2,y-sz/2,sz,sz);ctx.globalAlpha=.6;ctx.drawImage(SPR.gold,x-sz*1.4,y-sz*.6,sz*2.8,sz*1.2);ctx.fillStyle='#fff';ctx.globalAlpha=1;ctx.fillRect(x-.8,y-.8,1.6,1.6)}ctx.globalAlpha=1;
+ // flights: a bright head with a fading trail along a great-circle arc
+ const big=hubs.filter(h=>h.w>=5&&h.z>.05);flights.forEach((f,i)=>{f.u+=f.v*dt;if(f.u>1.15){flights[i]=newFlight(big);return}const n=f.p.length-1;let px=null,py=null;
+  for(let s=0;s<=8;s++){const u=Math.min(1,Math.max(0,f.u-s*.012));const j=Math.min(n,Math.floor(u*n)),[la,lo,al]=f.p[j],[x,y,z]=proj(la,lo,al);if(z<0){px=null;continue}if(px!==null){ctx.strokeStyle=`rgba(200,235,255,${.75*(1-s/8)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}else if(s===0&&f.u<=1){ctx.drawImage(f.c,x-6,y-6,12,12)}px=x;py=y}});
+ ctx.restore()}
+function disk(t,{cx,cy,cr,rx},front){const n=LITE?5:8,a0=front?0:Math.PI,a1=front?Math.PI:Math.PI*2;ctx.save();ctx.globalCompositeOperation='lighter';
+ if(!front){ctx.globalAlpha=.6;ctx.drawImage(SPR.violet,cx-rx*1.05,cy-rx*.38,rx*2.1,rx*.76);ctx.globalAlpha=1}
+ for(let i=0;i<n;i++){const k=i/(n-1),r=cr*1.75+k*(rx*.98-cr*1.75),dir=i%2?1:-1;ctx.strokeStyle=hexA(i%3?'#8f7bff':'#f5c76b',(.3-k*.16)*(front?1:.6));ctx.lineWidth=.8+(1-k)*2.4;ctx.setLineDash([1.5+k*16,5+i*3.5]);ctx.lineDashOffset=-t*(46-k*30)*dir;ctx.beginPath();ctx.ellipse(cx,cy,r,r*.36,0,a0,a1);ctx.stroke()}
+ ctx.setLineDash([]);ctx.restore()}
+function shock(t,{cx,cy,cr,rx}){if(M.reduced)return;const P=Math.max(4,7-urgent*.5);ctx.save();ctx.globalCompositeOperation='lighter';
+ for(const off of[0,.5]){const k=fr(t/P+off),r=cr*1.1+k*rx*1.25,a=Math.pow(1-k,2)*.3;ctx.strokeStyle=hexA('#f5c76b',a);ctx.lineWidth=.6+2.4*(1-k);ctx.beginPath();ctx.ellipse(cx,cy,r,r*.36,0,0,7);ctx.stroke();
+  if(k<.35){ctx.strokeStyle=hexA('#c9b8ff',a*.7*(1-k/.35));ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,cr*(1.05+k*2.4),0,7);ctx.stroke()}}
+ ctx.restore()}
+function corona(t,{cx,cy,cr},beat){ctx.save();ctx.globalCompositeOperation='lighter';const n=LITE?5:8;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+t*.08*(i%2?1:-1)+i,L=cr*(1.4+1.5*Math.pow(Math.sin(t*.9+i*2.1)*.5+.5,2));ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.globalAlpha=.16+.12*beat;ctx.drawImage(SPR.spike,0,-cr*.09,L*1.4,cr*.18);ctx.restore()}
+ // anamorphic lens streak
+ ctx.globalAlpha=.15+.12*beat;ctx.drawImage(SPR.cyan,cx-cr*6,cy-cr*.16,cr*12,cr*.32);ctx.globalAlpha=.25;ctx.drawImage(SPR.white,cx-cr*2.2,cy-cr*.07,cr*4.4,cr*.14);
+ ctx.restore()}
+// the ring around the core: S&P 500 closes for about three months, one bar per trading day, newest (white) at 12 o'clock
+function dataRing(t,{cx,cy,cr}){if(!ring||ring.length<4)return;const v=ring.slice(-96),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,n=v.length,r0=cr*1.62,len=cr*.55,sweep=M.reduced?1:Math.min(1,t/1.8);
+ ctx.save();ctx.lineWidth=Math.max(1.2,Math.min(3.4,r0*2*Math.PI/n*.5));
+ for(let i=0;i<n;i++){if(i/n>sweep)break;const a=-Math.PI/2+i/n*Math.PI*2,k=(v[i]-lo)/sp,L=3+k*len,last=i===n-1,up=i&&v[i]>=v[i-1];ctx.strokeStyle=last?'#fff':hexA(up?'#9fd0ff':'#b39bff',.35+k*.5);ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*(r0+L),cy+Math.sin(a)*(r0+L));ctx.stroke()}
+ ctx.restore()}
+function coreKey(){const k=$('coreKey');if(!k)return;k.replaceChildren(
+ el('span',{},el('i',{class:'bars'}),ring?'Ring = S&P 500, last 3 months, 1 bar per day':'Ring = market data unavailable'),
+ el('span',{},el('i',{style:'--k:#f5c76b'}),`Gold arc = ${urgent} of 5 priorities urgent`),
+ el('span',{},el('i',{style:'--k:linear-gradient(90deg,#a77bff,#2dd4bf)'}),'Orbs = departments, brighter = more to read'));k.hidden=false}
+coreKey();
+function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(H*.075,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.42:.44),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,Math.max(330,H*.42))}}
+function resize(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();draw()}
+function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0a1130');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(const[x,y,r,ph]of stars){ctx.globalAlpha=.2+.55*Math.abs(Math.sin(t*.6+ph));ctx.fillStyle=ph>5.3?'#f5c76b':'#cdd6ff';ctx.fillRect(x*W,y*H,r,r)}ctx.globalAlpha=1;
+ FX.back(ctx,t,CI);
+ FX.step(t,CI);FX.trails(ctx);env&&ctx.drawImage(env,0,envTop,W,env.height/DPR);earthLive(t,CI);FX.halo(ctx,t,CI,null);disk(t,CI,0);
+ // stations
+ const st=deps.map((k,i)=>{const a=-Math.PI/2+i/deps.length*Math.PI*2+t*.045,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,depth=(Math.sin(a)+1)/2,h=heat[k]/hMax;return{k,a,x,y,depth,h,col:DEPT[k][2]}});
+ ctx.strokeStyle='rgba(245,199,107,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();
+ ctx.setLineDash([2,7]);ctx.strokeStyle='rgba(94,231,255,.18)';ctx.beginPath();ctx.ellipse(cx,cy,rx*1.12,ry*1.12,0,0,7);ctx.stroke();ctx.setLineDash([]);
+ const station=s=>{const dim=focus&&focus!==s.k?.3:1,on=focus===s.k,sc=.75+s.depth*.35,r=(5+s.h*9)*sc*(on?1.35:1);ctx.globalAlpha=dim;
+  // beam from the core: brighter and busier the more that needs attention
+  if(s.h>.05){const mx=(cx+s.x)/2,my=Math.min(cy,s.y)-40*sc;ctx.strokeStyle=M.hexA(s.col,.12+s.h*.45*(on?1.6:1));ctx.lineWidth=1+s.h*2.2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.quadraticCurveTo(mx,my,s.x,s.y);ctx.stroke();
+   const n=Math.ceil(s.h*3);for(let j=0;j<n;j++){const k=((t*(.25+s.h*.3))+j/n)%1,ix=(1-k)*(1-k)*cx+2*(1-k)*k*mx+k*k*s.x,iy=(1-k)*(1-k)*cy+2*(1-k)*k*my+k*k*s.y;glow(ix,iy,5+s.h*4,M.hexA(s.col,.95),dim)}}
+  glow(s.x,s.y,r*4.5,M.hexA(s.col,.55+s.h*.35),dim*(.75+.25*Math.sin(t*2+s.a*3)));
+  ctx.globalAlpha=dim;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,r*.55,0,7);ctx.fill();ctx.strokeStyle=M.hexA(s.col,.9);ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(s.x,s.y,r+3,0,7);ctx.stroke();
+  if(s.h>.4){ctx.strokeStyle=M.hexA(s.col,.5);ctx.beginPath();ctx.arc(s.x,s.y,r+7+3*Math.sin(t*3),0,7);ctx.stroke()}
+  const label=DEPT[s.k][0];ctx.font=`600 ${W<500?10.5:12}px system-ui`;const tw=ctx.measureText(label).width,lx=Math.max(4,Math.min(W-tw-16,s.x-tw/2-6)),ly=s.y+r+9;ctx.fillStyle='rgba(6,11,26,.8)';ctx.fillRect(lx,ly,tw+12,18);ctx.fillStyle=on?'#fff':'#dfe5ff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label,lx+6,ly+9.5);ctx.globalAlpha=1;
+  hit.push({k:s.k,x:s.x,y:s.y,r:Math.max(16,r+8)})};
+ hit=[];st.filter(s=>s.depth<.5).sort((a,b)=>a.depth-b.depth).forEach(station);
+ // core
+ const beat=.5+.5*Math.sin(t*(1.2+CI.mood*1.4));shock(t,CI);corona(t,CI,beat);glow(cx,cy,cr*4,'rgba(143,123,255,.38)',.7+.3*beat);
+ if(CI.dir)glow(cx,cy,cr*2.4,CI.dir>0?'rgba(79,155,255,.32)':'rgba(240,100,90,.3)');
+ const cg=ctx.createRadialGradient(cx-cr*.3,cy-cr*.35,cr*.1,cx,cy,cr);cg.addColorStop(0,'#f3e9ff');cg.addColorStop(.35,'#b48cff');cg.addColorStop(1,'#3a1f8f');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.clip();ctx.strokeStyle='#ffffff40';ctx.lineWidth=1;for(let i=0;i<5;i++){const ph=(t*.25+i/5)%1;ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(Math.cos(ph*Math.PI))*cr,cr,0,0,7);ctx.stroke()}ctx.restore();
+ ctx.fillStyle='#fffaf0';ctx.font=`600 ${Math.round(cr*.95)}px Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=.92;ctx.fillText('M',cx,cy+cr*.05);ctx.globalAlpha=1;
+ // urgency gauge around the core
+ const u=Math.min(1,urgent/5);ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(cx,cy,cr*1.32,-Math.PI/2,Math.PI*1.5);ctx.stroke();ctx.strokeStyle='#f5c76b';ctx.beginPath();ctx.arc(cx,cy,cr*1.32,-Math.PI/2,-Math.PI/2+Math.PI*2*u*(M.reduced?1:Math.min(1,t/2)));ctx.stroke();
+ dataRing(t,CI);disk(t,CI,1);
+ st.filter(s=>s.depth>=.5).sort((a,b)=>a.depth-b.depth).forEach(station);
+ // scan sweep across the orbit
+ if(!M.reduced){const a=t*.6;ctx.strokeStyle='rgba(94,231,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*rx*1.12,cy+Math.sin(a)*ry*1.12);ctx.stroke()}
+}
+const frame=n=>{raf=0;if(paused||document.hidden)return;if(last&&!M.perf.due(n,last)){raf=requestAnimationFrame(frame);return}t+=Math.min(50,last?n-last:16)/1000*rate;last=n;M.perf.time(draw);raf=requestAnimationFrame(frame)};
+const kick=()=>{if(!raf&&!paused&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}else if(paused)draw()};
+let rsz=0,rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<1)return;rw=innerWidth;rh=innerHeight;resize()},150)});M.perf.onChange(resize);addEventListener('scroll',()=>{if(paused)draw()},{passive:true});document.addEventListener('visibilitychange',kick);
+const over=e=>!e.target.closest('.glass,.dock,a,button,header,.controls,.hud-bar');
+const near=e=>hit.find(h=>Math.hypot(h.x-e.clientX,h.y-e.clientY)<h.r);
+addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};FX.pointer(ptr);if(!over(e)){document.body.style.cursor='';return}const h=near(e);document.body.style.cursor=h?'pointer':'';if((h?.k||null)!==focus&&!e.target.closest('.att'))setFocus(h?.k||null)},{passive:true});
+addEventListener('click',e=>{if(!over(e))return;const h=near(e);if(h)location.href=DEPT[h.k][1]});
+const pb=$('pause'),sync=()=>{pb.textContent=paused?'Play motion':'Pause motion';pb.setAttribute('aria-pressed',String(paused))};pb.onclick=()=>{paused=!paused;sync();kick()};sync();
+$('speed').onchange=e=>{rate=+e.target.value};
+resize();kick();
+})();
+</script>
+</body>
+</html>
