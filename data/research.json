@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T19:05:57.854035+00:00",
+  "generated": "2026-12-17T19:42:09.827380+00:00",
   "errors": [],
   "items": [
     {
@@ -17,6 +17,30 @@
       "source": "Federal Reserve",
       "published": "2026-12-17T16:00:00+00:00",
       "collected": "2026-12-17T17:08:26.092301+00:00"
+    },
+    {
+      "summary": "TAMUNING, GUAM \u2013 The U.S. Department of Labor has recovered $394,415 in back wages for 98 workers after an investigation found a mechanical contractor failed to pay employees for driving and required travel time, in violation of federal wage law.Investigators with the department\u2019s Wage and Hour Division determined that United Mechanical (GU) LLC, doing business\u2026",
+      "title": "US Department of Labor recovers $394K in back wages for 98 workers denied overtime pay by Guam mechanical contractor",
+      "url": "https://www.dol.gov/newsroom/releases/whd/whd20261217",
+      "source": "DOL",
+      "published": "2026-12-17T12:00:00+00:00",
+      "collected": "2026-12-17T19:42:09.827380+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S.-Mexico-Canada Agreement\u2019s Interagency Labor Committee for Monitoring and Enforcement announced that it called on the Mexican government to investigate alleged violations of workers\u2019 rights at Hansuh Automotive Mexico S.A. de C.V., an auto parts manufacturer in Chihuahua, Mexico, that produces car seat covers exported to the U.S.Identifying and addressing labor abuses abroad\u2026",
+      "title": "US Department of Labor, Trade Representative request review of alleged worker rights violations at Mexican auto parts facility",
+      "url": "https://www.dol.gov/newsroom/releases/ilab/ilab20261217",
+      "source": "DOL",
+      "published": "2026-12-17T12:00:00+00:00",
+      "collected": "2026-12-17T19:42:09.827380+00:00"
+    },
+    {
+      "summary": "In the week ending December 12, the advance figure for seasonally adjusted initial claims was 181,000, a decrease of 14,000 from the previous week's revised level. The previous week's level was revised up by 2,000 from 193,000 to 195,000. The 4-week moving average was 187,000, a decrease of 5,250 from the previous week's revised average.\u2026",
+      "title": "Unemployment Insurance Weekly Claims Report",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261217",
+      "source": "DOL",
+      "published": "2026-12-17T12:00:00+00:00",
+      "collected": "2026-12-17T19:42:09.827380+00:00"
     },
     {
       "summary": "WASHINGTON \u2013 The U.S. Department of Labor and the White House\u2019s Super Intelligence Force today announced the launch of the SI Workforce Hub, a national center for data and insights on SI\u2019s impact on the American workforce.Combining federal government data with data from more than 40 founding partners, the Hub will provide unprecedented visibility into\u2026",
