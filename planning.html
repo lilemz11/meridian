@@ -106,26 +106,14 @@ const FREEDOM=[
  {id:'f-hnw',fam:'Freedom UMA High-Net-Worth',prov:RJ,veh:'SMAs, mutual funds and ETFs',min:2000000,risk:[1,6],goals:['growth','gi','income','preserve'],tags:['sma','active','taxeff','concentrated'],
   text:'Fully diversified core and satellite portfolios mixing SMAs, mutual funds and ETFs, for high-net-worth households.',lineup:'Conservative to growth'}];
 
-/* Capital Group lineups, from the model names (risk inferred from the objective in the name) */
-const OBJ={'Preservation and Income':[1,['preserve','income']],'Tax-Exempt Preservation and Income':[1,['preserve','income']],'Conservative Income':[2,['income']],'Moderate Income':[2,['income']],
- 'Retirement Income - Conservative':[2,['retinc','income']],'Retirement Income - Moderate':[3,['retinc','income']],'Retirement Income - Enhanced':[4,['retinc','income','gi']],
- 'Conservative Income and Growth':[3,['income','gi']],'Conservative Growth and Income':[3,['gi']],'Moderate Growth and Income':[4,['gi']],'Growth and Income':[5,['gi','growth']],
- 'Moderate Growth':[5,['growth']],'Growth':[6,['growth']],'Global Growth':[7,['growth']]};
-const cgFam=(id,fam,veh,tags,text,names)=>({id,fam,prov:CG,veh,min:null,tags,text,models:names.map(n=>{const tax=/^Tax-/.test(n),base=n.replace(/^Tax-Aware /,'');const [r,g]=OBJ[base]||OBJ[n];return[n,r,g,tax]})});
-const CORE=['Preservation and Income','Conservative Income','Conservative Income and Growth','Conservative Growth and Income','Moderate Growth and Income','Growth and Income','Moderate Growth','Growth','Global Growth'];
-const RET=['Retirement Income - Conservative','Retirement Income - Moderate','Retirement Income - Enhanced'];
-const TAX=['Tax-Exempt Preservation and Income','Tax-Aware Conservative Income','Tax-Aware Moderate Income','Tax-Aware Conservative Growth and Income','Tax-Aware Moderate Growth and Income','Tax-Aware Growth and Income','Tax-Aware Moderate Growth'];
 const CAPGROUP=[
- cgFam('cg-mf','Capital Group mutual fund models (formerly American Funds)','Mutual funds',['active'],'Actively managed American Funds mutual funds, the original Capital Group model lineup. Not in your Raymond James summary; confirm availability. Strong fit for qualified accounts, where fund distributions are not taxed each year.',[...CORE,...RET]),
  {id:'cg-rjetf',fam:'Capital Group Active ETF models (American Funds program at Raymond James)',prov:CG,veh:'Capital Group active ETFs',min:25000,tags:['active','etf','taxeff'],rj:true,
-  text:'The Capital Group models your Raymond James summary lists: five active ETF portfolios from income to growth, $25,000 minimum, portfolio expense ratios 0.31% to 0.44% before the advisory fee. New in August 2026, so no composite track record yet.',
+  text:'The Capital Group models you use at Raymond James: five active ETF portfolios from income to growth, $25,000 minimum, portfolio expense ratios 0.31% to 0.44% before the advisory fee. New in August 2026, so no composite track record yet.',
   models:[['Conservative Income',2,['income','preserve'],false,25000,{eq:20,er:.31,code:'AMFECI',obj:'Current income and less downside; high-quality bonds and dividend payers'}],
    ['Conservative Growth & Income',3,['gi','income'],false,25000,{eq:48,er:.38,code:'AMFECG',obj:'Income plus long-term growth; for clients somewhat sensitive to swings'}],
    ['Moderate Growth & Income',4,['gi'],false,25000,{eq:65,er:.39,code:'AMFEMG',obj:'Growth and income with global dividend payers; moderate volatility'}],
    ['Growth & Income',5,['gi','growth'],false,25000,{eq:74,er:.40,code:'AMFEGI',obj:'Long-term growth and current income; moderate volatility'}],
-   ['Growth',6,['growth'],false,25000,{eq:98,er:.44,code:'AMFEGR',obj:'Long-term growth; moderate to high volatility'}]]},
- cgFam('cg-etf','Capital Group ETF models (full lineup, incl. tax-aware)','Active ETFs',['active','etf','taxeff'],'Capital Group’s wider active ETF lineup, including tax-aware models. Not in your Raymond James summary, so confirm availability before relying on it.',[...CORE.filter(n=>n!=='Preservation and Income'),...TAX]),
- cgFam('cg-ap','Capital Group Active-Passive models','Active funds and index ETFs',['active','etf','lowcost','taxeff'],'Pairs Capital Group active funds with low-cost index ETFs to bring total cost down while keeping an active core. Not in your Raymond James summary; confirm availability. Includes retirement income and tax-aware lineups.',[...CORE,...RET,...TAX])];
+   ['Growth',6,['growth'],false,25000,{eq:98,er:.44,code:'AMFEGR',obj:'Long-term growth; moderate to high volatility'}]]}];
 CAPGROUP.forEach(f=>{f.risk=[Math.min(...f.models.map(m=>m[1])),Math.max(...f.models.map(m=>m[1]))];f.goals=[...new Set(f.models.flatMap(m=>m[2]))];if(f.models.some(m=>m[3]))f.tags.push('taxaware')});
 /* Capital Group strategies in the Raymond James Consulting Services (RJCS) program, from the RJCS Investment Discipline List (IMAC 12/2026).
    [name, risk, goals, taxAware, minimum]. Equity models default to the $100k program minimum unless a lower one is listed. */
@@ -238,9 +226,9 @@ const drawLib=()=>{libFilter.querySelectorAll('button').forEach(b=>b.setAttribut
    [f.tags.includes('taxaware')?'Tax-aware lineup':f.tags.includes('taxeff')?'Tax-efficient':'',f.tags.includes('lowcost')?'Lower cost':'',f.tags.includes('values')?'Values-based':'',f.tags.includes('sma')?'SMAs':''].filter(Boolean).join(', ')||'—']),['Model family','Vehicle','Minimum','Risk range','Models listed','Notes']),
   el('div',{class:'cards',style:'margin-top:14px'},rows.map(f=>modelCard(f,{why:[],warn:[],lines:(f.models||[]).map(([name,r,g,tax,min,info])=>({name,r,tax,min,info}))},-1))))};
 [['all','All'],[RJ,'Freedom'],[CG,'Capital Group']].forEach(([p,t])=>libFilter.append(el('button',{type:'button',class:'pill','data-p':p,text:t,onclick:()=>{libProv=p;drawLib()}})));
-W.append(M.section('models','Model library','Freedom and Capital Group models','Every model family in one place. Freedom details come from the AMS Freedom Programs brochure; Capital Group Active ETF details from your Raymond James model summaries (Q3 2026); other Capital Group lineups from capitalgroup.com and the RJCS Investment Discipline List. Risk levels are read from each model’s objective name.',
+W.append(M.section('models','Model library','Freedom and Capital Group models','Every model family in one place. Freedom details come from the AMS Freedom Programs brochure; Capital Group Active ETF details from your Raymond James model summaries (Q3 2026) and RJCS separate accounts from the RJCS Investment Discipline List. Risk levels are read from each model’s objective name.',
  libFilter,el('div',{style:'margin-top:12px'},libBody),
- el('p',{class:'note',style:'margin-top:12px'},'Sources: ',M.ext('Capital Group model portfolios','https://www.capitalgroup.com/advisor/investments/model-portfolios/returns'),' · Raymond James, “The Freedom Programs” brochure (AMS) · RJCS Program Investment Discipline List (IMAC 12/2026). Fees, allocations and lineups change; confirm in the current fact sheets.')));
+ el('p',{class:'note',style:'margin-top:12px'},'Sources: Raymond James, “The Freedom Programs” brochure (AMS) · RJCS Program Investment Discipline List (IMAC 12/2026). Fees, allocations and lineups change; confirm in the current fact sheets.')));
 drawLib();
 
 /* tax drag illustration */
