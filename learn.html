@@ -6,19 +6,19 @@
 <title>MERIDIAN | Learn</title>
 <meta name="description" content="Quick lessons tied to live data, a searchable financial dictionary and a 12-week learning plan.">
 <link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
-<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
-<style>:root{--accent:#c084fc}
-.lesson .live{display:flex;align-items:center;gap:12px;background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:8px 10px}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+.lesson .live{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .lesson .live svg{width:72px;height:30px;flex:none}
 .lesson .live b{font-size:16px}.lesson .live small{display:block;color:var(--faint);font-size:12px}
-.lesson .ex{background:#c084fc14;border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:14.5px}
+.lesson .ex{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:14.5px}
 .cotd{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.cotd .glyph{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f3e9ff,#b48cff 40%,#3a1f8f);font:700 28px Georgia,serif;color:#fffaf0}
+.cotd .glyph{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--brand2);font:700 28px "Red Hat Display",system-ui;color:#fff}
 .cotd h3{font-size:20px}
-.cheat{display:grid;gap:8px}.cgroup{margin:16px 0 4px;font-size:16px;color:#f5c76b}.crow{display:grid;grid-template-columns:minmax(200px,1.1fr) 1fr 1fr;gap:10px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.cname{display:grid;gap:4px;align-content:start}.cname small{color:#a9b3d6;font-size:12.5px}.today{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--tc)}
-.cs{border-left:3px solid var(--tc);padding-left:10px}.cs .cv{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--tc);text-transform:uppercase}.cs p{margin:3px 0 0;font-size:13.5px;color:#d7dcf3}
-.t-g{--tc:#4f9bff}.t-b{--tc:#f0645a}.t-m{--tc:#f5c76b}.t-n{--tc:#8c97c2}
+.cheat{display:grid;gap:8px}.cgroup{margin:16px 0 4px;font-size:16px;color:var(--accent)}.crow{display:grid;grid-template-columns:minmax(200px,1.1fr) 1fr 1fr;gap:10px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.cname{display:grid;gap:4px;align-content:start}.cname small{color:var(--faint);font-size:12.5px}.today{font-weight:700;font-size:12.5px;color:var(--tc)}
+.cs{border-left:3px solid var(--tc);padding-left:10px}.cs .cv{font-weight:700;font-size:12.5px;color:var(--tc);text-transform:none}.cs p{margin:3px 0 0;font-size:13.5px;color:var(--dim)}
+.t-g{--tc:var(--up)}.t-b{--tc:var(--down)}.t-m{--tc:var(--accent)}.t-n{--tc:var(--flat)}
 @media(max-width:760px){.crow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -60,7 +60,7 @@ const W=el('div',{class:'wrap'});app.append(W);
 
 /* concept of the day */
 const lt=M.brief?.learn;
-if(lt?.t)W.append(M.section('today','From today’s brief','Concept of the day','',el('div',{class:'panel cotd'},el('span',{class:'glyph','aria-hidden':'true',text:'M'}),el('div',{},el('h3',{text:(x=>x.charAt(0).toUpperCase()+x.slice(1))(lt.t.replace(/^Concept of the day:\s*/i,''))}),el('p',{style:'margin-top:6px;color:#cfd4ec',text:lt.b||''})))));
+if(lt?.t)W.append(M.section('today','From today’s brief','Concept of the day','',el('div',{class:'panel cotd'},el('span',{class:'glyph','aria-hidden':'true',text:'M'}),el('div',{},el('h3',{text:(x=>x.charAt(0).toUpperCase()+x.slice(1))(lt.t.replace(/^Concept of the day:\s*/i,''))}),el('p',{style:'margin-top:6px;color:var(--dim)',text:lt.b||''})))));
 
 /* lessons */
 const lbox=el('div',{class:'cards'});
