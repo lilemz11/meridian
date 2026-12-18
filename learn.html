@@ -4,14 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Learn</title>
-<meta name="description" content="Quick lessons tied to live data, a searchable financial dictionary and a 12-week learning plan.">
+<meta name="description" content="A library of full finance lessons with plain-English explanations, exam tips, practice questions, a dictionary and a 12-week plan.">
 <link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
-.lesson .live{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.lesson .live svg{width:72px;height:30px;flex:none}
-.lesson .live b{font-size:16px}.lesson .live small{display:block;color:var(--faint);font-size:12px}
-.lesson .ex{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:14.5px}
 .cotd{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 .cotd .glyph{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--brand2);font:700 28px "Red Hat Display",system-ui;color:#fff}
 .cotd h3{font-size:20px}
@@ -19,12 +15,77 @@
 .cname{display:grid;gap:4px;align-content:start}.cname small{color:var(--faint);font-size:12.5px}.today{font-weight:700;font-size:12.5px;color:var(--tc)}
 .cs{border-left:3px solid var(--tc);padding-left:10px}.cs .cv{font-weight:700;font-size:12.5px;color:var(--tc);text-transform:none}.cs p{margin:3px 0 0;font-size:13.5px;color:var(--dim)}
 .t-g{--tc:var(--up)}.t-b{--tc:var(--down)}.t-m{--tc:var(--accent)}.t-n{--tc:var(--flat)}
-@media(max-width:760px){.crow{grid-template-columns:1fr}}
+/* lesson library */
+.ltools{display:grid;gap:10px;margin-bottom:16px}
+.ltools .search{margin:0}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fchip{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);cursor:pointer;min-height:36px}
+.fchip[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.fchip b{font-weight:650;margin-left:4px;opacity:.75}
+.lstat{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lstat .note{margin:0}
+.lcat{margin:22px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lcat h3{font-size:19px}.lcat p{color:var(--dim);font-size:14px;margin:0}
+.llist{display:grid;gap:8px}
+.lx{scroll-margin-top:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:0;color:var(--ink);font-size:15px}
+.lx[open]{border-color:var(--line2)}
+.lx>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 16px;align-items:center;border-radius:var(--r)}
+.lx>summary::-webkit-details-marker{display:none}
+.lx>summary:hover{background:var(--panel2)}
+.lx>summary:focus-visible{outline:2px solid var(--chart);outline-offset:2px}
+.lx .lh{display:grid;gap:3px}
+.lx .lh h4{font:650 17px/1.3 "Red Hat Display",system-ui;margin:0;color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lx .lh h4 .done{font-size:12.5px;color:var(--up);font-weight:700}
+.lx .lh p{margin:0;color:var(--dim);font-size:14.5px}
+.lx .lside{display:flex;gap:8px;align-items:center}
+.lx .chev{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--dim);transition:transform .15s;font-size:13px}
+.lx[open] .chev{transform:rotate(180deg)}
+.xb{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.lmini{font-size:12.5px;color:var(--dim);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.lmini svg{width:56px;height:22px}
+.lbody{border-top:1px solid var(--line);padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.lbody h5{font:700 13px/1.2 "Red Hat Text",system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 6px}
+.lmain,.laside{display:grid;gap:16px;align-content:start}
+.lmain p{margin:0 0 10px;line-height:1.6;color:var(--ink)}
+.lmain p:last-child{margin-bottom:0}
+.lwhy{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:14.5px;color:var(--dim)}
+.lwhy b{color:var(--ink)}
+.lkeys{margin:0;padding-left:20px;display:grid;gap:4px}
+.lex{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;line-height:1.55}
+.lf{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:var(--panel2);border:1px dashed var(--line2);border-radius:8px;padding:8px 10px}
+.lsay{background:color-mix(in srgb,var(--accent) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:12px;padding:12px 14px}
+.lsay ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.lsay li{line-height:1.45}
+.ltrap ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--dim)}
+.lq{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lq p{margin:0 0 8px;font-weight:600}
+.lq .opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:14px;text-align:left;padding:8px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;min-height:40px}
+.opt:hover:not(:disabled){border-color:var(--chart)}
+.opt.ok{border-color:var(--up);background:color-mix(in srgb,var(--up) 12%,var(--panel))}
+.opt.no{border-color:var(--down);background:color-mix(in srgb,var(--down) 10%,var(--panel))}
+.opt:disabled{cursor:default}
+.lq .fb{margin-top:8px;font-size:14px;color:var(--dim)}
+.lrel{display:flex;flex-wrap:wrap;gap:6px}
+.lrel a{font-size:13px;text-decoration:none;padding:4px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--link)}
+.lrel a:hover{border-color:var(--link)}
+.lfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lnone{padding:16px;text-align:center}
+.quiz{display:grid;gap:12px}
+.quiz .qhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.quiz select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);min-height:38px}
+.quiz .qcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.quiz .qcard .src{font-size:12.5px;color:var(--faint)}
+.quiz .qcard>p{margin:0;font-weight:600;font-size:16px}
+.quiz .score{font-weight:700}
+@media(max-width:860px){.lbody{grid-template-columns:1fr}.lstat{margin-left:0}}
+@media(max-width:760px){.crow{grid-template-columns:1fr}.lx>summary{grid-template-columns:1fr}.lx .lside{justify-content:flex-start;flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
 <script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/lessons.js?v=20261218"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -32,27 +93,18 @@ M.nav('learn');
 await M.load();
 const app=$('app'),AC='#c084fc';
 
-/* [term, definition, example, live series id or null] */
-const LESSONS=[
- ['VIX','Expected S&P 500 swings over roughly the next 30 days, read from option prices. A rising VIX means investors expect bigger moves, not that a decline is certain.','A VIX of 30 implies the market expects annualized swings of about 30%, roughly ±8.7% over a month (30 ÷ √12). Below about 15 is calm; above 30 is fear.','VIXCLS'],
- ['Credit spread','The extra yield a borrower pays over a comparable Treasury. Widening spreads can signal rising concern about defaults.','If a 5-year Treasury yields 4% and a riskier company’s 5-year bond yields 7%, the spread is 3 percentage points (300 basis points).','BAMLH0A0HYM2'],
- ['Yield curve','Yields across maturities, from months to 30 years. Inverted means short yields are above long yields. It is not a precise recession timer.','If 2-year Treasuries pay 4.5% and 10-year pay 4.0%, the 10y–2y spread is −0.5: inverted.','T10Y2Y'],
- ['Sector rotation','Changes in which sectors lead the market. Returns alone do not prove money actually moved between funds.','Utilities and staples beating technology for a month is a rotation toward defensive sectors.',null],
- ['Market breadth','How widely gains or losses are shared across stocks.','An index up 1% while most of its stocks fell means a few large companies did the lifting: narrow breadth.',null],
- ['P/E ratio','Share price divided by earnings per share. Compare with growth, quality and peers; a low P/E is not automatically cheap.','A $50 stock earning $2.50 a share trades at 20 times earnings.',null],
- ['Free cash flow','Cash from operations minus capital spending, under the common definition.','A contractor with $3M of operating cash flow that spends $1M on equipment has $2M of free cash flow.',null],
- ['Duration','About how much a bond’s price moves when yields change. Higher duration means more sensitivity.','A bond fund with a duration of 6 would fall about 6% if yields rose 1 percentage point.','DGS10'],
- ['Fund flows','Money added to or taken out of funds, separate from changes caused by market returns.','A fund growing from $100M to $110M during a 6% market gain took in about $4M of new money.',null],
- ['Drawdown','A decline from a prior peak, usually shown as a percentage.','A portfolio that peaked at $500k and fell to $425k is in a 15% drawdown. It needs about a 17.6% gain to recover.','SP500']];
+const LESSONS=window.MERIDIAN_LESSONS||[],CATS=window.MERIDIAN_LESSON_CATS||[];
+const BYID=Object.fromEntries(LESSONS.map(l=>[l.id,l])),CATN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 const TERMS=[['Alpha','Return above what a stated model would predict for the risk taken.'],['Beta','How much returns move with a benchmark. Not the same as total risk.'],['R-squared','Share of return variation explained by a regression model.'],['Sharpe ratio','Excess return per unit of total volatility.'],['Sortino ratio','Excess return relative to downside volatility only.'],['Duration','Approximate bond price sensitivity to yield changes.'],['Convexity','Curvature of the bond price–yield relationship.'],['Credit spread','Yield premium over a comparable benchmark.'],['Yield curve','Yields across maturities.'],['ROIC','After-tax operating profit relative to invested capital.'],['Free cash flow','Operating cash flow less capital expenditures, under a common definition.'],['P/E','Share price divided by earnings per share.'],['EV/EBITDA','Enterprise value relative to earnings before interest, taxes, depreciation and amortization.'],['Drawdown','Decline from a previous peak.'],['Liquidity','Ability to trade or raise cash without substantial cost or delay.'],['Market breadth','How widely stocks take part in a market move.'],['VIX','Options-implied expected S&P 500 volatility over roughly 30 days.'],['Tax overlay','Tax-aware management layered over an investment strategy.'],['Direct indexing','Holding individual securities to replicate or customize index exposure.'],['Wash sale','A loss is disallowed if substantially identical securities are bought within 30 days before or after the sale.'],['Asset location','Placing investments across account tax types.'],['Private credit','Lending to companies outside public bond markets.'],['RMD','Required minimum distribution from applicable retirement accounts.'],['IRMAA','Income-related adjustment to Medicare premiums.'],['Fund flows','Net money in or out of funds, not price changes.'],['Tracking error','Volatility of return differences versus a benchmark.'],['Backlog','Signed work not yet done, often measured in months at the current pace.'],['Basis point','One hundredth of a percentage point: 0.25% is 25 basis points.']];
-const WEEKS=['Market mechanics','Macroeconomics','The Federal Reserve','Fixed income','Corporate accounting','Valuation','Capital allocation','Technical analysis','Portfolio construction','Behavioral finance','Industry research','Building an investment thesis'];
+/* [week title, lesson category to study] */
+const WEEKS=[['Markets and the economy','mkt'],['Stocks and valuation','eq'],['Bonds and fixed income','fi'],['Funds, annuities and alternatives','fund'],['Options, margin and trading','opt'],['Portfolio construction','port'],['Risk, returns and investor behavior','port'],['Taxes and investing','tax'],['Retirement planning','ret'],['Estate, insurance and education','est'],['Advising, ethics and regulation','adv'],['Review: practice quiz on everything','']];
 
 /* hero: compound growth ribbon */
 const hero=M.heroMarkup({eyebrow:'Financial intelligence academy',title:'Build confidence one concept at a time',
- lede:'Short lessons tied to today’s numbers, a searchable dictionary and a 12-week plan that remembers your progress. Built for explaining ideas clearly to clients.',
- chips:[M.chip(`${LESSONS.length} quick lessons`,AC),M.chip(`${TERMS.length} terms`),M.chip('12-week plan')],cta:['#lessons','Start learning ↓']});
+ lede:'A refresher library covering the Series 7 and 66 and everyday advising: markets, investments, planning, taxes, retirement and regulation. Open any lesson for the full explanation, simple ways to say it to a client, exam watch-outs and a practice question.',
+ chips:[M.chip(`${LESSONS.length} full lessons`,AC),M.chip(`${CATS.length} topic areas`),M.chip(`${TERMS.length} terms`),M.chip('Practice quiz')],cta:['#lessons','Open the library ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:AC,motif:'constellation',nodes:LESSONS.slice(0,8).map(l=>({key:l[0],label:l[0],d:0})),mood:.3});
+const art=M.hero(hero,{accent:AC,motif:'constellation',nodes:['vix','yield-curve','fed','duration','pe-ratio','risk-adjusted','rmds','fiduciary-regbi'].map(id=>BYID[id]).filter(Boolean).map(l=>({key:l.id,label:l.t.split(/[ ,:(]/)[0],d:0})),mood:.3});
 const grow=Array.from({length:31},(_,y)=>[y,10000*1.07**y]);
 art.ribbon({label:'$10,000 compounding at 7% a year',obs:grow,caption:'30 years, hypothetical',fmt:p=>['Year '+p[0],'$'+Math.round(p[1]).toLocaleString('en-US')]},null,'hover the curve: compounding starts slow, then accelerates');
 
@@ -62,20 +114,87 @@ const W=el('div',{class:'wrap'});app.append(W);
 const lt=M.brief?.learn;
 if(lt?.t)W.append(M.section('today','From today’s brief','Concept of the day','',el('div',{class:'panel cotd'},el('span',{class:'glyph','aria-hidden':'true',text:'M'}),el('div',{},el('h3',{text:(x=>x.charAt(0).toUpperCase()+x.slice(1))(lt.t.replace(/^Concept of the day:\s*/i,''))}),el('p',{style:'margin-top:6px;color:var(--dim)',text:lt.b||''})))));
 
-/* lessons */
-const lbox=el('div',{class:'cards'});
-LESSONS.forEach(([t,d,ex,id],i)=>{const s=id&&M.S(id),L=s&&M.latest(s);const exBox=el('p',{class:'ex',hidden:true,id:'ex'+i,text:ex});
- const b=el('button',{type:'button',class:'btn small','aria-expanded':'false','aria-controls':'ex'+i,text:'Show an example',onclick:()=>{const o=exBox.hidden;exBox.hidden=!o;b.textContent=o?'Hide the example':'Show an example';b.setAttribute('aria-expanded',String(o))}});
- lbox.append(el('article',{class:'card lesson'},el('span',{class:'art'},M.cardArt(t,['markets','economy','idea','shield','policy'][i%5],AC,Math.floor(i/5))),
-  el('div',{class:'body'},el('p',{class:'tag',text:'Lesson '+(i+1)}),el('h3',{text:t}),el('p',{text:d}),
-   L?el('div',{class:'live'},M.spark(M.win(s),{w:72,h:30}),el('div',{},el('small',{text:s.label+' · '+M.dateLabel(s)}),el('b',{text:M.fmtVal(s,L.v)}),el('small',{text:M.read(s)}))):null,b,exBox)))});
-W.append(M.section('lessons','Quick lessons','Ten ideas clients ask about','Where a lesson has a live number, it shows today’s reading.',lbox));
+/* lesson library */
+const seen=()=>M.store.get('lessons',{});
+const mark=(id,on)=>{const d=seen();if(on)d[id]=1;else delete d[id];M.store.set('lessons',d);syncCount();const n=document.querySelector(`#l-${id} .done`);if(n)n.hidden=!on};
+const XB=x=>x?el('span',{class:'xb',title:'Tested on the Series '+x.replace('/',' and '),text:'Series '+x}):null;
+const goLesson=id=>{const d=document.getElementById('l-'+id);if(!d)return;if(d.hidden){state.cat='all';state.q='';q2.value='';apply()}d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#l-'+id)};
+const buildBody=(l,host)=>{
+ const opts=el('div',{class:'opts'}),fb=el('p',{class:'fb',hidden:true});
+ l.q.o.forEach((o,i)=>opts.append(el('button',{type:'button',class:'opt',text:String.fromCharCode(65+i)+'. '+o,onclick:()=>{[...opts.children].forEach((b,j)=>{b.disabled=true;if(j===l.q.a)b.classList.add('ok');else if(j===i)b.classList.add('no')});fb.hidden=false;fb.textContent=(i===l.q.a?'Correct. ':'Not quite. The answer is '+String.fromCharCode(65+l.q.a)+'. ')+l.q.w;if(i===l.q.a)mark(l.id,true);retry.hidden=false}})));
+ const retry=el('button',{type:'button',class:'btn small',hidden:true,text:'Try again',onclick:()=>{[...opts.children].forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});fb.hidden=true;retry.hidden=true}});
+ const rev=el('button',{type:'button',class:'btn small','aria-pressed':String(!!seen()[l.id]),text:seen()[l.id]?'✓ Reviewed':'Mark as reviewed',onclick:()=>{const on=!seen()[l.id];mark(l.id,on);rev.textContent=on?'✓ Reviewed':'Mark as reviewed';rev.setAttribute('aria-pressed',String(on))}});
+ const rel=(l.rel||[]).map(r=>BYID[r]).filter(Boolean);
+ host.append(
+  el('div',{class:'lmain'},
+   el('p',{class:'lwhy'},el('b',{text:'Why it matters: '}),l.why),
+   el('div',{},el('h5',{text:'The lesson'}),l.body.map(t=>el('p',{text:t}))),
+   el('div',{},el('h5',{text:'Key points to remember'}),el('ul',{class:'lkeys'},l.keys.map(k=>el('li',{text:k})))),
+   el('div',{},el('h5',{text:'Worked example'}),el('p',{class:'lex',text:l.ex})),
+   l.f?el('div',{},el('h5',{text:'Formula'}),el('div',{class:'lf',text:l.f})):null),
+  el('div',{class:'laside'},
+   el('div',{class:'lsay'},el('h5',{text:'Say it simply'}),el('ul',{},l.say.map(t=>el('li',{text:'“'+t+'”'})))),
+   el('div',{class:'ltrap'},el('h5',{text:l.x?'Exam and real-world watch-outs':'Watch-outs'}),el('ul',{},l.trap.map(t=>el('li',{text:t})))),
+   el('div',{class:'lq'},el('h5',{text:'Check yourself'}),el('p',{text:l.q.q}),opts,fb,retry),
+   rel.length?el('div',{},el('h5',{text:'Related lessons'}),el('div',{class:'lrel'},rel.map(r=>el('a',{href:'#l-'+r.id,text:r.t,onclick:e=>{e.preventDefault();goLesson(r.id)}})))):null,
+   el('div',{class:'lfoot'},rev)))};
+const item=(l,n)=>{const s=l.live&&M.S(l.live),L=s&&M.latest(s);const body=el('div',{class:'lbody'});
+ const d=el('details',{class:'lx',id:'l-'+l.id},
+  el('summary',{},el('div',{class:'lh'},el('h4',{},el('span',{text:l.t}),el('span',{class:'done',hidden:!seen()[l.id],text:'✓ reviewed'})),el('p',{text:l.s})),
+   el('div',{class:'lside'},L?el('span',{class:'lmini',title:s.label+' · '+M.dateLabel(s)},M.spark(M.win(s),{w:56,h:22}),el('span',{text:'Live '+M.fmtVal(s,L.v)})):null,XB(l.x),el('span',{class:'chev','aria-hidden':'true',text:'▾'}))),body);
+ d.addEventListener('toggle',()=>{if(d.open&&!body.childElementCount)buildBody(l,body);if(d.open)history.replaceState(null,'','#l-'+l.id)});
+ return d};
+const state={cat:'all',x:'all',q:''};
+const q2=el('input',{type:'search',placeholder:`Search ${LESSONS.length} lessons, e.g. “wash sale”, “duration”, “Roth”`,'aria-label':'Search lessons'});
+const count=el('p',{class:'note',role:'status'});
+const syncCount=()=>{const n=LESSONS.filter(l=>seen()[l.id]).length;count.textContent=`${n} of ${LESSONS.length} lessons reviewed`};
+const catBtns=[['all','All topics'],...CATS.map(c=>[c[0],c[1]])].map(([k,t])=>el('button',{type:'button',class:'fchip','aria-pressed':String(k==='all'),'data-k':k,onclick:()=>{state.cat=k;apply()}},t,k==='all'?null:el('b',{text:String(LESSONS.filter(l=>l.c===k).length)})));
+const exBtns=[['all','Everything'],['7','Series 7'],['66','Series 66']].map(([k,t])=>el('button',{type:'button',class:'fchip','aria-pressed':String(k==='all'),'data-x':k,onclick:()=>{state.x=k;apply()}},t));
+const groups=CATS.map(([k,t,desc])=>{const list=el('div',{class:'llist'});LESSONS.filter(l=>l.c===k).forEach((l,i)=>list.append(item(l,i)));
+ return {k,box:el('div',{id:'cat-'+k},el('div',{class:'lcat'},el('h3',{text:t}),el('p',{text:desc})),list),list}});
+const lnone=el('p',{class:'note lnone',hidden:true,text:'No lessons match. Try a shorter search or another topic.'});
+const shown=el('span',{class:'note'});
+const hay=l=>[l.t,l.s,l.why,...l.body,...l.keys,l.ex,...l.say,...l.trap,l.f||''].join(' ').toLowerCase();
+const HAY=Object.fromEntries(LESSONS.map(l=>[l.id,hay(l)]));
+const apply=()=>{const v=state.q.trim().toLowerCase();let total=0;
+ catBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===state.cat)));exBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.x===state.x)));
+ groups.forEach(g=>{let n=0;[...g.list.children].forEach(d=>{const l=BYID[d.id.slice(2)];const on=(state.cat==='all'||l.c===state.cat)&&(state.x==='all'||(l.x||'').split('/').includes(state.x))&&(!v||HAY[l.id].includes(v));d.hidden=!on;n+=on});g.box.hidden=!n;total+=n});
+ lnone.hidden=total>0;shown.textContent=total===LESSONS.length?'':`Showing ${total}`};
+q2.addEventListener('input',()=>{state.q=q2.value;apply()});
+const expand=on=>{groups.forEach(g=>[...g.list.children].forEach(d=>{if(!d.hidden)d.open=on}))};
+W.append(M.section('lessons','Lesson library','Learn it, then explain it',`${LESSONS.length} lessons across ${CATS.length} topic areas. Click any heading to open the full lesson.`,
+ el('div',{class:'ltools'},el('label',{class:'search'},el('span',{'aria-hidden':'true',text:'⌕'}),q2),
+  el('div',{class:'lrow',role:'group','aria-label':'Filter by topic'},catBtns),
+  el('div',{class:'lrow'},el('span',{class:'note',style:'margin:0',text:'Exam focus:'}),exBtns,el('div',{class:'lstat'},shown,count,
+   el('button',{type:'button',class:'btn small',text:'Expand all',onclick:()=>expand(true)}),el('button',{type:'button',class:'btn small',text:'Collapse all',onclick:()=>expand(false)})))),
+ groups.map(g=>g.box),lnone));
+syncCount();
+const openFromHash=()=>{const h=location.hash.slice(1);if(h.startsWith('l-')&&BYID[h.slice(2)])goLesson(h.slice(2));else if(h.startsWith('cat-')&&CATN[h.slice(4)]){state.cat=h.slice(4);apply();document.getElementById('lessons').scrollIntoView()}};
+addEventListener('hashchange',openFromHash);
+
+/* practice quiz */
+{const sel=el('select',{'aria-label':'Quiz topic'},el('option',{value:'all',text:'All topics'}),CATS.map(c=>el('option',{value:c[0],text:c[1]})));
+ const xsel=el('select',{'aria-label':'Exam focus'},el('option',{value:'all',text:'Any exam'}),el('option',{value:'7',text:'Series 7'}),el('option',{value:'66',text:'Series 66'}));
+ const card=el('div',{class:'qcard'}),score=el('p',{class:'score',role:'status'});let deck=[],pos=0,right=0;
+ const start=()=>{deck=LESSONS.filter(l=>(sel.value==='all'||l.c===sel.value)&&(xsel.value==='all'||(l.x||'').split('/').includes(xsel.value)));
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}deck=deck.slice(0,10);pos=0;right=0;show()};
+ const show=()=>{score.textContent=deck.length?`Question ${Math.min(pos+1,deck.length)} of ${deck.length} · ${right} correct`:'';
+  if(!deck.length){card.replaceChildren(el('p',{text:'No questions for that combination.'}));return}
+  if(pos>=deck.length){const pct=Math.round(right/deck.length*100);score.textContent=`Done: ${right} of ${deck.length} (${pct}%)`;
+   card.replaceChildren(el('p',{text:pct>=70?'Nice work. The Series 7 and 66 both pass at about 70 to 73%.':'Keep going. Open the lessons you missed and try another round.'}),el('button',{type:'button',class:'btn',text:'New round',onclick:start}));return}
+  const l=deck[pos],opts=el('div',{class:'opts'}),fb=el('p',{class:'fb',hidden:true}),nx=el('button',{type:'button',class:'btn',hidden:true,text:pos+1<deck.length?'Next question':'See score',onclick:()=>{pos++;show()}});
+  l.q.o.forEach((o,i)=>opts.append(el('button',{type:'button',class:'opt',text:String.fromCharCode(65+i)+'. '+o,onclick:()=>{[...opts.children].forEach((b,j)=>{b.disabled=true;if(j===l.q.a)b.classList.add('ok');else if(j===i)b.classList.add('no')});if(i===l.q.a)right++;fb.hidden=false;fb.replaceChildren((i===l.q.a?'Correct. ':'Not quite. ')+l.q.w+' ',el('a',{href:'#l-'+l.id,text:'Open the lesson',onclick:e=>{e.preventDefault();goLesson(l.id)}}));nx.hidden=false;score.textContent=`Question ${pos+1} of ${deck.length} · ${right} correct`}})));
+  card.replaceChildren(el('span',{class:'src',text:CATN[l.c]+' · '+l.t}),el('p',{text:l.q.q}),opts,fb,el('div',{},nx))};
+ sel.addEventListener('change',start);xsel.addEventListener('change',start);
+ W.append(M.section('quiz','Practice quiz','Test yourself','Ten random questions from the library. Each answer links back to its lesson.',
+  el('div',{class:'panel quiz'},el('div',{class:'qhead'},sel,xsel,el('button',{type:'button',class:'btn small',text:'Shuffle',onclick:start}),score),card)));start()}
 
 /* dictionary */
 const q=el('input',{type:'search',placeholder:`Search ${TERMS.length} terms`,'aria-label':'Search the dictionary'});
 const list=el('dl',{class:'terms'}),none=el('p',{class:'note',hidden:true,text:'No matching term.'});
 const filt=()=>{const v=q.value.trim().toLowerCase();let n=0;[...list.children].forEach(c=>{const on=!v||c.textContent.toLowerCase().includes(v);c.hidden=!on;n+=on});none.hidden=n>0};
-TERMS.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([t,d])=>list.append(el('div',{class:'term'},el('dt',{text:t}),el('dd',{text:d}))));
+const T2L={'Alpha':'risk-adjusted','Beta':'risk-adjusted','Sharpe ratio':'risk-adjusted','Sortino ratio':'risk-adjusted','R-squared':'risk-adjusted','Duration':'duration','Convexity':'duration','Credit spread':'credit-spread','Yield curve':'yield-curve','Free cash flow':'free-cash-flow','P/E':'pe-ratio','EV/EBITDA':'pe-ratio','Drawdown':'drawdown','Liquidity':'liquidity','Market breadth':'market-breadth','VIX':'vix','Wash sale':'tax-loss-harvesting','Direct indexing':'tax-loss-harvesting','Asset location':'asset-location','RMD':'rmds','IRMAA':'medicare','Fund flows':'fund-flows','Private credit':'alternatives','Tracking error':'active-passive'};
+TERMS.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([t,d])=>list.append(el('div',{class:'term'},el('dt',{text:t}),el('dd',{text:d},T2L[t]?[' ',el('a',{href:'#l-'+T2L[t],text:'Lesson →',onclick:e=>{e.preventDefault();goLesson(T2L[t])}})]:null))));
 q.addEventListener('input',filt);
 /* ---------- good or bad cheat sheet, from the same rules every chart uses ---------- */
 if(M.markets){const GR=[['Inflation',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','CPIMEDSL','T10YIE']],['Jobs and pay',['UNRATE','PAYEMS','ICSA','JTSJOL','CES0500000003','CIVPART','ECIALLCIV']],['Consumers and growth',['PCEC96','RRSFS','DSPIC96','PSAVERT','UMCSENT','GDPC1','INDPRO','DGORDER']],['Construction and the trades',['TTLCONS','TLRESCONS','TLNRESCONS','HOUST','PERMIT','USCONS','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017','CSUSHPINSA']],['Rates and borrowing',['DFF','DGS3MO','DGS2','DGS10','MORTGAGE30US','T10Y2Y']],['Markets and credit',['SP500','VIXCLS','DCOILWTICO','BAMLH0A0HYM2','DRTSCILM','DRCCLACBS']]];
@@ -91,12 +210,13 @@ W.append(M.section('dictionary','Financial dictionary','Look it up in plain Engl
 /* academy */
 const meter=el('i'),mtext=el('p',{class:'note',role:'status'}),wk=el('div',{class:'weeks'});
 const draw=()=>{const done=M.store.get('academy',{});const n=WEEKS.filter((_,i)=>done[i]).length;meter.style.width=(n/WEEKS.length*100)+'%';mtext.textContent=`${n} of ${WEEKS.length} weeks complete`;
- wk.replaceChildren(...WEEKS.map((t,i)=>{const cb=el('input',{type:'checkbox',class:'chk',checked:!!done[i],'aria-label':'Mark week '+(i+1)+' complete',onchange:e=>{const d=M.store.get('academy',{});if(e.target.checked)d[i]=1;else delete d[i];M.store.set('academy',d);draw()}});
-  return el('div',{class:'week'+(done[i]?' done':'')},el('div',{class:'row'},el('span',{class:'wk',text:'Week '+(i+1)}),cb),el('h3',{text:t}),M.ext('Practice with AI','https://chatgpt.com/?q='+encodeURIComponent(`Teach me ${t} as a financial advisor, with examples, a quiz and a client explanation.`),'linkpill'))}))};
+ wk.replaceChildren(...WEEKS.map(([t,c],i)=>{const cb=el('input',{type:'checkbox',class:'chk',checked:!!done[i],'aria-label':'Mark week '+(i+1)+' complete',onchange:e=>{const d=M.store.get('academy',{});if(e.target.checked)d[i]=1;else delete d[i];M.store.set('academy',d);draw()}});
+  return el('div',{class:'week'+(done[i]?' done':'')},el('div',{class:'row'},el('span',{class:'wk',text:'Week '+(i+1)}),cb),el('h3',{text:t}),c?el('a',{class:'linkpill',href:'#cat-'+c,text:`Open the ${LESSONS.filter(l=>l.c===c).length} lessons`,onclick:e=>{e.preventDefault();state.cat=c;state.q='';q2.value='';apply();$('lessons').scrollIntoView({behavior:'smooth'})}}):el('a',{class:'linkpill',href:'#quiz',text:'Take the practice quiz'}),M.ext('Practice with AI','https://chatgpt.com/?q='+encodeURIComponent(`Teach me ${t} as a financial advisor, with examples, a quiz and a client explanation.`),'linkpill'))}))};
 W.append(M.section('academy','12-week plan','A structured learning roadmap','Tick off each week as you finish. Progress stays in this browser.',el('div',{class:'meter','aria-hidden':'true'},meter),mtext,wk));draw();
 
 W.append(M.studyPanel([['Compound interest','https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial'],['Stocks and bonds','https://www.khanacademy.org/economics-finance-domain/core-finance/current-economics/credit-crisis/v/bonds-vs-stocks',true],['Retirement planning','https://www.khanacademy.org/economics-finance-domain/core-finance'],['Macroeconomics','https://www.khanacademy.org/economics-finance-domain/macroeconomics'],['Valuation','https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds']],'learn'));
-M.footer(['Lessons explain general concepts. Check current tax and regulatory rules against primary sources.']);
+M.footer(['Lessons explain general concepts for your own training. Dollar limits are noted with their tax year (2026 or 2027, from IRS releases); check current rules against primary sources before using them with clients.']);
+openFromHash();
 app.setAttribute('aria-busy','false');
 })();
 </script>
