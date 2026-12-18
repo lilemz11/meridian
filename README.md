@@ -6,7 +6,7 @@ A static dashboard served by GitHub Pages. Start at `index.html` (Today).
 
 ## Pages
 - **Daily:** Today (`index.html`), Morning brief (`brief.html`), Data explorer (`signals.html`)
-- **Analysis:** Markets, Economy, Industry, Resource atlas
+- **Analysis:** Markets, Hot stocks (`hot-stocks.html`, list in `data/hotstocks.json`), Economy, Industry, Resource atlas
 - **Policy:** Politics, Financial policy
 - **Tools & learning:** Research tools (`tools.html`), Planning ideas, Learn. The classic terminal is kept at `toolkit.html`.
 

@@ -17,6 +17,8 @@ on:
       - tools.html
       - assets/**
       - index.html
+      - hot-stocks.html
+      - data/hotstocks.json
       - data/brief.json
       - tests/**
       - .github/workflows/smoke.yml

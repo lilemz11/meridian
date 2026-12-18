@@ -28,7 +28,7 @@ const {spawn}=require('node:child_process');
   assert(await brief.locator('#stories .story').count()>0,'brief shows stories');
   const charted=brief.locator('#tiles .tile:has(svg)');
   if(await charted.count()){await charted.first().click();await brief.locator('#detail').waitFor({state:'visible'})}
-  for(const pg of ['index.html','brief.html','signals.html','tools.html','markets.html','economy.html','politics.html','financial-policy.html','planning.html','industry.html','resource-atlas.html','learn.html']){
+  for(const pg of ['index.html','brief.html','signals.html','tools.html','markets.html','hot-stocks.html','economy.html','politics.html','financial-policy.html','planning.html','industry.html','resource-atlas.html','learn.html']){
    for(const vp of [{width:1440,height:900},{width:390,height:844}]){
     const p=await browser.newPage({viewport:vp});p.on('pageerror',e=>errors.push(pg+': '+e.message));
     await p.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
@@ -46,6 +46,17 @@ const {spawn}=require('node:child_process');
   await lp.locator('#l-duration .lbody .lsay').waitFor({state:'visible'});
   assert(await lp.locator('#quiz .opt').count()>=2,'learn shows the practice quiz');
   await lp.close();
+  const hs=await browser.newPage({viewport:{width:1440,height:900}});hs.on('pageerror',e=>errors.push('hot stocks: '+e.message));
+  await hs.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+  await hs.goto('http://127.0.0.1:8765/hot-stocks.html',{waitUntil:'domcontentloaded'});
+  await hs.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+  assert(await hs.locator('.hs').count()>=5,'hot stocks lists stocks');
+  await hs.locator('.hs .open').first().click();
+  await hs.locator('dialog.pane[open] .acts tr').first().waitFor({state:'visible'});
+  assert(await hs.locator('dialog.pane[open] .tl li').count()>=1,'details pane shows pending news');
+  await hs.keyboard.press('Escape');
+  assert(!(await hs.locator('dialog.pane[open]').count()),'details pane closes');
+  await hs.close();
   const hq=await browser.newPage({viewport:{width:1440,height:900}});hq.on('pageerror',e=>errors.push('today: '+e.message));
   await hq.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
   await hq.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
