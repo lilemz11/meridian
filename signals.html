@@ -108,7 +108,7 @@ if(reg||M.brief){const cards=[];
 
 /* radar */
 if(moves.length){
- const GROUPS=['markets','rates','credit','liquidity','labor','inflation','consumer','growth','trades','global'],GL={markets:'Markets',rates:'Rates',credit:'Credit',liquidity:'Liquidity',labor:'Jobs',inflation:'Inflation',consumer:'Consumers',growth:'Growth',trades:'Construction',global:'Global'};
+ const GROUPS=['markets','rates','credit','liquidity','labor','inflation','consumer','growth','trades','global'],GL={markets:'Markets',rates:'Rates',credit:'Credit',liquidity:'Liquidity',labor:'Jobs',inflation:'Inflation',consumer:'Consumers',growth:'Growth',trades:'Housing',global:'Global'};
  const box=el('div',{class:'radar'}),cv=el('canvas',{'aria-hidden':'true'}),tip=el('div',{class:'rtip'});box.append(cv,tip);
  const list=el('div',{class:'movers'});
  const top=moves.slice(0,8);
@@ -146,9 +146,9 @@ if(M.brief&&lead){const talk=[].concat(M.brief.talk||[])[0];
    talk?el('div',{class:'panel'},el('p',{class:'tag',style:'color:var(--gold);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650',text:'Say it to a client'}),el('p',{class:'quote',style:'margin-top:8px',text:talk.q}),el('p',{class:'note',style:'margin-top:10px',text:talk.why})):null)))}
 
 /* ask MERIDIAN + voice */
-const q=el('input',{type:'text',placeholder:'Ask anything, e.g. “How do rising construction wages affect a contractor’s 401(k) budget?”','aria-label':'Question for MERIDIAN'});
+const q=el('input',{type:'text',placeholder:'Ask anything, e.g. “How do higher bond yields change a retiree’s withdrawal plan?”','aria-label':'Question for MERIDIAN'});
 const ctxLine=()=>[reg&&`Market regime reads ${reg.lean} (${reg.tally.supportive} supportive, ${reg.tally.caution} caution).`,moves[0]&&`Most unusual move: ${moves.slice(0,3).map(m=>m.s.label+' '+m.L.ch.t).join('; ')}.`].filter(Boolean).join(' ');
-const ask=()=>{const v=q.value.trim();if(!v){q.focus();return}open('https://chatgpt.com/?q='+encodeURIComponent(`I am a financial advisor who serves contractors and trades business owners. ${v}\n\nContext from my research dashboard (public data): ${ctxLine()} Please distinguish facts from opinion, and do not give individual investment advice.`),'_blank','noopener')};
+const ask=()=>{const v=q.value.trim();if(!v){q.focus();return}open('https://chatgpt.com/?q='+encodeURIComponent(`I am a financial advisor. Most of my clients are pre-retirees and retirees, and I am building a practice with HENRYs (high earners, not rich yet) and young professionals. ${v}\n\nContext from my research dashboard (public data): ${ctxLine()} Please distinguish facts from opinion, and do not give individual investment advice.`),'_blank','noopener')};
 q.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 const wave=el('span',{class:'voicewave','aria-hidden':'true'},Array.from({length:7},()=>el('i')));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
@@ -166,7 +166,7 @@ W.append(M.section('ask','Ask MERIDIAN','Talk to the station','Questions open Ch
   el('p',{class:'note',text:'Press ⌘K, Ctrl+K or / anywhere to search pages, sections and every data series.'}))));
 
 /* data wall */
-if(series.length){const ORDER=[['markets','Markets'],['rates','Rates'],['credit','Credit'],['liquidity','Fed & liquidity'],['labor','Jobs'],['inflation','Inflation'],['consumer','Consumers'],['growth','Growth'],['trades','Construction & housing'],['global','Global']];
+if(series.length){const ORDER=[['markets','Markets'],['rates','Rates'],['credit','Credit'],['liquidity','Fed & liquidity'],['labor','Jobs'],['inflation','Inflation'],['consumer','Consumers'],['growth','Growth'],['trades','Housing & construction'],['global','Global']];
  const wall=el('div',{class:'wall'});
  ORDER.forEach(([g,name])=>{const list=series.filter(s=>s.group===g);if(!list.length)return;
   wall.append(el('div',{},el('h3',{text:name+' · '+list.length}),el('div',{class:'cells'},list.map(s=>{const L=M.latest(s),w=M.win(s).map(o=>o[1]),lo=Math.min(...w),hi=Math.max(...w),p=hi>lo?(L.v-lo)/(hi-lo):.5;
@@ -177,9 +177,9 @@ if(series.length){const ORDER=[['markets','Markets'],['rates','Rates'],['credit'
 /* departments with a live reading */
 const live={brief:M.brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})):'',markets:sp?'S&P 500 '+M.fmtVal(sp,M.latest(sp).v):'',economy:S('UNRATE')?'Unemployment '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',
  politics:M.brief?(M.brief.stories||[]).filter(s=>s.dept==='policy').length+' policy stories today':'',fp:S('CPIMEDSL')?'Medical inflation '+M.fmtVal(S('CPIMEDSL'),M.latest(S('CPIMEDSL')).v):'7 watchlist items',innovation:'8 strategies · tax-drag lab',
- industry:S('TTLCONS')?'Construction '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'20 supply chains',learn:(()=>{const d=M.store.get('academy',{});return Object.keys(d).length+' of 12 weeks complete'})()};
-const DESC={brief:'Three-minute read with talking points.',markets:'Regime board, yield curve, risk radar.',economy:'Eight desks of official data.',politics:'Policy stories, sources, bill tracker.',fp:'Retirement, benefits and advisor rules.',innovation:'Strategy finder for each client.',industry:'Supply chains and construction spotlight.',learn:'Lessons, dictionary, 12-week plan.'};
-const MOT={brief:'markets',markets:'markets',economy:'economy',politics:'policy',fp:'benefits',innovation:'idea',industry:'trades',learn:'constellation'};
+ industry:'20 supply chains',learn:(()=>{const d=M.store.get('academy',{});return Object.keys(d).length+' of 12 weeks complete'})()};
+const DESC={brief:'Three-minute read with talking points.',markets:'Regime board, yield curve, risk radar.',economy:'Eight desks of official data.',politics:'Policy stories, sources, bill tracker.',fp:'Retirement, benefits and advisor rules.',innovation:'Strategy finder for each client.',industry:'Twenty supply chains, AI to healthcare.',learn:'Lessons, dictionary, 12-week plan.'};
+const MOT={brief:'markets',markets:'markets',economy:'economy',politics:'policy',fp:'benefits',innovation:'idea',industry:'idea',learn:'constellation'};
 W.append(M.section('departments','All pages','Every page, live',el('a',{class:'linkpill',href:'index.html',text:'Overview →'}),el('div',{class:'depgrid'},DEPS.map(([h,l,k])=>el('a',{class:'dep card',href:h},el('span',{class:'art'},M.cardArt(l+'dep',MOT[k],AC,0)),el('div',{class:'body'},el('span',{class:'live',text:live[k]||''}),el('h3',{text:l+' →'}),el('p',{text:DESC[k]})))))));
 
 /* releases */

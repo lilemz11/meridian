@@ -48,8 +48,8 @@ W.append(M.section('method','Start here','Read any policy headline in three step
 if(brief.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In today’s brief','Policy stories worth knowing','Tap a story for why it matters to your clients.',box));M.storyCards(box,brief)}
 
 /* data */
-const ids=['BOPGSTB','DTWEXBGS','WPUSI012011','DGS10'].filter(M.S);
-if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('data','Policy in the numbers','Where Washington shows up in the data','Trade policy moves the trade balance and the dollar; tariffs reach contractors through materials prices; deficits and debt show up in long-term rates.',g));M.chartCards(g,ids)}
+const ids=['BOPGSTB','DTWEXBGS','CPIAUCSL','DGS10'].filter(M.S);
+if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('data','Policy in the numbers','Where Washington shows up in the data','Trade policy moves the trade balance and the dollar; tariffs reach households through the prices of goods; deficits and debt show up in long-term rates.',g));M.chartCards(g,ids)}
 
 /* news desk */
 const TOPICS=[['Congress & business legislation','Congress bills business legislation'],['Federal regulation','Federal regulation business'],['Tariffs & trade','US tariffs trade policy'],['Budget & tax bills','Federal budget tax legislation'],['AI & chip export controls','AI semiconductor export controls'],['Energy & permitting','Energy infrastructure permitting'],['Healthcare reimbursement','Healthcare reimbursement policy'],['Defense spending','Defense procurement spending']];
