@@ -38,6 +38,14 @@ const {spawn}=require('node:child_process');
     assert(await p.locator('#app section.block').count()>=2,pg+' renders its sections');
     assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' has no sideways scroll at '+vp.width+'px');
     await p.close()}}
+  const lp=await browser.newPage({viewport:{width:1440,height:900}});lp.on('pageerror',e=>errors.push('learn: '+e.message));
+  await lp.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+  await lp.goto('http://127.0.0.1:8765/learn.html#l-duration',{waitUntil:'domcontentloaded'});
+  await lp.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+  assert(await lp.locator('details.lx').count()>=50,'learn shows the lesson library');
+  await lp.locator('#l-duration .lbody .lsay').waitFor({state:'visible'});
+  assert(await lp.locator('#quiz .opt').count()>=2,'learn shows the practice quiz');
+  await lp.close();
   const hq=await browser.newPage({viewport:{width:1440,height:900}});hq.on('pageerror',e=>errors.push('today: '+e.message));
   await hq.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
   await hq.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
