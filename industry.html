@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Industry</title>
-<meta name="description" content="Supply chains, representative companies and possible bottlenecks across 20 industries, with a construction spotlight.">
+<meta name="description" content="Supply chains, representative companies and possible bottlenecks across 20 industries, from AI and semiconductors to healthcare and banking.">
 <link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style></style>
@@ -28,7 +28,7 @@ const hero=M.heroMarkup({eyebrow:'Industry intelligence',title:'Explore the inve
  chips:[M.chip('20 industries',AC),M.chip('Illustrative, not recommendations')],cta:['#explorer','Open the explorer ↓']});
 app.append(hero);
 const art=M.hero(hero,{accent:AC,motif:'skyline',nodes:IND.slice(0,9).map(x=>({key:x.name,label:x.name,d:0})),mood:.5});
-const cons=M.S('TTLCONS');if(cons)art.ribbon({label:cons.label,series:cons,obs:M.win(cons)},null,'total US construction spending');
+const ip=M.S('INDPRO');if(ip)art.ribbon({label:ip.label,series:ip,obs:M.win(ip)},null,'output of US factories, mines and utilities');
 
 const W=el('div',{class:'wrap'});app.append(W);
 
@@ -46,14 +46,15 @@ const show=name=>{const x=IND.find(i=>i.name===name)||IND[0];[...pills.children]
  history.replaceState(null,'','#'+encodeURIComponent(x.name.toLowerCase().replace(/ /g,'-')))};
 IND.forEach(x=>pills.append(el('button',{type:'button',class:'pill','data-k':x.name,text:x.name,onclick:()=>show(x.name)})));
 W.append(M.section('explorer','Supply chain explorer','Follow the money through an industry','Companies are representative research candidates, not verified suppliers or recommendations. Bottlenecks are hypotheses to test.',pills,title,sub,flow));
-const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');show((IND.find(i=>i.name.toLowerCase()===h)||IND.find(i=>i.name==='Construction')).name);
+const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');show((IND.find(i=>i.name.toLowerCase()===h)||IND[0]).name);
 
-/* construction spotlight */
-const ids=['TTLCONS','TLNRESCONS','TLRESCONS','HOUST','USCONS_CH','JTS2300JOL'].filter(M.S),cost=['CES2000000003','WPUSI012011','WPU081','WPU1017','BUSLOANS','MORTGAGE30US'].filter(M.S);
-if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('construction','Spotlight: your clients’ industry','Construction demand','Spending by type, new home starts, hiring and open jobs: how much work is out there for your contractor clients.',g));M.chartCards(g,ids)}
-if(cost.length){const g=el('div',{class:'cgrid'});W.append(M.section('costs','Spotlight: margins','Construction costs and credit','Wages, materials and borrowing: what squeezes a contractor’s margin on work already bid.',g));M.chartCards(g,cost)}
+/* housing and construction: a smaller side section (useful for business-owner clients and home buyers) */
+const ids=['TTLCONS','TLRESCONS','TLNRESCONS','USCONS_CH','CES2000000003','WPUSI012011'].filter(M.S);
+if(ids.length){const g=el('div',{class:'cgrid'});const more=el('details',{class:'panel'},el('summary',{text:`Show ${ids.length} construction charts`}),g);
+ W.append(M.section('construction','Also tracked','Housing & construction','Building activity, hiring and costs. Home prices and mortgage rates live on the Economy page.',more));
+ more.addEventListener('toggle',()=>{if(more.open&&!g.children.length)M.chartCards(g,ids)},{once:true})}
 const tr=(M.brief?.stories||[]).filter(s=>s.dept==='trades');
-if(tr.length){const b=el('div',{class:'cards'});W.append(M.section('trades','The trades in today’s brief','Contractor stories','Tap a story for why it matters.',b));M.storyCards(b,tr)}
+if(tr.length){const b=el('div',{class:'cards'});W.append(M.section('trades','In today’s brief','Housing and construction stories','Tap a story for why it matters.',b));M.storyCards(b,tr)}
 
 /* resource atlas + sources */
 const more=el('div',{class:'cards'});

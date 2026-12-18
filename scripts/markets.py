@@ -56,6 +56,7 @@ SERIES = [
     ("JTSJOL", "Job openings", "labor", "jobs", "pct", "m"),
     ("CES0500000003", "Hourly earnings growth", "labor", "yoy", "pp", "m"),
     ("CIVPART", "Labor force participation", "labor", "pct", "pp", "m"),
+    ("LNS14027662", "Unemployment, college graduates", "labor", "pct", "pp", "m"),
     # economy: inflation
     ("CPIAUCSL", "Inflation (CPI)", "inflation", "yoy", "pp", "m"),
     ("CPILFESL", "Core CPI", "inflation", "yoy", "pp", "m"),
@@ -63,12 +64,14 @@ SERIES = [
     ("CUSR0000SAH1", "Shelter inflation", "inflation", "yoy", "pp", "m"),
     ("CPIUFDSL", "Food inflation", "inflation", "yoy", "pp", "m"),
     ("CPIMEDSL", "Medical care inflation", "inflation", "yoy", "pp", "m"),
+    ("CWUR0000SA0", "CPI-W (Social Security COLA gauge)", "inflation", "yoy", "pp", "m"),
+    ("CUSR0000SEHA", "Rent inflation", "inflation", "yoy", "pp", "m"),
     ("ECIALLCIV", "Employment cost index", "labor", "yoy", "pp", "q"),
     # economy: growth and business
     ("GDPC1", "Real GDP growth", "growth", "yoy", "pp", "q"),
     ("INDPRO", "Industrial production", "growth", "yoy", "pp", "m"),
     ("DGORDER", "Durable goods orders", "growth", "usd_mil", "pct", "m"),
-    # housing and the trades
+    # housing and construction
     ("HOUST", "Housing starts", "trades", "rate_k", "pct", "m"),
     ("PERMIT", "Building permits", "trades", "rate_k", "pct", "m"),
     ("USCONS", "Construction jobs", "trades", "jobs", "k", "m"),

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Economy</title>
-<meta name="description" content="Jobs, inflation, consumers, housing and construction, credit, the Fed and global conditions, from official data.">
+<meta name="description" content="Jobs, inflation, retirement income, early-career finances, housing, credit, the Fed and global conditions, from official data.">
 <link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>.bigpic{border-left:4px solid var(--accent)}.bigpic .tag{font-weight:700;font-size:12.5px;text-transform:none;color:var(--accent)}.bigpic h3{font-size:22px;margin:6px 0 8px}.bigpic p{color:var(--dim);max-width:80ch}.bigpic .say{margin-top:10px;color:var(--ink)}
@@ -58,8 +58,10 @@ M.tiles(tbox,tiles,{onActive:showRib});
 const DESKS=[
  ['jobs','Jobs & wages','Is hiring holding up, and are paychecks keeping pace with prices?',['PAYEMS_CH','UNRATE','ICSA','JTSJOL','CES0500000003','CIVPART','ECIALLCIV']],
  ['inflation','Inflation','How fast prices are rising, and whether it is broad or concentrated.',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','CPIMEDSL','T10YIE']],
+ ['income','Retirement income','What cash, bonds and inflation-protected bonds pay, and the inflation that eats into fixed income and Social Security.',['DGS3MO','DGS10','DGS30','DFII10','T10YIE','CWUR0000SA0','CPIMEDSL','WRMFNS']],
+ ['early','Early career','Pay, job security, rent and saving: the numbers behind young professionals’ plans.',['LNS14027662','UNRATE','CES0500000003','JTSJOL','CUSR0000SEHA','PSAVERT','DRCCLACBS']],
  ['consumers','Consumers','Spending is two-thirds of the economy. Watch real income and savings for staying power.',['PCEC96','RRSFS','DSPIC96','PSAVERT','UMCSENT']],
- ['construction','Housing & construction','Leading indicators for residential and commercial contractors.',['TTLCONS','TLRESCONS','TLNRESCONS','HOUST','PERMIT','USCONS_CH','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017','MORTGAGE30US','CSUSHPINSA']],
+ ['construction','Housing & construction','Mortgage rates, home prices and new building first; construction costs and hiring after.',['MORTGAGE30US','CSUSHPINSA','HOUST','PERMIT','TLRESCONS','TTLCONS','TLNRESCONS','USCONS_CH','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017']],
  ['growth','Growth & business','Total output, factories and business investment.',['GDPC1','INDPRO','DGORDER']],
  ['credit','Credit','Whether households and businesses can still borrow.',['BUSLOANS','DRTSCILM','DRCCLACBS','BAMLH0A0HYM2','BAMLC0A0CM']],
  ['fed','Fed & liquidity','Policy rates, the Fed’s balance sheet and the money supply.',['DFF','T10Y2Y','WALCL','M2SL','RRPONTSYD']],
@@ -71,7 +73,7 @@ const grid=el('div',{class:'cgrid'});panel.append(intro,grid);
 const pick=key=>{const d=DESKS.find(x=>x[0]===key)||DESKS[0];[...tabs.children].forEach(b=>{const on=b.dataset.k===d[0];b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});panel.setAttribute('aria-labelledby','tab-'+d[0]);intro.textContent=d[2];M.chartCards(grid,d[3]);history.replaceState(null,'','#'+d[0])};
 DESKS.forEach(([k,label])=>tabs.append(el('button',{type:'button',role:'tab',id:'tab-'+k,'data-k':k,'aria-controls':'deskPanel','aria-selected':'false',text:label,onclick:()=>pick(k)})));
 tabs.addEventListener('keydown',e=>{const b=[...tabs.children],i=b.indexOf(document.activeElement);if(i<0)return;const n=e.key==='ArrowRight'?(i+1)%b.length:e.key==='ArrowLeft'?(i-1+b.length)%b.length:-1;if(n>=0){b[n].focus();b[n].click();e.preventDefault()}});
-W.append(M.section('desks','Economic desks','Eight desks, one view each','Charts show the latest window; hover or use arrow keys to read values.',tabs,panel));
+W.append(M.section('desks','Economic desks',`${DESKS.length} desks, one view each`,'Charts show the latest window; hover or use arrow keys to read values.',tabs,panel));
 pick(DESKS.some(d=>'#'+d[0]===location.hash)?location.hash.slice(1):'jobs');
 
 /* ---------- calendar ---------- */
@@ -81,8 +83,8 @@ const links=[['BLS release calendar','https://www.bls.gov/schedule/'],['BEA rele
 W.append(M.section('calendar','Release calendar','What is coming up',el('div',{class:'card',style:'border:0;background:none'},el('div',{class:'links'},links.map(([t,u])=>el('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t+' ↗'})))),cal.length?week:el('p',{class:'lead',text:'Upcoming releases arrive with the Morning Brief.'})));
 
 /* ---------- stories and releases ---------- */
-const st=(M.brief?.stories||[]).filter(s=>s.dept==='economy'||s.dept==='trades');
-if(st.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In the news','Economy and trades stories from today’s brief','Tap a story for why it matters.',box));M.storyCards(box,st)}
+const st=(M.brief?.stories||[]).filter(s=>s.dept==='economy'||s.dept==='trades').sort((a,b)=>(a.dept==='trades')-(b.dept==='trades'));
+if(st.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In the news','Economy and housing stories from today’s brief','Tap a story for why it matters.',box));M.storyCards(box,st)}
 const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the BEA and the Federal Reserve','Collected automatically from official feeds.',rel));
 if(!M.releases(rel,{sources:['BEA','Federal Reserve','DOL'],limit:8}))rel.closest('section').hidden=true;
 

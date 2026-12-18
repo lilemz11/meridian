@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Morning Brief</title>
-<meta name="description" content="A three-minute morning brief: markets, the trades, the economy, benefits and policy, with talking points for client conversations.">
+<meta name="description" content="A three-minute morning brief: markets, the economy, retirement, benefits and policy, with talking points for client conversations.">
 <link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
@@ -174,7 +174,7 @@
   </section>
 
   <section class="block" id="numbers" aria-labelledby="numH" hidden>
-   <div class="sechead"><div><p class="eyebrow">Economy and the trades</p><h2 id="numH">By the numbers</h2></div><p id="numNote"></p></div>
+   <div class="sechead"><div><p class="eyebrow">Economy, income and housing</p><h2 id="numH">By the numbers</h2></div><p id="numNote"></p></div>
    <div class="stats" id="stats"></div>
   </section>
 
@@ -206,7 +206,7 @@
   </section>
   <section class="block" id="departments" aria-labelledby="deptH">
    <div class="sechead"><div><p class="eyebrow">Go deeper</p><h2 id="deptH">Departments</h2></div><p>Each department opens in the same style as this brief.</p></div>
-   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, housing and credit in eight desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="deptlink" href="planning.html" style="--c:#22d3ee"><strong>Planning Ideas →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains and a construction spotlight</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
+   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, retirement income and housing desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="deptlink" href="planning.html" style="--c:#22d3ee"><strong>Planning Ideas →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains, from AI to healthcare</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
   </section>
  </div>
 </main>
@@ -227,7 +227,7 @@ const NS='http://www.w3.org/2000/svg';
 const sv=(tag,attrs={})=>{const n=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);return n};
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEPTS={markets:['Markets','#5b3fd1'],trades:['The trades','#b4530a'],economy:['Economy','#0d7f71'],benefits:['Benefits','#b8236f'],policy:['Policy','#1f5fbf']};
+const DEPTS={markets:['Markets','#5b3fd1'],trades:['Housing & construction','#b4530a'],economy:['Economy','#0d7f71'],benefits:['Benefits','#b8236f'],policy:['Policy','#1f5fbf']};
 const todayNY=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
 const parseDay=d=>{const[y,m,a]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,a||1)};
 const fmtDay=(d,o)=>parseDay(d).toLocaleDateString('en-US',o);
@@ -340,8 +340,8 @@ function render(B){
  const stale=B&&B.date!==todayNY;
  // header
  $('today').textContent=fmtDay(todayNY,{weekday:'long',month:'long',day:'numeric'})+' · Morning Brief';
- const stories=(B?.stories||[]).filter(s=>s&&s.title);
- const leads=stories.filter(s=>s.lead).slice(0,4);
+ const stories=(B?.stories||[]).filter(s=>s&&s.title).sort((a,b)=>(a.dept==='trades')-(b.dept==='trades')); // housing and construction last: a side topic for this book
+ const leads=(stories.some(s=>s.lead&&s.dept!=='trades')?stories.filter(s=>s.lead&&s.dept!=='trades'):stories.filter(s=>s.lead)).slice(0,4);
  const lead=leads[0]||stories[0];
  $('headline').textContent=lead?.title||'Your markets and policy brief';
  $('lede').textContent=lead?.short||lead?.body||'';
@@ -435,9 +435,13 @@ function render(B){
    USCONS:(v,d)=>d>0?`Construction added about ${Math.round(d)}k jobs: crews are still hiring.`:d<0?`Construction shed about ${Math.round(-d)}k jobs last month.`:'Construction employment was flat.',
    HOUST:(v,d,s)=>`New home construction ${d>0?'rose':'fell'} ${Math.abs(d).toFixed(1)}% from the prior month.`,
    WPUSI012011:v=>v>0?`Construction materials cost ${v.toFixed(1)}% more than a year ago.`:`Construction materials cost ${Math.abs(v).toFixed(1)}% less than a year ago.`,
-   MORTGAGE30US:(v,d)=>`Mortgage rates ${d>0?'rose':d<0?'fell':'held'} this week; affects home buyers and remodel financing.`,
+   MORTGAGE30US:(v,d)=>`Mortgage rates ${d>0?'rose':d<0?'fell':'held'} this week; matters for first-time buyers, refinancing and downsizing.`,
+   DGS3MO:v=>`Cash and T-bills pay about ${v.toFixed(2)}%: the yield on an emergency fund or a retiree’s cash bucket.`,
+   DGS10:(v,d)=>`New 10-year Treasuries pay about ${v.toFixed(2)}%, ${d>0?'up':d<0?'down':'unchanged'} from the prior day: bond income for retirees.`,
+   CWUR0000SA0:v=>`The gauge behind Social Security’s cost-of-living raise is up ${v.toFixed(1)}% from a year ago.`,
+   CPIMEDSL:v=>`Medical prices are up ${v.toFixed(1)}% from a year ago, a key retirement cost.`,
    BAMLH0A0HYM2:v=>v<3.5?'Credit markets are relaxed: lenders are not demanding much extra.':v<5?'Credit spreads are in a normal range.':'Credit spreads are wide: lenders are cautious.'};
-  ['USCONS','WPUSI012011','HOUST','MORTGAGE30US','UNRATE','CPIAUCSL','PAYEMS','BAMLH0A0HYM2'].map(series).filter(Boolean).forEach(s=>{const o=s.obs,b=o.at(-1),a=o.at(-2);let ch={t:'',d:0},diff=0;if(a){diff=s.change==='pct'?(b[1]/a[1]-1)*100:b[1]-a[1];ch=fmtChange(s,a[1],b[1])}
+  ['UNRATE','PAYEMS','CPIAUCSL','DGS3MO','DGS10','MORTGAGE30US','CWUR0000SA0','CPIMEDSL','HOUST'].map(series).filter(Boolean).forEach(s=>{const o=s.obs,b=o.at(-1),a=o.at(-2);let ch={t:'',d:0},diff=0;if(a){diff=s.change==='pct'?(b[1]/a[1]-1)*100:b[1]-a[1];ch=fmtChange(s,a[1],b[1])}
    const value=s.id==='PAYEMS'||s.id==='USCONS'?signed(diff,0,'k'):fmtVal(s,b[1]);const sub=s.id==='PAYEMS'||s.id==='USCONS'?'change, '+fmtDay(b[0],{month:'long',year:'numeric'}):(ch.t?ch.t+' vs prior · ':'')+fmtDay(b[0],s.freq==='m'?{month:'short',year:'numeric'}:{month:'short',day:'numeric'});
    const st=el('div',{class:'stat'},el('span',{class:'n',text:s.label+(s.stale?' (not updated)':'')}),el('span',{class:'v num',text:value}),el('span',{class:'c flat num',text:sub}));
    st.append(spark(s.obs.slice(s.freq==='m'?-25:-65),{h:30,stroke:MERIDIAN.pal().chart}));const rd=reads[s.id];if(rd)st.append(el('p',{class:'read',text:rd(b[1],diff,s)}));const X=window.MERIDIAN;if(X?.meaningBox){const ms=s.id==='PAYEMS'?X.changeSeries(s,'PAYEMS_CH'):s.id==='USCONS'?X.changeSeries(s,'USCONS_CH'):s;const mb=ms&&X.meaningBox(ms);if(mb)st.append(mb)}stats.append(st)});
