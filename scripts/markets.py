@@ -175,10 +175,11 @@ def why(e):
 def main():
     try:
         previous = json.loads(OUT.read_text())
+        kept = {k: previous[k] for k in ("closes", "sectors") if k in previous}  # written by closes.py
         old = {s["id"]: s for s in previous.get("series", [])}
         age = datetime.now(timezone.utc) - datetime.fromisoformat(previous["generated"])
     except (OSError, ValueError, KeyError, TypeError):
-        old, age = {}, None
+        old, age, kept = {}, None, {}
     # The research workflow runs every 15 minutes; FRED updates daily.
     # Compare with what was requested last time, so a series FRED rejects does not force a refetch every run.
     asked = set(previous.get("requested") or old) if old else set()
@@ -207,7 +208,8 @@ def main():
             fails += 1
             errors.append(f"{label}: collection failed ({why(e)})")
             if sid in old and old[sid].get("obs"):
-                entry["obs"] = old[sid]["obs"]
+                n = old[sid].get("filled", 0)  # closes.py adds its own points back
+                entry["obs"] = old[sid]["obs"][:-n] if n else old[sid]["obs"]
                 entry["stale"] = True
             else:
                 continue
@@ -221,6 +223,7 @@ def main():
         "source": "Federal Reserve Bank of St. Louis (FRED)",
         "errors": errors,
         "requested": [row[0] for row in SERIES],
+        **kept,
         "series": series,
     }, indent=1))
     print(f"{len(series)} series, {len(errors)} errors, via {'FRED API' if API_KEY else 'FRED graph CSV'}")

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Markets &amp; Portfolio</title>
 <meta name="description" content="Markets, risk, rates and portfolio evidence for financial advisors, from official data.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style></style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -24,6 +24,7 @@ const S=M.S,L=id=>M.latest(S(id));
 /* ---------- regime read: transparent rules ---------- */
 const{rules,tally,lean}=M.regime();
 
+const sect=M.sectorMoves(),secs=sect.items;
 /* ---------- hero ---------- */
 const sp=L('SP500'),vix=L('VIXCLS');
 const tiles=M.seriesTiles(['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DCOILWTICO','DTWEXBGS']);
@@ -39,7 +40,7 @@ W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#pulse','Market
 
 /* pulse */
 const tbox=el('div',{class:'tiles'});
-W.append(M.section('pulse','Market pulse','Where things closed','Official closes from FRED, '+M.fmtDay(sp?.date||M.todayNY,{weekday:'short',month:'short',day:'numeric'})+'. Click a tile for its chart.',tbox));
+W.append(M.section('pulse','Market pulse','Where things closed',M.closeNote()+' Click a tile for its chart.',tbox));
 M.tiles(tbox,tiles,{onActive:showRib});
 
 /* regime board */
@@ -85,17 +86,17 @@ const post=[
  ['Fixed income','Yield, real yield and credit',[d10&&`10-year yield ${d10.v.toFixed(2)}%`,dfi&&`real yield ${dfi.v.toFixed(2)}%`,hy&&`high-yield spread ${hy.v.toFixed(2)}%`].filter(Boolean).join(', ')+'. Higher yields mean more income from new bonds; wider spreads mean more credit risk.'],
  ['Cash','Short-term yield after inflation',r3&&cpi?`3-month Treasury ${r3.v.toFixed(2)}% vs CPI inflation ${cpi.v.toFixed(1)}%: cash earns about ${M.signed(r3.v-cpi.v,1,' points')} after inflation.`:'Data unavailable.'],
  ['International','The dollar’s 3-month move',usdCh!=null?`The broad dollar is ${M.signed(usdCh,1,'%')} over about three months. A weaker dollar lifts returns on overseas holdings for US investors; a stronger one weighs on them.`:'Data unavailable.'],
- ['Sector positioning','Last session’s sector moves',M.brief?.sectors?.length?`Best: ${M.brief.sectors[0].n} (${M.signed(+M.brief.sectors[0].v,2,'%')}). Worst: ${M.brief.sectors.at(-1).n} (${M.signed(+M.brief.sectors.at(-1).v,2,'%')}). Price moves are not fund flows.`:'See the Morning Brief for sector moves.'],
+ ['Sector positioning','Last session’s sector moves',secs.length?`Best: ${secs[0].n} (${M.signed(secs[0].v,2,'%')}). Worst: ${secs.at(-1).n} (${M.signed(secs.at(-1).v,2,'%')}). Price moves are not fund flows.`:'Sector moves are not available right now.'],
  ['Risk budget','Concentration and drawdowns',has('drawdown')?`The S&P 500 is ${has('drawdown').value} from its 6-month high. Compare each client’s drawdown tolerance with this move before rebalancing conversations.`:'Data unavailable.']];
 W.append(M.section('posture','Portfolio evidence','What the data says for each sleeve','Observations to frame a review. This page does not produce an allocation.',el('div',{class:'cards'},post.map(([h,sub,txt],i)=>el('article',{class:'card'},el('div',{class:'body'},el('p',{class:'tag',text:sub}),el('h3',{text:h}),el('p',{text:txt})))))));
 
 /* sectors and rotation baskets */
-const secBox=el('div',{class:'bars'});const secs=(M.brief?.sectors||[]).map(x=>({n:x.n,v:+x.v})).filter(x=>isFinite(x.v)).sort((a,b)=>b.v-a.v),smax=Math.max(.01,...secs.map(x=>Math.abs(x.v)));
+const secBox=el('div',{class:'bars'});const smax=Math.max(.01,...secs.map(x=>Math.abs(x.v)));
 secs.forEach(x=>secBox.append(el('div',{class:'brow',tabindex:'0',title:`${x.n}: ${M.signed(x.v)}%`},el('span',{text:x.n}),el('span',{class:'track'},el('span',{class:'fill '+(x.v<0?'neg':'pos'),style:`width:${Math.max(.6,Math.abs(x.v)/smax*50)}%`})),el('b',{class:'num',text:M.signed(x.v,2,'%')}))));
 const pairs=[['Value retail','WMT,COST,DG,TJX','Luxury retail','LVMUY,HESAY,PPRUY,CFRUY'],['Food at home','KR,CPB,GIS','Dining out','MCD,CMG,DRI'],['Value footwear','SHOO,CROX','Premium footwear','DECK,ONON,NKE'],['Defensive staples','PG,CL,KO','Discretionary goods','AMZN,BBY,HD'],['Defensive utilities','NEE,DUK,SO','Cyclical industrials','CAT,DE,CMI']];
 const tv=t=>el('a',{href:`https://www.tradingview.com/symbols/${encodeURIComponent(t)}/`,target:'_blank',rel:'noopener noreferrer',text:t});
-W.append(M.section('sectors','Sector rotation','Who led, who lagged, and what consumers are choosing',M.brief?.sectorNote||'',
- el('div',{class:'two'},el('div',{class:'panel'},el('h3',{text:'Sector funds, last session'}),el('p',{class:'note',text:'Price change, not fund flows.'}),secs.length?secBox:el('p',{class:'note',text:'Sector data arrives with the Morning Brief.'})),
+W.append(M.section('sectors','Sector rotation','Who led, who lagged, and what consumers are choosing',sect.note,
+ el('div',{class:'two'},el('div',{class:'panel'},el('h3',{text:'Sector funds, last session'}),el('p',{class:'note',text:'Price change, not fund flows.'}),secs.length?secBox:el('p',{class:'note',text:'Sector moves are not available right now.'})),
   el('div',{class:'panel'},el('h3',{text:'Consumer trade-down baskets'}),el('p',{class:'note',text:'Compare each pair to see whether shoppers are trading down. Stock returns reflect expectations, not actual spending.'}),el('div',{style:'display:grid;gap:12px'},pairs.map(([a,at,b,bt])=>el('div',{style:'display:grid;gap:4px'},el('b',{text:`${a} vs ${b}`,style:'font-size:14.5px'}),el('div',{class:'card',style:'border:0;background:none'},el('div',{class:'links'},at.split(',').map(tv),el('span',{class:'small',text:'vs',style:'align-self:center'}),bt.split(',').map(tv))))))))));
 
 /* tools in the Toolkit */
@@ -106,7 +107,7 @@ W.append(M.section('tools','Advisor tools','Interactive tools','These open in th
 const rel=el('div',{class:'releases'});W.append(M.section('releases','From the regulators','Latest Federal Reserve and SEC releases','Collected automatically from official feeds.',rel));
 if(!M.releases(rel,{sources:['Federal Reserve','SEC'],limit:6}))rel.closest('section').hidden=true;
 
-M.footer([`Market data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
+M.footer([`Market data: ${M.SOURCES}. Last checked ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
 app.setAttribute('aria-busy','false');
 })();
 </script>

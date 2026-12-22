@@ -149,6 +149,12 @@ for x in (out.get("stocktwits") or {}).get("items", []) + (out.get("reddit") or 
     t = {"GOOGL": "GOOG"}.get(x["ticker"], x["ticker"])
     if t not in tickers:
         tickers.append(t)
+# The hand-written Hot stocks cards take their price and analyst targets from here too, so they come first.
+try:
+    cards = [s["ticker"] for s in json.loads(pathlib.Path("data/hotstocks.json").read_text())["stocks"]]
+except (OSError, ValueError, KeyError):
+    cards = []
+tickers = cards + [t for t in tickers if t not in cards]
 detail, strikes = {}, {"quote": 0, "ratings": 0}
 for t in tickers:
     d = dict(old_detail.get(t, {}))
@@ -177,3 +183,4 @@ if not out.get("reddit") and not out.get("stocktwits"):
 P.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 print("buzz:", len((out.get("reddit") or {}).get("items", [])), "reddit,", len((out.get("stocktwits") or {}).get("items", [])), "stocktwits,", sum("quote" in d for d in detail.values()), "prices,",
       sum(bool(d.get("ratings", {}).get("avg")) for d in detail.values()), "with ratings", out["errors"] or "")
+print("cards:", {t: (detail.get(t, {}).get("quote", {}).get("price"), detail.get(t, {}).get("ratings", {}).get("avg")) for t in cards})

@@ -6,7 +6,7 @@
 <title>MERIDIAN | Today</title>
 <meta name="claude:search" content="A personal markets and economy dashboard. The Today page ranks what needs attention, shows key market numbers with charts, the calendar, what changed since the last visit and the morning brief, with pages for markets, economy, industry, policy, research tools, planning ideas and lessons. Clean white panels with a dark blue sidebar.">
 <meta name="description" content="Today at a glance: key numbers, what needs your attention, what is coming up and what changed since your last visit.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217clean">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .today-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -43,7 +43,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261217clean"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -112,7 +112,7 @@ const msTxt=mkt.text.replace(' · ',', ');
 const hero=M.heroMarkup({eyebrow:new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'}),
  title:`${greet}. ${urgent?`${urgent>1?['','','Two','Three','Four','Five'][urgent]+' things need':'One thing needs'} your attention.`:'A quiet day. Nothing urgent.'}`,
  lede:[base?`Since ${when(base.t)}: ${newRel.length} official release${newRel.length===1?'':'s'} and ${printed.length} new data print${printed.length===1?'':'s'}`:`${newRel.length} official release${newRel.length===1?'':'s'} in the last day`,reg&&`markets read ${reg.lean}`].filter(Boolean).join(', ')+'.',
- chips:[M.chip(msTxt,mkt.open?'var(--up)':'var(--faint)'),M.markets&&M.chip('Data updated '+ago(Date.parse(M.markets.generated))),brief&&M.chip(briefCur?'Today’s brief is ready':'Latest brief: '+M.fmtDay(brief.date,{month:'short',day:'numeric'}),briefCur?'var(--up)':'var(--warn)')].filter(Boolean),
+ chips:[M.chip(msTxt,mkt.open?'var(--up)':'var(--faint)'),M.closeDay()&&M.chip('Not live: closing prices from '+M.fmtDay(M.closeDay(),{weekday:'short',month:'short',day:'numeric'})),brief&&M.chip(briefCur?'Today’s brief is ready':'Latest brief: '+M.fmtDay(brief.date,{month:'short',day:'numeric'}),briefCur?'var(--up)':'var(--warn)')].filter(Boolean),
  cta:['#attention','See what needs attention ↓']});
 app.append(hero);
 const art=M.hero(hero);
@@ -123,7 +123,7 @@ const W=el('div',{class:'wrap'});app.append(W);
 if(M.markets){M.derive('PAYEMS','PAYEMS_CH','Jobs added');
  const tiles=M.seriesTiles(['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DGS2','DCOILWTICO','DTWEXBGS','DFF','MORTGAGE30US','UNRATE','CPIAUCSL']).map(t=>({...t,ctx:M.dateLabel(t.series)}));
  const box=el('div',{class:'tiles'});
- W.append(M.section('numbers','Key numbers','Where things stand',`Latest official readings (FRED). ${M.hint().replace(/^./,c=>c.toUpperCase())}; click for the full chart.`,box));
+ W.append(M.section('numbers','Key numbers','Where things stand',`${M.closeNote()} ${M.hint().replace(/^./,c=>c.toUpperCase())}; click for the full chart.`,box));
  M.tiles(box,tiles,{onActive:k=>{const t=tiles.find(x=>x.key===k)||tiles[0];art.ribbon(t,k,k?'':M.hint())}});
  art.ribbon(tiles[0],null,M.hint())}
 
@@ -145,7 +145,7 @@ W.append(M.section('attention','Priorities','What needs your attention',el('div'
    el('div',{class:'panel'},el('h3',{text:'Since your last visit'}),el('p',{class:'note',text:base?`Since ${when(base.t)}.`:'First visit on this device, so this shows the last 24 hours.'}),feedList)))));
 
 /* your clients today */
-if(M.markets)W.append(M.section('clients','Your clients today','What today’s numbers mean for each group','Live readings and conversation starters for your current book, your clients’ families, and the prospects you’re after. Pick a category, or tap a number for its chart.',M.clientLens()));
+if(M.markets)W.append(M.section('clients','Your clients today','What today’s numbers mean for each group','Latest readings and conversation starters for your current book, your clients’ families, and the prospects you’re after. Pick a category, or tap a number for its chart.',M.clientLens()));
 
 /* from the brief */
 if(brief?.stories?.length){const leads=(brief.stories.filter(s=>s.lead).length?brief.stories.filter(s=>s.lead):brief.stories).slice(0,3);
@@ -157,7 +157,7 @@ const live={brief:brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(brief.date,{
 const DESC={brief:'Stories, talking points and the week ahead',markets:'Regime, rates, credit and sectors',economy:'Jobs, inflation, housing, retirement income and the Fed',industry:'Where companies make their money, stage by stage',politics:'What is proposed versus what is law',fp:'Rules for retirement and benefits',innovation:'Ideas matched to a client situation',learn:'Full lessons, practice quiz and a 12-week plan',tools:'Watchlist, portfolio, disclosures, research links'};
 W.append(M.section('pages','Explore','Go deeper','',el('div',{class:'pages'},Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length;return el('a',{href:h,style:`--c:${c}`},el('b',{text:l}),el('span',{text:DESC[k]}),el('em',{text:(live[k]||'')+(n?` · ${n} priorit${n>1?'ies':'y'}`:'')}))}))));
 
-M.footer([`Data: FRED (collected ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}), Federal Reserve, SEC, DOL and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser.`]);
+M.footer([`Data: ${M.SOURCES} (last checked ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}); Federal Reserve, SEC, DOL and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser.`]);
 app.setAttribute('aria-busy','false');
 })();
 </script>
