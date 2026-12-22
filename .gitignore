@@ -1,0 +1,3 @@
+__pycache__/
+# private model library, never published here
+assets/models.js

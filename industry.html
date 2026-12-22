@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Industry</title>
+<meta name="description" content="Supply chains, representative companies and possible bottlenecks across 20 industries, from AI and semiconductors to healthcare and banking.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style></style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('industry');
+await M.load();
+const app=$('app'),AC='#f59e0b';
+const RAW=[["AI","Materials and chips|TSM,ASML,NVDA,AMD,AVGO,AMAT,MU|Fabrication capacity","Power and networking|ETN,VRT,ANET,CRDO,ALAB,COHR,PWR|Grid connections and cooling","Cloud|MSFT,AMZN,GOOGL,ORCL,IBM|Compute utilization","Applications|NOW,CRM,PLTR,ADBE,DDOG,SNOW|Customer monetization"],["Semiconductors","Materials|LIN,APD,ENTG,DD|Specialty gases","Equipment|ASML,AMAT,LRCX,KLAC,TER|Lithography","Fabrication|TSM,INTC,GFS,UMC|Yield and capacity","Packaging and testing|AMKR,TER,ASX,COHU|Advanced packaging"],["Data centers","Land and power|EQIX,DLR,AMT,NEE|Grid interconnection","Construction|PWR,EME,FIX,STRL|Skilled labor","Cooling and electrical|VRT,ETN,MOD,HUBB,TT|Equipment lead times","Operations|EQIX,DLR,IRM,AMZN|Occupancy and utilization"],["Power infrastructure","Generation|GEV,CEG,VST,NRG|Generation capacity","Transmission|PWR,MYRG,MTZ,ACM|Permitting","Electrical equipment|ETN,HUBB,POWL,ABB|Transformer supply","Distribution|DUK,SO,AEP,EXC|Rate recovery"],["Nuclear","Uranium|CCJ,UEC,UUUU,DNN|Mine supply","Fuel services|LEU,CCJ,UUUU|Enrichment","Reactor components|BWXT,GEV,FLR|Qualified suppliers","Generation|CEG,VST,NEE,DUK|Licensing and outages"],["Oil and gas","Exploration|XOM,CVX,COP,EOG,OXY|Resource quality","Oilfield services|SLB,HAL,BKR,HP|Equipment and labor","Transport|KMI,WMB,EPD,ET|Pipeline capacity","Refining and retail|VLO,MPC,PSX,DINO|Refining margins"],["Defense and aerospace","Materials|ATI,HWM,CRS,AA|Qualified alloys","Components|TDG,HEI,HXL,SPR|Certification","Systems|RTX,LMT,NOC,GD,BA,LHX|Production capacity","Customers|GD,BA,TXT,KTOS|Government procurement and deliveries"],["Robotics","Sensors and controls|KEYS,ROK,CGNX,HON|Component availability","Motion systems|ABB,ROK,FANUY,EMR|Precision components","Integration|SYM,TER,ZBRA,ISRG|Deployment complexity","End users|AMZN,GM,F,TSLA|Return on automation"],["Healthcare","Medical supplies|BDX,MDT,ABT,BSX,SYK|Supply reliability","Providers|HCA,THC,UHS,ENSG|Staffing","Distribution|MCK,CAH,COR|Distribution margins","Payers|UNH,HUM,CI,CVS|Reimbursement"],["Pharmaceuticals","Discovery|LLY,MRK,ABBV,BMY,AMGN|Clinical success","Contract development|TMO,CRL,IQV,MEDP|Trial capacity","Manufacturing|LLY,MRK,PFE,NVO|Validated production","Distribution|MCK,CAH,COR,CVS|Access and reimbursement"],["Agriculture","Fertilizer|NTR,MOS,CF,IPI,SMG|Input prices","Equipment|DE,AGCO,CNH,TTC|Farm income","Production||Weather and yields","Processing|ADM,BG,INGR|Crush margins","Retail|KR,COST,WMT,ACI|Food demand"],["Water","Treatment equipment|XYL,PNR,ECL,VLTO|Infrastructure funding","Pipes and valves|WTS,MLI,BMI,FERG|Replacement cycles","Engineering|TTEK,ACM,J,WSP|Project approvals","Utilities|AWK,WTRG,CWT,AWR|Rate recovery"],["Mining","Exploration|FCX,NEM,BHP,RIO,TECK|Ore grades","Extraction equipment|CAT,DE,EPIROC,CMI|Capital intensity","Processing|FCX,SCCO,AA,CLF|Energy and water","End markets|NUE,STLD|Industrial demand"],["Construction","Materials|VMC,MLM,CRH,EXP|Aggregate supply","Equipment|CAT,URI,HEES,OSK|Fleet availability","Contractors|PWR,EME,FIX,MTZ|Labor availability","Buildings|DHI,LEN,PHM,TOL|Financing and demand"],["Transportation","Equipment|PCAR,TRN,WAB,OSK|Fleet capacity","Rail and trucking|UNP,JBHT,CSX,NSC,ODFL|Freight volumes","Parcel|UPS,FDX,XPO,GXO|Network utilization","Customers|AMZN,WMT|Inventory cycles"],["Banking","Funding|JPM,BAC,C,PNC|Deposit costs","Lending|WFC,USB,FITB,KEY|Credit quality","Payments|V,MA,AXP,FIS|Transaction volumes","Capital markets|GS,MS,SCHW,IBKR|Deal activity"],["Insurance","Risk origination|PGR,TRV,HIG,CINF|Claims inflation","Underwriting|CB,ALL,AIG,WRB|Pricing adequacy","Reinsurance|RNR,ACGL,EG,RE|Catastrophe capacity","Investment assets|BRK.B|Yield and duration"],["Cybersecurity","Identity|OKTA,CYBR,NET|Access control","Endpoint|CRWD,S,MSFT|Detection quality","Network|PANW,FTNT,CHKP,ZS|Platform adoption","Customers|IBM,CSCO|Security budgets"],["Consumer goods","Inputs|ADM,IP|Commodity costs","Brands|PG,KO,NKE,CL,PEP,EL|Pricing power","Distribution|UPS,FDX,GXO,CHRW|Freight costs","Retail|WMT,COST,TJX,DG,TGT,HD|Inventory and demand"],["Space","Components|HWM,TDG,HEI,ATI|Qualified hardware","Launch|RKLB,LUNR|Launch cadence","Satellites|LMT,NOC,PL,ASTS|Production and reliability","Services|IRDM,GSAT,VSAT|Subscriber demand"]];
+const IND=RAW.map(([name,...st])=>({name,stages:st.map(x=>{const[s,t,b]=x.split('|');return{stage:s,tickers:(t||'').split(',').filter(Boolean),neck:b||''}})}));
+const motifOf=n=>{n=n.toLowerCase();return/power|generation|transmission|electrical|reactor|fuel|uranium/.test(n)?'economy':/construction|equipment|materials|extraction|pipes|engineering/.test(n)?'trades':/funding|lending|payment|underwriting|investment|payer|capital|bank|cloud|applications/.test(n)?'markets':/medical|clinical|discovery|provider|health/.test(n)?'benefits':/customer|government|retail|distribution/.test(n)?'policy':'idea'};
+M.derive('USCONS','USCONS_CH','Construction job gains');
+
+const hero=M.heroMarkup({eyebrow:'Industry intelligence',title:'Explore the investable economy, one supply chain at a time',
+ lede:'Twenty industries broken into their stages, from raw inputs to the end customer, with representative public companies and the bottleneck most worth researching at each step.',
+ chips:[M.chip('20 industries',AC),M.chip('Illustrative, not recommendations')],cta:['#explorer','Open the explorer ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:AC,motif:'skyline',nodes:IND.slice(0,9).map(x=>({key:x.name,label:x.name,d:0})),mood:.5});
+const ip=M.S('INDPRO');if(ip)art.ribbon({label:ip.label,series:ip,obs:M.win(ip)},null,'output of US factories, mines and utilities');
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* explorer */
+const pills=el('div',{class:'pillrow',role:'group','aria-label':'Choose an industry'});
+const title=el('h3',{style:'font-size:20px;margin:18px 0 4px'}),sub=el('p',{class:'note',style:'margin-bottom:14px'});
+const flow=el('div',{class:'flow','aria-live':'polite'});
+const tv=t=>'https://www.tradingview.com/symbols/'+encodeURIComponent(t)+'/';
+const show=name=>{const x=IND.find(i=>i.name===name)||IND[0];[...pills.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===x.name)));
+ title.textContent=x.name;sub.textContent=`${x.stages.length} stages from inputs to the end customer. Tap a ticker to open its chart.`;
+ flow.replaceChildren(...x.stages.map((s,i)=>el('article',{class:'stage'},el('span',{class:'art'},M.cardArt(x.name+s.stage,motifOf(s.stage),AC,i)),
+  el('div',{class:'body'},el('p',{class:'tag',style:'color:var(--accent)',text:'Stage '+(i+1)}),el('h3',{text:s.stage}),
+   s.tickers.length?el('div',{},s.tickers.map(t=>el('a',{class:'tick',href:tv(t),target:'_blank',rel:'noopener noreferrer','aria-label':t+' chart on TradingView',text:t}))):el('p',{class:'note',text:'Mostly private operators'}),
+   s.neck?el('p',{class:'bneck',text:'Possible bottleneck: '+s.neck}):null))));
+ history.replaceState(null,'','#'+encodeURIComponent(x.name.toLowerCase().replace(/ /g,'-')))};
+IND.forEach(x=>pills.append(el('button',{type:'button',class:'pill','data-k':x.name,text:x.name,onclick:()=>show(x.name)})));
+W.append(M.section('explorer','Supply chain explorer','Follow the money through an industry','Companies are representative research candidates, not verified suppliers or recommendations. Bottlenecks are hypotheses to test.',pills,title,sub,flow));
+const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');show((IND.find(i=>i.name.toLowerCase()===h)||IND[0]).name);
+
+/* housing and construction: a smaller side section (useful for business-owner clients and home buyers) */
+const ids=['TTLCONS','TLRESCONS','TLNRESCONS','USCONS_CH','CES2000000003','WPUSI012011'].filter(M.S);
+if(ids.length){const g=el('div',{class:'cgrid'});const more=el('details',{class:'panel'},el('summary',{text:`Show ${ids.length} construction charts`}),g);
+ W.append(M.section('construction','Also tracked','Housing & construction','Building activity, hiring and costs. Home prices and mortgage rates live on the Economy page.',more));
+ more.addEventListener('toggle',()=>{if(more.open&&!g.children.length)M.chartCards(g,ids)},{once:true})}
+const tr=(M.brief?.stories||[]).filter(s=>s.dept==='trades');
+if(tr.length){const b=el('div',{class:'cards'});W.append(M.section('trades','In today’s brief','Housing and construction stories','Tap a story for why it matters.',b));M.storyCards(b,tr)}
+
+/* resource atlas + sources */
+const more=el('div',{class:'cards'});
+M.infoCards(more,[
+ {tag:'Resource intelligence',title:'Product explorer and resource atlas',text:'Trace automotive materials from the mine through refining to the finished vehicle, with producing countries.',motif:'economy',color:AC,extra:el('a',{class:'cta',href:'resource-atlas.html',style:'justify-self:start',text:'Open the atlas →'})},
+ {tag:'Industry data',title:'Official industry statistics',text:'Output by industry, factory orders, producer prices and energy data.',motif:'markets',color:AC,links:[['BEA industry accounts','https://www.bea.gov/industry'],['Census factory orders','https://www.census.gov/manufacturing/m3/'],['Producer prices','https://www.bls.gov/ppi/'],['Energy statistics','https://www.eia.gov/']]},
+ {tag:'Company research',title:'Filings and input-output tables',text:'Supplier disclosures in company filings, and how industries buy from each other.',motif:'policy',color:AC,links:[['SEC filings','https://www.sec.gov/edgar/search/'],['BEA input-output accounts','https://www.bea.gov/industry/input-output-accounts-data']]}]);
+W.append(M.section('more','Go deeper','Resources and official data','',more));
+M.footer(['Industry maps are illustrative. Verify supplier relationships in company filings before drawing conclusions.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

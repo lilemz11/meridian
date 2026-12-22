@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Financial Policy</title>
+<meta name="description" content="Retirement, benefits, tax and advisor regulation: a watchlist with status, today's stories and official sources.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style></style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('financialPolicy');
+await M.load();
+const app=$('app'),AC='#f472b6';
+
+/* status: settled = law in place; monitor = still moving; verify = guidance or implementation unsettled */
+const ST={settled:{label:'Law in place · check guidance',kind:'supportive'},monitor:{label:'Monitor',kind:'neutral'},verify:{label:'Verify current implementation',kind:'caution'}};
+const WATCH=[
+ ['Required minimum distributions','settled','SECURE 2.0 set the RMD starting age at 73, rising to 75 for people born in 1960 or later. Check the first-year deadline, the still-working exception for employer plans, inherited IRA 10-year rules and penalties for a missed RMD.',[['IRS RMD FAQs','https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs']],'Retirees','benefits'],
+ ['Social Security claiming and COLA','monitor','The yearly cost-of-living adjustment is set from CPI-W each October. Look into claiming age trade-offs, spousal and survivor benefits, the earnings test before full retirement age and how benefits are taxed.',[['SSA COLA','https://www.ssa.gov/cola/'],['SSA retirement benefits','https://www.ssa.gov/retirement']],'Retirees','benefits'],
+ ['Medicare premiums and IRMAA','monitor','Part B and Part D premiums rise with income, based on the tax return from two years earlier. Large IRA withdrawals, Roth conversions or a home sale can push a client into a higher bracket. Check enrollment windows and the life-changing-event appeal.',[['Medicare costs','https://www.medicare.gov/basics/costs/medicare-costs'],['SSA IRMAA','https://www.ssa.gov/benefits/medicare/medicare-premiums.html']],'Retirees','benefits'],
+ ['Roth conversions and tax brackets','monitor','The years between retiring and RMDs are often a window to convert at lower rates. Weigh current versus future brackets, IRMAA, state taxes and the five-year rules.',[['IRS Roth IRAs','https://www.irs.gov/retirement-plans/roth-iras']],'Retirees','idea'],
+ ['Catch-up contributions for 50+','settled','SECURE 2.0 added a larger catch-up for ages 60 to 63 and requires catch-ups to go in as Roth for higher earners. Check the current limits, the wage threshold and whether the plan supports it.',[['IRS catch-up contributions','https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions']],'Pre-retirees','benefits'],
+ ['Backdoor and mega backdoor Roth','monitor','High earners above the Roth IRA income limit may contribute to a traditional IRA and convert. Watch the pro-rata rule on existing IRA balances. Some 401(k)s also allow after-tax contributions with in-plan Roth conversion.',[['IRS Roth IRAs','https://www.irs.gov/retirement-plans/roth-iras']],'HENRYs','idea'],
+ ['Equity compensation','monitor','RSUs are taxed as wages when they vest; ISOs can trigger alternative minimum tax; qualified ESPP sales have holding-period rules. Check withholding gaps, concentration in employer stock and 10b5-1 or blackout rules.',[['IRS Topic 427: stock options','https://www.irs.gov/taxtopics/tc427']],'HENRYs','markets'],
+ ['Health savings accounts','settled','HSAs pair with high-deductible health plans and can be invested. For high earners they are a tax-advantaged way to save for retirement health costs. Check yearly limits and eligibility rules.',[['IRS Publication 969','https://www.irs.gov/publications/p969']],'HENRYs','benefits'],
+ ['Private markets in 401(k)s','verify','The 2025 executive order on alternative assets directed agencies to reconsider guidance; it did not itself guarantee participant access. Look into fiduciary duties, liquidity, valuation, fees, plan sponsor adoption and current Department of Labor rules.',[['Department of Labor (EBSA)','https://www.dol.gov/agencies/ebsa']],'Plan sponsors','markets'],
+ ['Trump Accounts','settled','A child-focused account created by 2025 legislation. Check eligibility, pilot contributions, contribution limits, investment restrictions and distribution rules before discussing with families.',[['IRS','https://www.irs.gov/']],'Families','benefits'],
+ ['529 to Roth IRA rollovers','settled','SECURE 2.0 allows qualifying direct rollovers, subject to a $35,000 lifetime limit, annual IRA limits, a 15-year account requirement and limits on recent contributions. Check beneficiary and earned-income requirements.',[['IRS Publication 970','https://www.irs.gov/publications/p970']],'Families','idea'],
+ ['Retirement plan changes','monitor','SECURE 2.0 is still phasing in: catch-up contributions, automatic enrollment for new plans, required minimum distributions and plan administration.',[['IRS retirement plans','https://www.irs.gov/retirement-plans']],'Plan sponsors','benefits'],
+ ['Tax legislation','monitor','Track enacted provisions, effective dates, expiration dates and official guidance on how they are carried out.',[['Congress.gov','https://www.congress.gov/']],'Business owners','policy'],
+ ['Advisor regulation','monitor','Fiduciary standards, disclosure requirements and rules for investment products.',[['SEC rules','https://www.sec.gov/rules-regulations'],['FINRA rules','https://www.finra.org/rules-guidance']],'Your practice','policy'],
+ ['Group health plans','monitor','Renewal costs, ACA reporting, mental health parity and price-transparency rules that employers must follow.',[['DOL health plans','https://www.dol.gov/agencies/ebsa/employers-and-advisers/plan-administration-and-compliance/health-plans'],['CMS','https://www.cms.gov/']],'Plan sponsors','benefits']];
+
+const hero=M.heroMarkup({eyebrow:'Retirement, benefits & regulation',title:'What’s law, what’s pending, and who it touches',
+ lede:'A working watchlist for the households you plan for, from high earners building wealth to retirees drawing income, plus the plans and rules your practice works with. Each item says how settled it is and links to the agency that writes the rules.',
+ chips:[M.chip(`${WATCH.length} items on the watchlist`,AC),M.chip('Status labels, not legal advice')],cta:['#watch','Open the watchlist ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:AC,motif:'shield',nodes:WATCH.slice(0,9).map(w=>({key:w[0],label:w[0].replace(/ \(.*\)/,'').replace('Private markets in 401(k)s','401(k) private markets'),d:0})),mood:.4});
+const t10=M.S('DGS10');if(t10)art.ribbon({label:'10-year Treasury yield',series:t10,obs:M.win(t10)},null,'drives bond income and annuity pricing in retirement plans');
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* watchlist with filter */
+const who=['All',...new Set(WATCH.map(w=>w[4]))];let cur='All';
+const pills=el('div',{class:'pillrow',role:'group','aria-label':'Filter by who it affects'});
+const box=el('div',{class:'cards'});
+const render=()=>{[...pills.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===cur)));
+ M.infoCards(box,WATCH.filter(w=>cur==='All'||w[4]===cur).map(([t,s,p,l,a,m])=>({tag:a,title:t,status:ST[s],text:p,links:l,motif:m,color:AC})))};
+who.forEach(k=>pills.append(el('button',{type:'button',class:'pill','data-k':k,text:k==='All'?'Everything':k,onclick:()=>{cur=k;render()}})));
+const legend=el('p',{class:'note',style:'margin:12px 0 16px'},'Status: ',el('span',{class:'sig supportive',text:'Law in place'}),' the statute exists; check the guidance. ',el('span',{class:'sig neutral',text:'Monitor'}),' still moving. ',el('span',{class:'sig caution',text:'Verify'}),' implementation is unsettled.');
+W.append(M.section('watch','Research watchlist','Rules that shape your clients’ plans','Starter research notes, not a live feed or confirmed legal status. Confirm rules, dates and who qualifies with the primary source.',pills,legend,box));render();
+
+/* stories */
+const st=(M.brief?.stories||[]).filter(s=>s.dept==='benefits'||s.dept==='policy');
+if(st.length){const b=el('div',{class:'cards'});W.append(M.section('stories','In today’s brief','Benefits and policy stories','Tap a story for why it matters to savers, retirees and families.',b));M.storyCards(b,st)}
+
+/* talking point */
+const tp=[].concat(M.brief?.talk||[]).find(x=>x&&/health|401|retire|plan|benefit/i.test(x.q+' '+x.why));
+if(tp)W.append(M.section('talk','Say it to a client','A retirement or benefits talking point from today’s brief','',el('div',{class:'panel'},el('p',{style:'font-size:19px;line-height:1.5',text:tp.q}),el('p',{class:'note',style:'margin-top:10px',text:'Why now: '+tp.why}))));
+
+/* rates */
+const hc=['CPIMEDSL','ECIALLCIV'].filter(M.S);
+if(hc.length){const g=el('div',{class:'cgrid'});W.append(M.section('costs','Benefits cost pressure','What employee benefits cost','Medical prices drive health plan renewals; the employment cost index tracks total pay and benefits per worker.',g));M.chartCards(g,hc)}
+const ids=['DGS3MO','DGS10','DFII10','MORTGAGE30US'].filter(M.S);
+if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('rates','Rates behind the plans','What cash, bonds and borrowing pay today','Stable-value and money-market options, bond income, real (after-inflation) yields and what employees pay to borrow.',g));M.chartCards(g,ids)}
+
+/* agencies */
+const AG=[['Department of Labor (EBSA)','Fiduciary rules, ERISA plans, group health compliance','https://www.dol.gov/agencies/ebsa'],['IRS retirement plans','Contribution limits, plan types, required distributions','https://www.irs.gov/retirement-plans'],['SEC','Advisor and investment-product regulation','https://www.sec.gov/rules-regulations'],['FINRA','Broker-dealer rules and guidance','https://www.finra.org/rules-guidance'],['CMS','Medicare, Medicaid and marketplace rules','https://www.cms.gov/'],['PBGC','Insurance for defined benefit pension plans','https://www.pbgc.gov/']];
+const ag=el('div',{class:'cards'});M.infoCards(ag,AG.map(([t,p,u])=>({tag:'Official source',title:t,text:p,links:[['Open',u]]})),{art:false});
+W.append(M.section('agencies','Who writes the rules','Agencies to check first','',ag));
+
+const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the SEC','Collected automatically from official feeds.',rel));
+if(!M.releases(rel,{sources:['SEC','DOL'],limit:8}))rel.closest('section').hidden=true;
+
+W.append(M.studyPanel([['Required minimum distributions','https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs',true],['529 to Roth IRA rollovers','https://www.irs.gov/publications/p970',true],['Private markets in 401(k) plans','https://www.khanacademy.org/economics-finance-domain/core-finance'],['ERISA fiduciary duty','https://www.dol.gov/general/topic/retirement/fiduciaryresp',true]],'financialPolicy'));
+M.footer(['Status labels are MERIDIAN’s research notes, not legal or tax advice. Confirm current law and guidance before discussing with clients.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Resource Atlas</title>
+<meta name="description" content="Automotive materials from mine to vehicle: processing steps, components and producing countries.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+.arch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.arch select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.countries{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('atlas');
+const app=$('app'),AC='#f59e0b';
+/* [material, processed form, component, selected producing countries, architecture] */
+const ROWS=[["Iron ore","Steel","Body, chassis, gears","Australia; Brazil; China","all"],["Bauxite","Alumina → aluminum","Body panels, castings","Guinea; Australia; China","all"],["Copper","Refined copper → wire","Wiring, motors","Chile; Peru; DR Congo","all"],["Lithium","Lithium chemicals","Lithium-ion battery","Australia; Chile; China","electric"],["Graphite","Purified anode material","Lithium-ion battery anode","China; Mozambique; Madagascar","electric"],["Nickel","Battery-grade nickel compounds","Certain battery cathodes (not LFP)","Indonesia; Philippines; Russia","electric"],["Cobalt","Cobalt compounds","Certain battery cathodes (not LFP)","DR Congo; Indonesia","electric"],["Rare earths","Separated oxides → magnets","Some electric motors","China; United States; Myanmar","electric"],["Platinum group metals","Catalyst materials","Exhaust catalytic converter","South Africa; Russia","combustion"]];
+
+const hero=M.heroMarkup({eyebrow:'Resource & supply chain intelligence',title:'From the mine to the finished vehicle',
+ lede:'Pick a vehicle type and a material to trace how it is processed, which part it becomes, and where it is produced. An automotive pilot for the industry explorer.',
+ chips:[M.chip(`${ROWS.length} materials`,AC),M.chip('Qualitative, not ranked statistics')],cta:['#atlas','Open the atlas ↓']});
+app.append(hero);
+M.hero(hero,{accent:AC,motif:'circuit',nodes:ROWS.slice(0,8).map(r=>({key:r[0],label:r[0],d:0})),mood:.4});
+
+const W=el('div',{class:'wrap'});app.append(W);
+const sel=el('select',{id:'vehicle'},[['all','All architectures'],['combustion','Combustion'],['electric','Battery electric'],['hybrid','Hybrid']].map(([v,t])=>el('option',{value:v,text:t})));
+const pills=el('div',{class:'pillrow',role:'group','aria-label':'Materials'});
+const name=el('h3',{style:'font-size:20px;margin:18px 0 12px'}),flow=el('div',{class:'flow','aria-live':'polite'}),ctry=el('div',{class:'countries'});
+const show=r=>{[...pills.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===r[0])));name.textContent=r[0];
+ const steps=[['Raw material',r[0],'idea'],['Processed into',r[1],'trades'],['Becomes',r[2],'economy'],['Ends up in','Vehicle assembly','markets']];
+ flow.replaceChildren(...steps.map(([k,v,m],i)=>el('article',{class:'stage'},el('span',{class:'art'},M.cardArt(r[0]+v,m,AC,i)),el('div',{class:'body'},el('p',{class:'tag',style:'color:var(--accent)',text:k}),el('h3',{text:v})))));
+ ctry.replaceChildren(...r[3].split('; ').map(c=>M.ext(c,'https://www.openstreetmap.org/search?query='+encodeURIComponent(c),'linkpill')))};
+const render=()=>{const v=sel.value,list=ROWS.filter(r=>v==='all'||v==='hybrid'||r[4]==='all'||r[4]===v);pills.replaceChildren(...list.map(r=>el('button',{type:'button',class:'pill','data-k':r[0],text:r[0],onclick:()=>show(r)})));show(list[0])};
+sel.onchange=render;
+W.append(M.section('atlas','Product explorer','Trace a material','Representative materials, not a complete bill of materials. Hybrid battery chemistry and electric motor designs vary.',
+ el('label',{class:'arch'},el('span',{text:'Vehicle architecture'}),sel),pills,name,flow,
+ el('div',{class:'panel',style:'margin-top:16px'},el('h3',{text:'Selected producing countries'}),el('p',{class:'note',text:'Examples, not ranked or dated production statistics, verified US import origins or manufacturer suppliers. Refining locations may differ.'}),ctry)));
+render();
+
+const src=el('div',{class:'cards'});
+M.infoCards(src,[{tag:'Research the dependency',title:'Check it at the source',text:'Compare mine production, refining capacity, import origins, substitutes and supplier disclosures before drawing an investment conclusion.',motif:'economy',color:AC,
+ links:[['USGS mineral summaries','https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries'],['UN Comtrade','https://comtradeplus.un.org/'],['IEA critical minerals','https://www.iea.org/topics/critical-minerals'],['SEC supplier disclosures','https://www.sec.gov/edgar/search/']]},
+ {tag:'Back to industries',title:'Industry supply chain explorer',text:'Twenty industries from inputs to end customers.',motif:'trades',color:AC,extra:el('a',{class:'cta',href:'industry.html',style:'justify-self:start',text:'← Industry explorer'})}]);
+W.append(M.section('sources','Go deeper','Sources and next steps','',src));
+M.footer(['Prototype: no live production statistics, shipment routes, verified suppliers or bottleneck alerts yet. Source links are research starting points.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

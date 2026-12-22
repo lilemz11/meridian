@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Signals</title>
+<meta name="description" content="MERIDIAN Signals: unusual-move radar, a live data wall, station status, today's brief and every department in one place.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start;text-decoration:none;color:inherit}
+.stat .k{font-weight:650;font-size:12.5px;color:var(--chart);text-transform:none}
+.stat .v{font-size:22px;font-weight:700;line-height:1.2}
+.stat p{color:var(--dim);font-size:14px}
+.tallybar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;margin-top:4px}
+.tallybar i{display:block}
+@media(max-width:1000px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.statgrid{grid-template-columns:1fr}}
+.radarwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.radarwrap{grid-template-columns:1fr}}
+.radar{position:relative;background:var(--panel);border:1px solid color-mix(in srgb,var(--chart) 30%,transparent);border-radius:var(--r);aspect-ratio:1/1;max-height:620px;width:100%;overflow:hidden}
+.radar canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.radar .rtip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid color-mix(in srgb,var(--chart) 50%,transparent);border-radius:8px;padding:6px 9px;font-size:13px;opacity:0;transform:translate(-50%,-115%);white-space:nowrap;transition:opacity .12s}
+.movers{display:grid;gap:8px}
+.mover{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer}
+.mover:hover{border-color:var(--accent)}
+.mover b{font-weight:600}.mover .val{font-variant-numeric:tabular-nums;text-align:right}
+.mover .gauge{grid-column:1/-1;height:6px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.mover .gauge i{display:block;height:100%;border-radius:99px}
+.mover small{grid-column:1/-1;color:var(--dim);font-size:12.5px}
+.wall{display:grid;gap:18px}
+.wall h3{font-weight:650;font-size:13px;text-transform:none;color:var(--chart);margin-bottom:8px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.cell{position:relative;text-align:left;border:1px solid color-mix(in srgb,var(--chart) 18%,transparent);border-radius:10px;padding:9px 10px 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--chart) calc(var(--p) * 100%),transparent),color-mix(in srgb,var(--chart) calc(var(--p) * 30%),transparent)),var(--panel);cursor:pointer;display:grid;gap:1px}
+.cell:hover{border-color:var(--accent)}
+.cell .l{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .v{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.cell .c{font-size:11.5px}
+.cell svg{width:100%;height:22px;display:block;margin-top:2px}
+.wlegend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.wlegend .ramp{width:140px;height:10px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--chart) 4%,transparent),color-mix(in srgb,var(--chart) 42%,transparent));border:1px solid color-mix(in srgb,var(--chart) 30%,transparent)}
+.up{color:var(--up)}.down{color:var(--down)}
+.ask{display:grid;gap:12px}
+.askrow{display:flex;gap:10px;flex-wrap:wrap}
+.askrow input{flex:1 1 320px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--chart) 35%,transparent);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
+.askrow input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--chart) 15%,transparent)}
+.mic[aria-pressed=true]{background:var(--down);color:#fff}
+.voicewave{display:flex;gap:3px;align-items:center;height:24px}
+.voicewave i{width:3px;height:6px;border-radius:2px;background:var(--accent);opacity:.4}
+.voicewave.on i{animation:vw .9s ease-in-out infinite;opacity:1}
+.voicewave i:nth-child(2n){animation-delay:.15s}.voicewave i:nth-child(3n){animation-delay:.3s}
+@keyframes vw{50%{height:22px}}
+.depgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dep{display:grid;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dep .art{display:none}.dep .art svg{display:block;width:100%;height:100%}
+.dep .body{padding:12px 14px 14px;display:grid;gap:4px}
+.dep .live{font-weight:600;font-size:13px;color:var(--chart)}
+.dep h3{font-size:17px}.dep p{font-size:14px;color:var(--dim)}
+.leadrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.leadrow{grid-template-columns:1fr}}
+.lead .quote{font-size:19px;line-height:1.5}
+.mv{color:var(--tc)!important}.mv.t-g{--tc:var(--up)}.mv.t-b{--tc:var(--down)}.mv.t-m{--tc:var(--accent)}.mv.t-n{--tc:var(--faint)}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('signals');
+await M.load();
+const app=$('app'),AC='#5ee7ff',S=M.S;
+const series=(M.markets?.series||[]).filter(s=>s.obs?.length>3&&!s.id.endsWith('_CH'));
+const reg=M.markets?M.regime():null,mkt=M.marketStatus();
+const hr=+new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'});
+const greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+const msTxt=(x=>x.charAt(0).toUpperCase()+x.slice(1))(mkt.text.replace(' · ',', ').toLowerCase().replace('nyse','NYSE'));
+
+/* unusual moves: z-score of each series' latest change against its own recent changes */
+const moves=series.map(s=>{const z=M.surprise(s);if(!z)return null;const L=M.latest(s);return{s,z:z.z,L}}).filter(Boolean).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
+const unusual=moves.filter(m=>Math.abs(m.z)>=2);
+const briefCur=M.brief?.date===M.todayNY,lead=M.brief?.stories?.find(x=>x.lead)||M.brief?.stories?.[0];
+
+/* hero */
+const sp=S('SP500');
+const hero=M.heroMarkup({eyebrow:'Data explorer · '+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'}),
+ title:`${greet}. ${reg?`Markets read ${reg.lean}`:'Station online'}${unusual.length?`, ${unusual.length} unusual move${unusual.length>1?'s':''}`:''}.`,
+ lede:[msTxt,M.markets&&`${series.length} official series on watch`,M.brief&&(briefCur?'today’s brief is ready':'the latest brief is from '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'}))].filter(Boolean).join(' · ')+'. Everything below is live from official data.',
+ chips:[M.chip(mkt.text,mkt.open?'#4f9bff':'#f5c76b'),reg&&M.chip(`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution`)].filter(Boolean),cta:['#wall','See every series ↓']});
+app.append(hero);
+const DEPS=[['brief.html','Morning Brief','brief'],['markets.html','Markets','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','fp'],['planning.html','Innovation','innovation'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
+const art=M.hero(hero,{accent:AC,motif:'constellation',nodes:moves.slice(0,8).map(m=>({key:m.s.id,label:m.s.label,change:m.L.ch.t,d:m.L.ch.d})),mood:(S('VIXCLS')?.obs.at(-1)[1]||18)/18,dir:sp?Math.sign(M.latest(sp).ch.d):0});
+if(sp)art.ribbon({label:sp.label,series:sp,obs:M.win(sp)},null,'top unusual moves orbit the core');
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* station status */
+if(reg||M.brief){const cards=[];
+ if(reg){const t=reg.tally,n=reg.rules.length||1;cards.push(el('a',{class:'stat',href:'markets.html#regime'},el('span',{class:'k',text:'Market regime'}),el('span',{class:'v',text:'Leans '+reg.lean}),
+  el('div',{class:'tallybar',role:'img','aria-label':`${t.supportive} supportive, ${t.neutral} neutral, ${t.caution} caution`},el('i',{style:`flex:${t.supportive};background:var(--up)`}),el('i',{style:`flex:${t.neutral};background:var(--warn)`}),el('i',{style:`flex:${t.caution};background:var(--down)`})),
+  el('p',{text:`${t.supportive} supportive · ${t.neutral} neutral · ${t.caution} caution, across ${n} transparent rules.`})))}
+ if(M.brief)cards.push(el('a',{class:'stat',href:'brief.html'},el('span',{class:'k',text:'Morning brief'}),el('span',{class:'v',text:briefCur?'Ready · 3 min':'From '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})}),el('p',{text:lead?.title||''})));
+ cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Session'}),el('span',{class:'v',text:mkt.open?'Market open':'Market closed'}),el('p',{text:msTxt+'. Exchange holidays included; early closes are not.'})));
+ if(M.markets){const age=Math.round((Date.now()-new Date(M.markets.generated))/36e5);cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Data feeds'}),el('span',{class:'v',text:`${series.length} series`}),el('p',{text:`FRED collected ${age<1?'within the hour':age+' h ago'}. ${M.research?M.research.items.length+' official releases archived.':''}${M.markets.errors?.length?' '+M.markets.errors.length+' series not refreshed.':''}`})))}
+ W.append(M.section('station','Station status','Where things stand','',el('div',{class:'statgrid'},cards)))}
+
+/* radar */
+if(moves.length){
+ const GROUPS=['markets','rates','credit','liquidity','labor','inflation','consumer','growth','trades','global'],GL={markets:'Markets',rates:'Rates',credit:'Credit',liquidity:'Liquidity',labor:'Jobs',inflation:'Inflation',consumer:'Consumers',growth:'Growth',trades:'Housing',global:'Global'};
+ const box=el('div',{class:'radar'}),cv=el('canvas',{'aria-hidden':'true'}),tip=el('div',{class:'rtip'});box.append(cv,tip);
+ const list=el('div',{class:'movers'});
+ const top=moves.slice(0,8);
+ top.forEach(m=>{const a=Math.min(4,Math.abs(m.z));list.append(el('button',{type:'button',class:'mover',onclick:()=>M.command(m.s.label)},el('b',{text:m.s.label}),el('span',{class:'val'},M.fmtVal(m.s,m.L.v)+' ',el('span',{class:m.L.ch.d>0?'up':m.L.ch.d<0?'down':'',text:M.arrow(m.L.ch.d)+m.L.ch.t})),
+  el('span',{class:'gauge'},el('i',{style:`width:${a/4*100}%;background:${Math.abs(m.z)>=2?'var(--accent)':'var(--chart)'}`})),el('small',{text:`${Math.abs(m.z).toFixed(1)}× a typical ${M.span(m.s)==='3-month'?'daily':({w:'weekly',m:'monthly',q:'quarterly'})[m.s.freq]||''} move · ${M.dateLabel(m.s)}`}),(x=>x?el('small',{class:'mv t-'+x.tone,style:'grid-column:1/-1',text:x.icon+' '+x.label+': '+x.why}):null)(M.meaning(m.s))))});
+ W.append(M.section('radar','Anomaly radar','What moved more than usual','Each blip is one official series. Distance from the center is how unusual its latest change is, measured against its own recent changes. Blue rose, red fell. Click a blip or a row for its chart.',
+  el('div',{class:'radarwrap'},box,el('div',{},el('p',{class:'note',style:'margin-bottom:10px',text:unusual.length?`${unusual.length} series moved at least twice their typical amount.`:'No series moved more than twice its typical amount. A calm tape.'}),list))));
+ const ctx=cv.getContext('2d');let Wd=0,R=0,cx=0,cy=0,t=0,raf=0,vis=true,hover=null,blips=[];
+ const place=()=>{blips=moves.map(m=>{const gi=Math.max(0,GROUPS.indexOf(m.s.group)),inG=moves.filter(x=>x.s.group===m.s.group),k=inG.indexOf(m),sec=Math.PI*2/GROUPS.length,a=-Math.PI/2+gi*sec+sec*(k+.5)/inG.length,r=Math.min(4,Math.abs(m.z))/4*R*.92+R*.05;return{m,a,x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r}})};
+ const size=()=>{const b=box.getBoundingClientRect(),d=M.perf.dpr();Wd=b.width;cv.width=Wd*d;cv.height=Wd*d;ctx.setTransform(d,0,0,d,0,0);cx=cy=Wd/2;R=Wd*(Wd<420?.34:.37);place();draw()};
+ function draw(){ctx.clearRect(0,0,Wd,Wd);ctx.lineWidth=1;
+  for(let i=1;i<=4;i++){ctx.strokeStyle=`rgba(94,231,255,${i===2?.45:.18})`;ctx.setLineDash(i===2?[4,4]:[]);ctx.beginPath();ctx.arc(cx,cy,R*i/4*.92+R*.05,0,7);ctx.stroke()}ctx.setLineDash([]);
+  ctx.font='11px ui-monospace,Menlo,monospace';ctx.fillStyle='rgba(127,216,239,.75)';ctx.textAlign='left';[1,2,3,4].forEach(i=>ctx.fillText(i+'×',cx+4,cy-(R*i/4*.92+R*.05)-3));
+  const sec=Math.PI*2/GROUPS.length;GROUPS.forEach((g,i)=>{const a=-Math.PI/2+i*sec;ctx.strokeStyle='rgba(94,231,255,.12)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);ctx.stroke();
+   const am=a+sec/2,lx=cx+Math.cos(am)*R*1.1,ly=cy+Math.sin(am)*R*1.1;ctx.fillStyle='#bfefff';ctx.font=(Wd<420?'10px':'12px')+' system-ui';ctx.textAlign=Math.cos(am)>.2?'left':Math.cos(am)<-.2?'right':'center';ctx.textBaseline='middle';const lw=ctx.measureText(GL[g]).width,al=ctx.textAlign,x0=al==='left'?lx:al==='right'?lx-lw:lx-lw/2,sx=Math.max(4-x0,0)-Math.max(x0+lw-(Wd-4),0);ctx.fillText(GL[g],lx+sx,ly)});
+  const sw=(-Math.PI/2+t*.9)%(Math.PI*2);if(!M.reduced){const g=ctx.createConicGradient?ctx.createConicGradient(sw-.6,cx,cy):null;if(g){g.addColorStop(0,'rgba(94,231,255,0)');g.addColorStop(.095,'rgba(94,231,255,.22)');g.addColorStop(.1,'rgba(94,231,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill()}ctx.strokeStyle='rgba(94,231,255,.8)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(sw)*R,cy+Math.sin(sw)*R);ctx.stroke()}
+  blips.forEach(b=>{const up=b.m.L.ch.d>0,dn=b.m.L.ch.d<0,col=up?'79,155,255':dn?'240,100,90':'245,199,107';let since=((sw-b.a)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);const fresh=M.reduced?1:Math.max(.35,1-since/(Math.PI*1.4));const big=Math.abs(b.m.z)>=2,r=(big?5:3.2)*(hover===b?1.6:1);
+   const gr=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,r*4);gr.addColorStop(0,`rgba(${col},${.55*fresh})`);gr.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(b.x,b.y,r*4,0,7);ctx.fill();
+   ctx.fillStyle=`rgba(${col},${.5+.5*fresh})`;ctx.beginPath();ctx.arc(b.x,b.y,r,0,7);ctx.fill();if(big){ctx.strokeStyle=`rgba(255,255,255,${.7*fresh})`;ctx.beginPath();ctx.arc(b.x,b.y,r+3,0,7);ctx.stroke()}});
+  // label the strongest few
+  ctx.font='600 11.5px system-ui';ctx.textBaseline='middle';const used=[];blips.slice(0,Wd<420?3:5).forEach(b=>{const w=ctx.measureText(b.m.s.label).width;if(used.some(u=>Math.abs(u.y-b.y)<14&&Math.abs(u.x-b.x)<w+20))return;used.push(b);let right=b.x>cx;if(right&&b.x+10+w>Wd-6)right=false;if(!right&&b.x-10-w<6)right=true;ctx.textAlign=right?'left':'right';ctx.fillStyle='#fff';ctx.fillText(b.m.s.label,b.x+(right?10:-10),b.y)});
+  ctx.fillStyle='rgba(94,231,255,.9)';ctx.beginPath();ctx.arc(cx,cy,3,0,7);ctx.fill()}
+ let drawn=0;const loop=now=>{raf=0;if(!vis||M.reduced)return;if(M.perf.due(now,drawn)){drawn=now;t=now/1000;M.perf.time(draw)}raf=requestAnimationFrame(loop)};
+ new ResizeObserver(size).observe(box);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf&&!M.reduced)raf=requestAnimationFrame(loop)}).observe(box);
+ const pick=e=>{const b=box.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=18;blips.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}});return best};
+ cv.addEventListener('pointermove',e=>{hover=pick(e);if(hover){tip.replaceChildren(el('b',{text:hover.m.s.label}),' '+M.fmtVal(hover.m.s,hover.m.L.v)+' · '+hover.m.L.ch.t+' · '+Math.abs(hover.m.z).toFixed(1)+'×');tip.style.left=hover.x+'px';tip.style.top=hover.y+'px';tip.style.opacity=1}else tip.style.opacity=0;if(M.reduced)draw()});
+ cv.addEventListener('pointerleave',()=>{hover=null;tip.style.opacity=0;if(M.reduced)draw()});
+ cv.addEventListener('click',e=>{const p=pick(e);if(p)M.command(p.m.s.label)});
+ size()}
+
+/* today's brief */
+if(M.brief&&lead){const talk=[].concat(M.brief.talk||[])[0];
+ W.append(M.section('brief','From the Morning Brief',briefCur?'Today in three minutes':'Latest brief',el('a',{class:'linkpill',href:'brief.html',text:'Open the full brief →'}),
+  el('div',{class:'leadrow'},el('div',{class:'panel'},el('p',{class:'tag',style:'color:var(--accent);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650',text:'Lead story'}),el('h3',{style:'font-size:22px;margin:6px 0 8px',text:lead.title}),el('p',{style:'color:var(--dim)',text:lead.body||''}),lead.why?el('p',{class:'note',style:'margin-top:10px',text:'Why it matters: '+lead.why}):null),
+   talk?el('div',{class:'panel'},el('p',{class:'tag',style:'color:var(--gold);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650',text:'Say it to a client'}),el('p',{class:'quote',style:'margin-top:8px',text:talk.q}),el('p',{class:'note',style:'margin-top:10px',text:talk.why})):null)))}
+
+/* ask MERIDIAN + voice */
+const q=el('input',{type:'text',placeholder:'Ask anything, e.g. “How do higher bond yields change a retiree’s withdrawal plan?”','aria-label':'Question for MERIDIAN'});
+const ctxLine=()=>[reg&&`Market regime reads ${reg.lean} (${reg.tally.supportive} supportive, ${reg.tally.caution} caution).`,moves[0]&&`Most unusual move: ${moves.slice(0,3).map(m=>m.s.label+' '+m.L.ch.t).join('; ')}.`].filter(Boolean).join(' ');
+const ask=()=>{const v=q.value.trim();if(!v){q.focus();return}open('https://chatgpt.com/?q='+encodeURIComponent(`I am a financial advisor. Most of my clients are pre-retirees and retirees, and I am building a practice with HENRYs (high earners, not rich yet) and young professionals. ${v}\n\nContext from my research dashboard (public data): ${ctxLine()} Please distinguish facts from opinion, and do not give individual investment advice.`),'_blank','noopener')};
+q.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+const wave=el('span',{class:'voicewave','aria-hidden':'true'},Array.from({length:7},()=>el('i')));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+const mic=SR?el('button',{type:'button',class:'btn small mic','aria-pressed':'false',text:'🎙 Speak',onclick:()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-US';rec.interimResults=true;mic.setAttribute('aria-pressed','true');wave.classList.add('on');rec.onresult=e=>{q.value=[...e.results].map(r=>r[0].transcript).join('')};rec.onend=()=>{rec=null;mic.setAttribute('aria-pressed','false');wave.classList.remove('on')};rec.start()}}):null;
+const script=()=>{const parts=[`${greet}. This is MERIDIAN.`,mkt.text.toLowerCase().replace('nyse','The New York Stock Exchange is').replace(' · ',', ')+'.'];
+ if(reg)parts.push(`Markets read ${reg.lean}: ${reg.tally.supportive} supportive signals, ${reg.tally.neutral} neutral and ${reg.tally.caution} cautious.`);
+ if(moves.length)parts.push('The most unusual moves were '+moves.slice(0,3).map(m=>`${m.s.label} ${m.L.ch.d>0?'up':m.L.ch.d<0?'down':'unchanged'} ${m.L.ch.t.replace(/^[+−]/,'').replace('bp',' basis points').replace('pts','points')}`).reduce((t,x,i,a)=>t+(i?(i===a.length-1?' and ':', '):'')+x,'')+'.');
+ if(lead)parts.push('Lead story: '+lead.title+'. '+(lead.short||''));
+ const talk=[].concat(M.brief?.talk||[])[0];if(talk)parts.push('Worth raising with a client: '+talk.q.replace(/[“”]/g,''));
+ return parts.join(' ')};
+const speakBtn=M.voice.ok?el('button',{type:'button',class:'btn',text:'▶ Read me the briefing',onclick:()=>{if(M.voice.speaking()){M.voice.stop();return}M.voice.speak(script(),{onstart:()=>{wave.classList.add('on');speakBtn.textContent='■ Stop'},onend:()=>{wave.classList.remove('on');speakBtn.textContent='▶ Read me the briefing'}})}}):null;
+W.append(M.section('ask','Ask MERIDIAN','Talk to the station','Questions open ChatGPT in a new tab with today’s public market context attached. Nothing about your clients is sent.',
+ el('div',{class:'panel ask'},el('div',{class:'askrow'},q,mic,el('button',{type:'button',class:'btn',text:'Ask ↗',onclick:ask})),
+  el('div',{class:'askrow',style:'align-items:center'},speakBtn,wave,M.voice.ok?M.voice.picker():null,el('span',{class:'note',text:speakBtn?'Reads the market regime, the three most unusual moves, the lead story and today’s talking point aloud.':'Your browser does not support reading aloud.'})),
+  el('p',{class:'note',text:'Press ⌘K, Ctrl+K or / anywhere to search pages, sections and every data series.'}))));
+
+/* data wall */
+if(series.length){const ORDER=[['markets','Markets'],['rates','Rates'],['credit','Credit'],['liquidity','Fed & liquidity'],['labor','Jobs'],['inflation','Inflation'],['consumer','Consumers'],['growth','Growth'],['trades','Housing & construction'],['global','Global']];
+ const wall=el('div',{class:'wall'});
+ ORDER.forEach(([g,name])=>{const list=series.filter(s=>s.group===g);if(!list.length)return;
+  wall.append(el('div',{},el('h3',{text:name+' · '+list.length}),el('div',{class:'cells'},list.map(s=>{const L=M.latest(s),w=M.win(s).map(o=>o[1]),lo=Math.min(...w),hi=Math.max(...w),p=hi>lo?(L.v-lo)/(hi-lo):.5;
+   return el('button',{type:'button',class:'cell',style:`--p:${(.04+p*.38).toFixed(3)}`,title:M.read(s),onclick:()=>M.command(s.label),'aria-label':`${s.label} ${M.fmtVal(s,L.v)}, ${L.ch.t}. ${M.position(s)}`},
+    el('span',{class:'l',text:s.label}),el('span',{class:'v',text:M.fmtVal(s,L.v)}),el('span',{class:'c '+(L.ch.d>0?'up':L.ch.d<0?'down':''),text:(M.arrow(L.ch.d)+L.ch.t)||'—'}),M.spark(M.win(s),{w:150,h:22,stroke:'#5ee7ff'}))}))))});
+ W.append(M.section('wall','Data wall',`Every series, one screen`,el('div',{class:'wlegend'},'Low in its own range',el('span',{class:'ramp'}),'High in its own range'),wall))}
+
+/* departments with a live reading */
+const live={brief:M.brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})):'',markets:sp?'S&P 500 '+M.fmtVal(sp,M.latest(sp).v):'',economy:S('UNRATE')?'Unemployment '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',
+ politics:M.brief?(M.brief.stories||[]).filter(s=>s.dept==='policy').length+' policy stories today':'',fp:S('CPIMEDSL')?'Medical inflation '+M.fmtVal(S('CPIMEDSL'),M.latest(S('CPIMEDSL')).v):'7 watchlist items',innovation:'8 strategies · tax-drag lab',
+ industry:'20 supply chains',learn:(()=>{const d=M.store.get('academy',{});return Object.keys(d).length+' of 12 weeks complete'})()};
+const DESC={brief:'Three-minute read with talking points.',markets:'Regime board, yield curve, risk radar.',economy:'Eight desks of official data.',politics:'Policy stories, sources, bill tracker.',fp:'Retirement, benefits and advisor rules.',innovation:'Strategy finder for each client.',industry:'Twenty supply chains, AI to healthcare.',learn:'Lessons, dictionary, 12-week plan.'};
+const MOT={brief:'markets',markets:'markets',economy:'economy',politics:'policy',fp:'benefits',innovation:'idea',industry:'idea',learn:'constellation'};
+W.append(M.section('departments','All pages','Every page, live',el('a',{class:'linkpill',href:'index.html',text:'Overview →'}),el('div',{class:'depgrid'},DEPS.map(([h,l,k])=>el('a',{class:'dep card',href:h},el('span',{class:'art'},M.cardArt(l+'dep',MOT[k],AC,0)),el('div',{class:'body'},el('span',{class:'live',text:live[k]||''}),el('h3',{text:l+' →'}),el('p',{text:DESC[k]})))))));
+
+/* releases */
+const rel=el('div',{class:'releases'});W.append(M.section('releases','Incoming','Latest official releases','Fed, SEC, BEA and BLS, collected automatically.',rel));if(!M.releases(rel,{limit:6}))rel.closest('section').hidden=true;
+M.footer([M.markets?`Data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. “Unusual” compares each latest change with that series’ own recent changes; it is a statistic, not a forecast.`:'']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

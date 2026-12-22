@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Today</title>
+<meta name="claude:search" content="A personal markets and economy dashboard. The Today page ranks what needs attention, shows key market numbers with charts, the calendar, what changed since the last visit and the morning brief, with pages for markets, economy, industry, policy, research tools, planning ideas and lessons. Clean white panels with a dark blue sidebar.">
+<meta name="description" content="Today at a glance: key numbers, what needs your attention, what is coming up and what changed since your last visit.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217clean">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+.today-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.today-grid{grid-template-columns:1fr}}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.att{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;padding:14px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.att:hover{border-color:var(--c)}
+.att .rank{grid-row:span 3;font:700 22px/1.1 "Red Hat Display",system-ui;color:var(--c)}
+.att .tag{font-size:12.5px;font-weight:650;color:var(--faint)}
+.att b{font:650 16.5px/1.3 "Red Hat Display",system-ui}
+.att p{color:var(--dim);font-size:14px;line-height:1.45}
+.att .meter{grid-column:2;display:flex;align-items:center;gap:8px;margin:6px 0 0;height:auto;background:none;border:0;font-size:12.5px;color:var(--faint)}
+.att .meter span{flex:1;height:5px;border-radius:9px;background:var(--panel2);overflow:hidden}.att .meter i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.side-col{display:grid;gap:16px}
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.list li:first-child{border-top:0;padding-top:0}
+.list .d{font-size:13px;font-weight:700;color:var(--chart)}.list .d.now{color:var(--accent)}
+.list small{display:block;color:var(--faint);font-size:13px}
+.list a{color:var(--ink);text-decoration:none}.list a:hover{text-decoration:underline}
+.src{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:6px;background:var(--panel2);color:var(--c,var(--dim))}
+.feed{max-height:360px;overflow:auto}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pages a{display:grid;gap:3px;padding:14px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);text-decoration:none;color:var(--ink)}
+.pages a:hover{border-color:var(--c)}
+.pages b{font:650 16px "Red Hat Display",system-ui}.pages span{font-size:13.5px;color:var(--dim)}.pages em{font-style:normal;font-size:12.5px;font-weight:650;color:var(--c)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick a{display:grid;gap:6px;align-content:start;padding:16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.quick .dept{font-size:12.5px;font-weight:650;color:var(--dc)}
+.quick h3{font-size:17px;line-height:1.28}.quick p{font-size:14.5px;color:var(--dim)}
+@media(max-width:900px){.quick{grid-template-columns:1fr}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217clean"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('today');
+await M.load();
+const app=$('app'),S=M.S,now=Date.now();
+if(!M.markets)app.append(el('div',{class:'wrap',style:'margin-top:24px'},el('p',{class:'notice',text:'Market data could not load. Refresh in a moment.'})));
+const DEPT={
+ brief:['Morning brief','brief.html','#b8236f'],markets:['Markets','markets.html','#5b3fd1'],economy:['Economy','economy.html','#0d7f71'],
+ industry:['Industry','industry.html','#b4530a'],politics:['Politics','politics.html','#7a2fb8'],fp:['Financial policy','financial-policy.html','#1f5fbf'],
+ innovation:['Planning ideas','planning.html','#3f7d1a'],learn:['Learn','learn.html','#46536d'],tools:['Research tools','tools.html','#0b1f4b']};
+const GROUP={labor:['economy','Jobs','economy.html#jobs'],inflation:['economy','Inflation','economy.html#inflation'],consumer:['economy','Consumers','economy.html#consumers'],trades:['economy','Housing','economy.html#construction'],growth:['economy','Growth','economy.html#growth'],credit:['economy','Credit','economy.html#credit'],liquidity:['economy','Fed & liquidity','economy.html#fed'],global:['economy','Global','economy.html#global'],markets:['markets','Markets','markets.html#pulse'],rates:['markets','Rates','markets.html#rates']};
+const FREQ={d:'daily',w:'weekly',m:'monthly',q:'quarterly'};
+const series=(M.markets?.series||[]).filter(s=>s.obs?.length>3&&!s.id.endsWith('_CH'));
+
+/* visit memory: what changed since the last visit on this device */
+const lastDates=Object.fromEntries(series.map(s=>[s.id,s.obs.at(-1)[0]]));
+const prev=M.store.get('hq',null);let base=null;
+if(prev){base=now-prev.seen<30*60e3?(prev.base||null):{t:prev.seen,last:prev.last||{}}}
+M.store.set('hq',{seen:now,last:lastDates,base});
+const since=base?base.t:now-24*36e5;
+const ago=t=>{const m=Math.max(0,Math.round((now-t)/6e4));return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+
+/* ranked attention list */
+const reg=M.markets?M.regime():null,mkt=M.marketStatus();
+const moves=series.map(s=>{const z=M.surprise(s);if(!z)return null;return{s,z:z.z,L:M.latest(s)}}).filter(Boolean).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
+const brief=M.brief,briefCur=brief?.date===M.todayNY,lead=brief?.stories?.find(x=>x.lead)||brief?.stories?.[0],talk=[].concat(brief?.talk||[])[0];
+const rel=(M.research?.items||[]).map(r=>({...r,t:Date.parse(r.published||r.collected)})).filter(r=>r.t).sort((a,b)=>b.t-a.t);
+const ADV=/advis|retire|401|fiduciar|erisa|broker|custod|marketing rule|investor|annuit|health|benefit|small business/i;
+const items=[];
+const byG={};moves.filter(m=>Math.abs(m.z)>=2).forEach(m=>(byG[m.s.group]=byG[m.s.group]||[]).push(m));
+Object.entries(byG).forEach(([g,ms])=>{const[dep,gl,href]=GROUP[g]||['economy',g,'economy.html'],top=ms[0],z=Math.abs(top.z),verb=top.L.ch.d>0?'rose':top.L.ch.d<0?'fell':'held';
+ items.push({dep,href,score:Math.min(96,46+z*12+(ms.length-1)*4),tag:`${DEPT[dep][0]} · ${gl}`,title:`${top.s.label} ${verb} ${top.L.ch.t.replace(/^\+/,'')}${ms.length>1?` (+${ms.length-1} more)`:''}`,
+  why:`${(x=>x?x.label+': '+x.why+' ':'')(M.meaning(top.s))}${z.toFixed(1)}× its typical ${FREQ[top.s.freq]||''} move, ${M.dateLabel(top.s)}.${ms.length>1?' Also unusual: '+ms.slice(1,3).map(m=>m.s.label).join(', ')+'.':''}`})});
+if(talk)items.push({dep:'brief',href:'brief.html#talk',score:briefCur?74:38,tag:'Morning brief · Talking point',title:'A client conversation is ready',why:talk.why||talk.q});
+if(lead)items.push({dep:'brief',href:'brief.html#storiesSec',score:briefCur?60:30,tag:'Morning brief · Lead story',title:lead.title,why:lead.why||lead.short||''});
+const dayDiff=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(M.todayNY+'T12:00:00'))/864e5);
+const calDept=w=>/hous|build|homebuild|construct|lennar|mortgage/i.test(w)?'economy':/gdp|pce|inflation|cpi|jobs|claims|payroll|retail|durable/i.test(w)?'economy':'markets';
+(brief?.calendar||[]).forEach(c=>{const k=dayDiff(c.date);if(k<0||k>1)return;const dep=calDept(c.what);items.push({dep,href:DEPT[dep][1],score:k===0?64:48,tag:`${k===0?'Today':'Tomorrow'} · Calendar`,title:c.what,why:c.note||'On the calendar.'})});
+const vix=S('VIXCLS'),vx=vix?M.latest(vix).v:null;
+if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`, with the VIX at ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
+else if(reg)items.push({dep:'markets',href:'markets.html#regime',score:22,tag:'Markets · Regime',title:`Markets read ${reg.lean}`,why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals.`});
+const newRel=rel.filter(r=>r.t>since),advRel=(newRel.length?newRel:rel.filter(r=>r.t>now-3*864e5)).filter(r=>(r.source==='SEC'||r.source==='DOL')&&ADV.test(r.title+' '+(r.summary||'')));
+if(advRel.length)items.push({dep:'fp',href:'financial-policy.html#releases',score:Math.min(70,36+advRel.length*7),tag:'Financial policy · SEC & DOL',title:`${advRel.length} SEC/DOL release${advRel.length>1?'s':''} touch advisors, plans or investors`,why:'Latest: '+advRel[0].title});
+const fedRel=rel.filter(r=>r.t>Math.min(since,now-2*864e5)&&r.source==='Federal Reserve');
+if(fedRel.length)items.push({dep:'markets',href:'markets.html#releases',score:24+fedRel.length*3,tag:'Markets · Federal Reserve',title:`${fedRel.length} Federal Reserve release${fedRel.length>1?'s':''}`,why:'Latest: '+fedRel[0].title});
+const trades=(brief?.stories||[]).filter(s=>s.dept==='trades');
+if(trades.length>=2)items.push({dep:'economy',href:'economy.html#construction',score:briefCur?18:10,tag:'Economy · Housing & construction',title:`${trades.length} housing and construction stories in the brief`,why:trades.slice(0,2).map(s=>s.title).join(' · ')});
+const pol=(brief?.stories||[]).filter(s=>s.dept==='policy');
+if(pol.length)items.push({dep:'politics',href:'politics.html',score:briefCur?30:16,tag:'Politics · Policy stories',title:pol[0].title,why:pol.length>1?`Plus ${pol.length-1} more policy stor${pol.length>2?'ies':'y'} today.`:(pol[0].why||'')});
+const bills=M.store.get('bills',[]);
+if(bills.length)items.push({dep:'politics',href:'politics.html#tracker',score:26,tag:'Politics · Your tracker',title:`${bills.length} bill${bills.length>1?'s':''} on your watch list`,why:'Check for status changes: '+bills.slice(0,2).map(b=>b.name).join(', ')});
+const watch=M.store.get('watchlist',[]);
+if(watch.length)items.push({dep:'tools',href:'tools.html#watchlist',score:20,tag:'Research tools · Watchlist',title:`${watch.length} ticker${watch.length>1?'s':''} on your watchlist`,why:'Revisit the thesis for '+watch.slice(0,4).join(', ')+'.'});
+const acad=Object.keys(M.store.get('academy',{})).length;
+items.push({dep:'learn',href:'learn.html#academy',score:12,tag:'Learn · 16-week plan',title:acad>=16?'Learning plan complete':`Week ${acad+1} of 16 is next`,why:brief?.learn?.t?'Today’s concept: '+brief.learn.t.replace(/^Concept of the day:\s*/i,''):'A few minutes keeps the streak.'});
+items.sort((a,b)=>b.score-a.score);
+const top=items.slice(0,6),urgent=Math.min(5,items.filter(i=>i.score>=50).length);
+
+/* header */
+const hr=+new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'});
+const greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+let printed=[];if(base)printed=series.filter(s=>base.last[s.id]&&base.last[s.id]!==lastDates[s.id]);
+const msTxt=mkt.text.replace(' · ',', ');
+const hero=M.heroMarkup({eyebrow:new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'}),
+ title:`${greet}. ${urgent?`${urgent>1?['','','Two','Three','Four','Five'][urgent]+' things need':'One thing needs'} your attention.`:'A quiet day. Nothing urgent.'}`,
+ lede:[base?`Since ${when(base.t)}: ${newRel.length} official release${newRel.length===1?'':'s'} and ${printed.length} new data print${printed.length===1?'':'s'}`:`${newRel.length} official release${newRel.length===1?'':'s'} in the last day`,reg&&`markets read ${reg.lean}`].filter(Boolean).join(', ')+'.',
+ chips:[M.chip(msTxt,mkt.open?'var(--up)':'var(--faint)'),M.markets&&M.chip('Data updated '+ago(Date.parse(M.markets.generated))),brief&&M.chip(briefCur?'Today’s brief is ready':'Latest brief: '+M.fmtDay(brief.date,{month:'short',day:'numeric'}),briefCur?'var(--up)':'var(--warn)')].filter(Boolean),
+ cta:['#attention','See what needs attention ↓']});
+app.append(hero);
+const art=M.hero(hero);
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* key numbers */
+if(M.markets){M.derive('PAYEMS','PAYEMS_CH','Jobs added');
+ const tiles=M.seriesTiles(['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DGS2','DCOILWTICO','DTWEXBGS','DFF','MORTGAGE30US','UNRATE','CPIAUCSL']).map(t=>({...t,ctx:M.dateLabel(t.series)}));
+ const box=el('div',{class:'tiles'});
+ W.append(M.section('numbers','Key numbers','Where things stand',`Latest official readings (FRED). ${M.hint().replace(/^./,c=>c.toUpperCase())}; click for the full chart.`,box));
+ M.tiles(box,tiles,{onActive:k=>{const t=tiles.find(x=>x.key===k)||tiles[0];art.ribbon(t,k,k?'':M.hint())}});
+ art.ribbon(tiles[0],null,M.hint())}
+
+/* attention + calendar + since last visit */
+const queue=el('ol',{class:'queue'},top.map((it,i)=>el('li',{},el('a',{class:'att',href:it.href,style:`--c:${DEPT[it.dep][2]}`},el('span',{class:'rank',text:String(i+1)}),el('span',{class:'tag',text:it.tag}),el('b',{text:it.title}),el('p',{text:it.why}),el('span',{class:'meter'},el('span',{},el('i',{style:`width:${Math.round(it.score)}%`})),'Priority '+Math.round(it.score))))));
+const cal=(brief?.calendar||[]).filter(c=>dayDiff(c.date)>=0).slice(0,6);
+const calList=el('ul',{class:'list'},cal.length?cal.map(c=>{const k=dayDiff(c.date);return el('li',{},el('span',{class:'d'+(k===0?' now':''),text:k===0?'Today':k===1?'Tomorrow':M.fmtDay(c.date,{weekday:'short',month:'short',day:'numeric'})}),el('div',{},el('span',{text:c.what}),c.note?el('small',{text:c.note}):null))}):[el('li',{},el('span',{class:'d',text:'—'}),el('span',{text:'No dated events in the latest brief.'}))]);
+const feed=[];
+newRel.slice(0,12).forEach(r=>feed.push({t:r.t,src:r.source,c:r.source==='SEC'?'#1f5fbf':r.source==='BEA'?'#0d7f71':r.source==='DOL'?'#b8236f':'#5b3fd1',title:r.title,url:M.safeUrl(r.url)}));
+if(base){const gen=Date.parse(M.markets?.generated)||now;printed.slice(0,10).forEach(s=>{const L=M.latest(s);feed.push({t:gen,src:'Data',c:'#0b1f4b',title:`${s.label} ${M.fmtVal(s,L.v)} (${L.ch.t||'unchanged'}), ${M.dateLabel(s)}`,go:GROUP[s.group]?.[2]})})}
+if(brief&&Date.parse(brief.date+'T09:00:00-05:00')>since)feed.push({t:Date.parse(brief.date+'T09:00:00-05:00'),src:'Brief',c:'#b8236f',title:`Morning brief published: ${lead?.title||''}`,go:'brief.html'});
+feed.sort((a,b)=>b.t-a.t);
+const feedList=el('ul',{class:'list feed'},feed.length?feed.map(f=>el('li',{},el('span',{class:'d',style:'color:var(--faint);font-weight:600',text:ago(f.t)}),el('div',{},el('span',{class:'src',style:`--c:${f.c}`,text:f.src}),f.url?el('a',{href:f.url,target:'_blank',rel:'noopener',text:f.title}):f.go?el('a',{href:f.go,text:f.title}):el('span',{text:f.title})))):[el('li',{},el('span',{class:'d',text:'—'}),el('span',{text:'Nothing new from the official feeds since your last visit.'}))]);
+const speak=M.voice.ok?el('button',{type:'button',class:'ghost',text:'▶ Read this out loud'}):null;
+if(speak)speak.onclick=()=>{if(M.voice.speaking()){M.voice.stop();return}const txt=[hero.querySelector('h1').textContent,hero.querySelector('.lede').textContent,...top.slice(0,5).map((it,i)=>`${['First','Second','Third','Fourth','Fifth'][i]}: ${it.title.replace(/[.!?]$/,'')}. ${/[.!?]$/.test(it.why)?it.why:it.why+'.'}`)].join(' ');M.voice.speak(txt,{onstart:()=>speak.textContent='■ Stop',onend:()=>speak.textContent='▶ Read this out loud'})};
+W.append(M.section('attention','Priorities','What needs your attention',el('div',{class:'actions'},speak),
+ el('div',{class:'today-grid'},el('div',{},queue,el('p',{class:'note',style:'margin-top:10px',text:'Ranked from unusual data moves (against each series’ own history), the calendar, the brief’s talking point, new SEC and DOL rules, and your tracked bills and watchlist.'})),
+  el('div',{class:'side-col'},el('div',{class:'panel'},el('h3',{style:'margin-bottom:12px',text:'Coming up'}),calList),
+   el('div',{class:'panel'},el('h3',{text:'Since your last visit'}),el('p',{class:'note',text:base?`Since ${when(base.t)}.`:'First visit on this device, so this shows the last 24 hours.'}),feedList)))));
+
+/* your clients today */
+if(M.markets)W.append(M.section('clients','Your clients today','What today’s numbers mean for each group','Live readings and conversation starters for your current book, your clients’ families, and the prospects you’re after. Pick a category, or tap a number for its chart.',M.clientLens()));
+
+/* from the brief */
+if(brief?.stories?.length){const leads=(brief.stories.filter(s=>s.lead).length?brief.stories.filter(s=>s.lead):brief.stories).slice(0,3);
+ W.append(M.section('brief','Morning brief',briefCur?'The 30-second version':'From the latest brief ('+M.fmtDay(brief.date,{month:'short',day:'numeric'})+')',el('a',{class:'linkpill',href:'brief.html',text:'Open the full brief →'}),
+  el('div',{class:'quick'},leads.map(s=>{const d=M.DEPTS[s.dept]||M.DEPTS.markets;return el('a',{href:'brief.html#storiesSec',style:`--dc:${d[1]}`},el('span',{class:'dept',text:d[0]}),el('h3',{text:s.title}),el('p',{text:s.short||s.why||''}))}))))}
+
+/* every page, with a live reading */
+const live={brief:brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P 500 '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Unemployment '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:'20 supply chains, from AI to healthcare',politics:pol.length+' policy stories in the brief',fp:advRel.length+' recent SEC/DOL items',innovation:'Strategy finder and tax-drag calculator',learn:acad+' of 12 weeks complete',tools:watch.length?watch.length+' on your watchlist':'Watchlist, portfolio, screener'};
+const DESC={brief:'Stories, talking points and the week ahead',markets:'Regime, rates, credit and sectors',economy:'Jobs, inflation, housing, retirement income and the Fed',industry:'Where companies make their money, stage by stage',politics:'What is proposed versus what is law',fp:'Rules for retirement and benefits',innovation:'Ideas matched to a client situation',learn:'Full lessons, practice quiz and a 12-week plan',tools:'Watchlist, portfolio, disclosures, research links'};
+W.append(M.section('pages','Explore','Go deeper','',el('div',{class:'pages'},Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length;return el('a',{href:h,style:`--c:${c}`},el('b',{text:l}),el('span',{text:DESC[k]}),el('em',{text:(live[k]||'')+(n?` · ${n} priorit${n>1?'ies':'y'}`:'')}))}))));
+
+M.footer([`Data: FRED (collected ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}), Federal Reserve, SEC, DOL and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser.`]);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

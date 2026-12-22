@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Hot stocks</title>
+<meta name="description" content="The stocks people are talking about now and the IPOs coming next, with what analysts think and why.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261221det">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+.hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.hs{display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.hs .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.hs .tk{font:700 22px/1.1 "Red Hat Display",system-ui,sans-serif}
+.hs .nm{color:var(--dim);font-size:14px}
+.hs .hl{font-size:14.5px;color:var(--ink)}
+.hs .tags{display:flex;gap:6px;flex-wrap:wrap}
+.hs .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--dim);border:1px solid var(--line)}
+.hs .open{margin-top:auto;align-self:flex-start}
+.cons{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:650;white-space:nowrap;border:1px solid currentColor}
+.cons.sb,.cons.b{color:var(--up)}.cons.h{color:var(--warn)}.cons.s{color:var(--down)}
+.mix{display:flex;height:9px;border-radius:5px;overflow:hidden;gap:2px;background:var(--panel2)}
+.mix span{display:block}
+.mixkey{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);margin-top:6px}
+.mixkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.rng{position:relative;height:34px;margin-top:4px}
+.rng .bar{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:var(--panel2);border:1px solid var(--line)}
+.rng .avg,.rng .px{position:absolute;top:6px;width:2px;height:18px;transform:translateX(-1px)}
+.rng .avg{background:var(--up)}
+.rng .px{background:var(--ink)}
+.rng .px::after{content:"";position:absolute;top:-5px;left:-4px;border:5px solid transparent;border-top-color:var(--ink)}
+.rng .lo,.rng .hi{position:absolute;top:22px;font-size:11.5px;color:var(--faint)}
+.rng .hi{right:0}
+.rngkey{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--faint)}
+.rngkey b{color:var(--ink);font-weight:650}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters .pill[aria-pressed=true]{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+/* details pane */
+dialog.pane{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(620px,100vw);max-width:100vw;border:0;padding:0;background:var(--panel);color:var(--ink);box-shadow:-8px 0 30px #0f1b3333}
+dialog.pane::backdrop{background:#0b1f4b66}
+dialog.pane[open]{animation:slidein .22s ease-out}
+@keyframes slidein{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){dialog.pane[open]{animation:none}}
+.pane .ph{position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line);padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.pane .ph h2{font-size:24px}
+.pane .pb{padding:18px 22px 40px;display:flex;flex-direction:column;gap:22px}
+.pane h3{font-size:16px;margin-bottom:8px}
+.pane .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pane .fact{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.pane .fact small{display:block;color:var(--faint);font-size:12px}
+.pane .fact b{font:700 18px/1.3 "Red Hat Display",system-ui,sans-serif}
+.pane .bb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.pane .bb,.pane .facts{grid-template-columns:1fr}}
+.pane .bb>div{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.pane .bb h4{font-size:14px;margin-bottom:6px}
+.pane .bb .bull h4{color:var(--up)}.pane .bb .bear h4{color:var(--down)}
+.pane ul{margin:0;padding-left:18px;font-size:14.5px}
+.pane li+li{margin-top:5px}
+.pane .acts{width:100%;border-collapse:collapse;font-size:14px}
+.pane .acts td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pane .acts td:first-child{white-space:nowrap;color:var(--faint);width:1%}
+.pane .acts td:nth-child(2){font-weight:600;width:30%}
+.tl{list-style:none;padding:0!important;border-left:2px solid var(--line2);margin-left:6px!important}
+.tl li{position:relative;padding:0 0 10px 16px}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl b{display:block;font-size:13px;color:var(--faint);font-weight:600}
+.pane .say{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.pane .src{font-size:13.5px;color:var(--faint)}
+.pane .src a{margin-right:12px}
+.ipo{display:flex;flex-direction:column;gap:6px}
+.ipo .when{font-size:13px;color:var(--accent);font-weight:650}
+.cons.early{color:var(--accent)}.cons.inhl{color:var(--dim)}
+.bz{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bz>div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--dim)}
+.bz b{display:block;font:700 17px/1.25 "Red Hat Display",system-ui,sans-serif;color:var(--ink)}
+.bz .up{color:var(--up)}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.boards h3{font-size:16px;margin-bottom:4px}
+.board{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.board th{text-align:left;font-size:12px;color:var(--faint);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
+.board td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.board td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.board button.tkb{all:unset;cursor:pointer;font-weight:700;color:var(--link)}
+.board button.tkb:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.board .nm{color:var(--faint);font-size:12.5px}
+.hs button.tk{all:unset;cursor:pointer;font:700 22px/1.1 "Red Hat Display",system-ui,sans-serif;color:var(--link)}
+.hs button.tk:hover{text-decoration:underline}
+.hs button.tk:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.hs .pxline{font-size:13.5px;color:var(--dim);margin-top:2px}
+.spark{width:100%;height:70px;display:block}
+.spark polyline{fill:none;stroke:var(--link);stroke-width:2;vector-effect:non-scaling-stroke}
+.spark .area{fill:color-mix(in srgb,var(--link) 10%,transparent);stroke:none}
+.sparkkey{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+.wk{position:relative;height:8px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);margin:8px 0 4px}
+.wk i{position:absolute;top:-4px;width:3px;height:14px;border-radius:2px;background:var(--ink);transform:translateX(-1px)}
+.pane .warn{background:color-mix(in srgb,var(--warn) 14%,var(--panel));border-radius:10px;padding:12px 14px}
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.guide .panel h3{font-size:16px;margin-bottom:6px}
+.guide .panel p{font-size:14.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261221det"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('hot');
+const app=$('app');
+const D=await fetch('data/hotstocks.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const B=await fetch('data/buzz.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+if(!D||!Array.isArray(D.stocks)){app.append(el('div',{class:'wrap block'},el('p',{class:'notice',text:'The hot stocks list could not load. Refresh in a moment.'})));app.setAttribute('aria-busy','false');return}
+const day=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?M.fmtDay(d,{month:'short',day:'numeric'}):d;
+const usd=v=>'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:v<1000?2:0,maximumFractionDigits:v<1000?2:0});
+const tgt=v=>'$'+Math.round(v).toLocaleString('en-US');
+const CLS={'Strong Buy':'sb','Buy':'b','Hold':'h','Sell':'s','Strong Sell':'s'};
+const MIX=[['sb','Strong buy','var(--up)'],['b','Buy','color-mix(in srgb,var(--up) 55%,var(--panel))'],['h','Hold','#d8a32a'],['s','Sell','color-mix(in srgb,var(--down) 60%,var(--panel))'],['ss','Strong sell','var(--down)']];
+const upside=s=>s.street&&s.price?(s.street.avg/s.price-1)*100:null;
+
+const mix=(st,key=false)=>{const tot=MIX.reduce((a,[k])=>a+(st[k]||0),0);
+ const bar=el('div',{class:'mix',role:'img','aria-label':MIX.filter(([k])=>st[k]).map(([k,l])=>`${st[k]} ${l}`).join(', ')},MIX.filter(([k])=>st[k]).map(([k,,c])=>el('span',{style:`flex:${st[k]};background:${c}`})));
+ return key?el('div',{},bar,el('div',{class:'mixkey'},MIX.filter(([k])=>st[k]).map(([k,l,c])=>el('span',{style:`--c:${c}`},el('i'),`${l} ${st[k]}`)))):bar};
+
+const range=s=>{const st=s.street;if(!st?.low||!st?.high)return null;const lo=Math.min(st.low,s.price),hi=Math.max(st.high,s.price),pos=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ return el('div',{},el('div',{class:'rng',role:'img','aria-label':`Price ${usd(s.price)}; analyst targets from ${usd(st.low)} to ${usd(st.high)}, average ${usd(st.avg)}`},
+  el('div',{class:'bar',style:`left:${pos(st.low)};right:calc(100% - ${pos(st.high)})`}),el('span',{class:'avg',style:`left:${pos(st.avg)}`}),el('span',{class:'px',style:`left:${pos(s.price)}`}),
+  el('span',{class:'lo',style:`left:${pos(st.low)}`,text:tgt(st.low)}),el('span',{class:'hi',text:tgt(st.high)})),
+  el('div',{class:'rngkey'},el('span',{},'▼ Price ',el('b',{text:usd(s.price)}),` (${day(s.priceDate)})`),el('span',{},'| Avg target ',el('b',{text:tgt(st.avg)}))))};
+
+/* ---------- hero ---------- */
+const buys=D.stocks.filter(s=>/Buy/.test(s.street?.consensus||'')).length;
+const hero=M.heroMarkup({eyebrow:'Stocks in the conversation',title:'What clients are hearing about',
+ lede:`${D.stocks.length} stocks driving the headlines, the names people are chatting about online before the news catches up, and ${D.upcoming?.length||0} IPOs on deck. Open any one for its analyst ratings, why it's rated that way, and the news still to come.`,
+ chips:[M.chip(`Updated ${day(D.asOf)}`),M.chip(`${buys} of ${D.stocks.length} rated Buy on balance`,'#4f9bff'),M.chip('Not recommendations')],cta:['#now','See the list ↓']});
+app.append(hero);
+M.hero(hero,{accent:'#e0115f',nodes:D.stocks.map(s=>({key:s.ticker,label:s.ticker,d:0})),mood:.6});
+
+const W=el('div',{class:'wrap'});app.append(W);
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#now','Talked about now'],['#buzz','Before the headlines'],['#ipos','IPO watch'],['#ratings','How to read ratings']].map(([h,t])=>el('a',{href:h,text:t}))));
+
+/* ---------- details pane ---------- */
+const pane=el('dialog',{class:'pane','aria-labelledby':'paneH'});document.body.append(pane);
+pane.addEventListener('click',e=>{if(e.target===pane)pane.close()});
+pane.addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);opener?.focus()});
+let opener=null;
+const open=(s,btn)=>{opener=btn||null;const st=s.street||{},up=upside(s);
+ const sec=(t,...k)=>el('section',{},el('h3',{text:t}),...k);
+ pane.replaceChildren(
+  el('div',{class:'ph'},el('div',{},el('p',{class:'eyebrow',text:s.sector}),el('h2',{id:'paneH',text:`${s.name} (${s.ticker})`})),el('button',{class:'ghost',type:'button',text:'Close',onclick:()=>pane.close()})),
+  el('div',{class:'pb'},
+   el('p',{class:'hl',text:s.headline}),
+   sec('The rating',
+    el('div',{class:'facts'},
+     el('div',{class:'fact'},el('small',{text:'Street consensus'}),el('b',{text:st.consensus||'n/a'})),
+     el('div',{class:'fact'},el('small',{text:'Average target'}),el('b',{text:st.avg?tgt(st.avg):'n/a'})),
+     el('div',{class:'fact'},el('small',{text:'Implied move'}),el('b',{class:up==null?'':M.dirClass(up),text:up==null?'n/a':M.signed(up,0,'%')}))),
+    el('div',{style:'margin-top:12px'},mix(st,true)),
+    el('div',{style:'margin-top:10px'},range(s)),
+    el('p',{class:'small',style:'margin-top:8px'},`${st.analysts} analysts, as of ${day(st.asOf)}. `,M.safeUrl(st.source)?el('a',{href:st.source,target:'_blank',rel:'noopener',text:'Check the latest'}):null),
+    s.stale?el('p',{class:'notice',style:'margin-top:8px',text:s.stale}):null),
+   sec('Why it’s rated this way',el('p',{text:s.why}),el('div',{class:'bb',style:'margin-top:12px'},
+    el('div',{class:'bull'},el('h4',{text:'The bull case'}),el('ul',{},s.bull.map(t=>el('li',{text:t})))),
+    el('div',{class:'bear'},el('h4',{text:'The bear case'}),el('ul',{},s.bear.map(t=>el('li',{text:t})))))),
+   sec('Recent analyst calls',el('table',{class:'acts'},el('tbody',{},s.actions.map(([d,f,a])=>el('tr',{},el('td',{text:day(d)}),el('td',{text:f}),el('td',{text:a})))))),
+   sec('Pending news and catalysts',el('ul',{class:'tl'},s.pending.map(([w,t])=>el('li',{},el('b',{text:w}),t)))),
+   sec('If a client asks',el('p',{class:'say',text:s.client})),
+   el('div',{class:'src'},el('p',{style:'margin-bottom:4px',text:'Sources'}),s.sources.filter(([,u])=>M.safeUrl(u)).map(([t,u])=>el('a',{href:u,target:'_blank',rel:'noopener',text:t})),
+    s.disclosure?el('p',{style:'margin-top:8px',text:s.disclosure}):null,
+    el('p',{style:'margin-top:8px',text:'Prices and ratings are snapshots on the dates shown. Analyst ratings are opinions, not advice; confirm at the source before using them with clients.'}))));
+ pane.scrollTop=0;if(!pane.open)pane.showModal();history.replaceState(null,'','#'+s.ticker)};
+
+/* ---------- cards ---------- */
+const tags=[...new Set(D.stocks.flatMap(s=>s.tags))];
+const grid=el('div',{class:'hsgrid'});
+const card=s=>{const st=s.street||{};const btn=el('button',{class:'btn open',type:'button',text:'Ratings & news',onclick:e=>open(s,e.currentTarget)});
+ return el('article',{class:'hs','data-tags':s.tags.join('|'),id:'card-'+s.ticker},
+  el('div',{class:'top'},el('div',{},el('div',{class:'tk',text:s.ticker}),el('div',{class:'nm',text:s.name})),el('span',{class:'cons '+(CLS[st.consensus]||'h'),text:st.consensus||'Not rated'})),
+  el('p',{class:'hl',text:s.headline}),
+  el('div',{},el('p',{class:'small',style:'margin-bottom:4px',text:`${st.analysts} analysts`}),mix(st)),
+  range(s),
+  el('div',{class:'tags'},s.tags.map(t=>el('span',{class:'tag',text:t}))),btn)};
+D.stocks.forEach(s=>grid.append(card(s)));
+const filt=el('div',{class:'filters',role:'group','aria-label':'Filter by why it’s in the news'},['All',...tags].map(t=>el('button',{class:'pill',type:'button','aria-pressed':String(t==='All'),text:t,onclick:e=>{
+ [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));
+ [...grid.children].forEach(c=>c.hidden=t!=='All'&&!c.dataset.tags.split('|').includes(t))}})));
+W.append(M.section('now','Talked about now','The stocks in the headlines',D.market,filt,grid));
+
+/* ---------- social buzz: before the headlines ---------- */
+const inHead=new Map(D.stocks.map(s=>[s.ticker,s]));
+const ALIAS={GOOGL:'GOOG',BRKB:'BRK.B'};
+const bz=new Map();
+const bget=(t,n)=>{t=ALIAS[t]||t;if(!bz.has(t))bz.set(t,{ticker:t,name:n});return bz.get(t)};
+(B?.reddit?.items||[]).forEach(r=>{const o=bget(r.ticker,r.name);if(o.rd){o.rd={...o.rd,mentions:o.rd.mentions+r.mentions,mentions24:o.rd.mentions24+r.mentions24,upvotes:o.rd.upvotes+r.upvotes}}else o.rd=r});
+(B?.stocktwits?.items||[]).forEach(x=>{const o=bget(x.ticker,x.name);o.st=x;if(!o.rd)o.name=x.name.replace(/\s+-\s+(Ordinary Shares|ADR).*$/i,'').replace(/,? (Inc|Corp|Corporation|Plc|Holdings Plc)\.?$/i,'').trim()});
+const growth=r=>r?r.mentions/Math.max(r.mentions24||0,1):0;
+const isRising=o=>!!o.rd&&o.rd.mentions>=8&&(growth(o.rd)>=2.5||!o.rd.rank24||o.rd.rank24-o.rd.rank>=30);
+const isSmall=o=>o.st?.mcap!=null&&o.st.mcap<2000;
+const heat=o=>(o.st&&o.st.rank<=30?(31-o.st.rank)*2:0)+(o.rd?Math.min(o.rd.mentions,120)/3+(isRising(o)?Math.min(growth(o.rd),20)*2:0):0);
+const sectorName=s=>(s||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\bOr\b/g,'or').replace(/\bAnd\b/g,'and');
+const capTxt=m=>m==null?'n/a':m>=1e6?'$'+(m/1e6).toFixed(1)+'T':m>=1000?'$'+(m/1000).toFixed(m>=1e4?0:1)+'B':'$'+Math.round(m)+'M';
+const when=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET'};
+const blurb=o=>{if(o.st?.summary)return o.st.summary;const p=[];
+ if(o.rd)p.push(`Mentioned ${o.rd.mentions} times on Reddit in the last 24 hours`+(o.rd.mentions24!=null?`, up from ${o.rd.mentions24} the day before.`:'.'));
+ if(o.st)p.push(`Trending #${o.st.rank} on StockTwits.`);
+ p.push('No crowd summary yet: open the stream to see what people are saying.');return p.join(' ')};
+const firstSentence=t=>{const m=t.match(/^.+?[.!?](\s|$)/);return m?m[0].trim():t};
+const cautions=o=>{const c=[],n=B?.notes?.[o.ticker];
+ if(isSmall(o))c.push(`Small company (market value about ${capTxt(o.st.mcap)}). Shares like this can swing 10–20% in a day on chatter alone.`);
+ if(o.rd&&growth(o.rd)>=5&&o.rd.mentions>=8)c.push(`Reddit chatter jumped from ${o.rd.mentions24||0} to ${o.rd.mentions} mentions in a day. Sudden spikes often fade as fast as they arrive.`);
+ (n?.caution||[]).forEach(t=>c.push(t));
+ c.push('Online posts can be paid promotion or a pump-and-dump. Check the company’s own filings and news before repeating a claim.');return c};
+const clientSay=o=>B?.notes?.[o.ticker]?.client||(inHead.has(o.ticker)?inHead.get(o.ticker).client:'If a client brings this up, ask what they heard and where. Heavy online chatter often comes before big moves in both directions, so treat any position as a small speculative slice, not a core holding.');
+const all=[...bz.values()].filter(o=>o.ticker&&(o.st?.rank<=15||isRising(o)||o.rd?.rank<=10));
+all.forEach(o=>{o.early=!inHead.has(o.ticker);o.heat=heat(o)});
+const picks=all.sort((a,b)=>(b.early-a.early)||(b.heat-a.heat)).slice(0,12);
+const DET=B?.detail||{};
+const pct=(a,b)=>a!=null&&b?(a/b-1)*100:null;
+const ago=(c,n)=>c&&c.length>n?c[c.length-1-n][1]:null;
+const spark=c=>{if(!c||c.length<5)return null;const v=c.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;
+ const pts=v.map((y,i)=>`${(i/(v.length-1)*300).toFixed(1)},${(66-(y-lo)/sp*60).toFixed(1)}`).join(' ');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 70');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('class','spark');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',`Price over the last ${Math.round(c.length/21)} months, from ${usd(v[0])} to ${usd(v[v.length-1])}`);
+ svg.innerHTML=`<polygon class="area" points="0,70 ${pts} 300,70"></polygon><polyline points="${pts}"></polyline>`;
+ return el('div',{},svg,el('div',{class:'sparkkey'},el('span',{text:day(c[0][0])}),el('span',{text:`Low ${usd(lo)} · High ${usd(hi)}`}),el('span',{text:day(c[c.length-1][0])})))};
+const pxLine=o=>{const q=DET[o.ticker]?.quote;if(!q?.price)return null;const ch=pct(q.price,q.prev);
+ return el('div',{class:'pxline'},`${usd(q.price)} `,ch==null?null:el('span',{class:M.dirClass(ch),text:`${ch>=0?'▲':'▼'} ${M.signed(ch,1,'%')} today`}))};
+const priceSec=(o,sec,fact)=>{const d=DET[o.ticker],q=d?.quote,rt=d?.ratings;
+ if(!q&&!rt)return sec('Price and ratings',el('p',{class:'note',text:'Price and analyst ratings for this stock arrive with the next data refresh.'}));
+ const kids=[];
+ if(q){const d1=pct(q.price,q.prev),m1=pct(q.price,ago(q.closes,21)),m6=pct(q.price,q.closes?.[0]?.[1]);
+  kids.push(el('div',{class:'facts'},fact('Price',usd(q.price)),fact('Today',d1==null?'n/a':M.signed(d1,1,'%'),d1==null?'':M.dirClass(d1)),fact('Past month',m1==null?'n/a':M.signed(m1,0,'%'),m1==null?'':M.dirClass(m1))));
+  const sp=spark(q.closes);if(sp)kids.push(el('div',{style:'margin-top:12px'},sp));
+  if(q.lo52&&q.hi52&&q.hi52>q.lo52){const at=Math.max(0,Math.min(100,(q.price-q.lo52)/(q.hi52-q.lo52)*100));
+   kids.push(el('div',{style:'margin-top:10px'},el('div',{class:'small',text:`52-week range: ${usd(q.lo52)} to ${usd(q.hi52)}. Now ${Math.round(at)}% of the way up.`}),el('div',{class:'wk',role:'img','aria-label':`Price sits ${Math.round(at)}% of the way between its 52-week low and high`},el('i',{style:`left:${at.toFixed(1)}%`}))))}
+  kids.push(el('p',{class:'small',style:'margin-top:6px',text:`Price as of ${when(q.asOf)}${q.exchange?' on '+q.exchange:''}, from Yahoo Finance. Delayed; not for trading.`}))}
+ if(rt?.avg){const up=q?.price?pct(rt.avg,q.price):null;
+  kids.push(el('h4',{style:'margin:16px 0 8px;font-size:15px',text:'What analysts say'}),
+   el('div',{class:'facts'},fact('Consensus',rt.consensus||'n/a'),fact('Average target',tgt(rt.avg)),fact('Implied move',up==null?'n/a':M.signed(up,0,'%'),up==null?'':M.dirClass(up))));
+  if(MIX.some(([k])=>rt[k]))kids.push(el('div',{style:'margin-top:12px'},mix(rt,true)));
+  if(q?.price&&rt.low&&rt.high)kids.push(el('div',{style:'margin-top:10px'},range({price:q.price,priceDate:(q.asOf||'').slice(0,10),street:{avg:rt.avg,low:rt.low,high:rt.high}})));
+  kids.push(el('p',{class:'small',style:'margin-top:8px'},`${rt.analysts} analysts polled by S&P Global${rt.mixMonth?' (rating mix for '+rt.mixMonth+')':''}, checked ${when(rt.asOf)}. `,M.safeUrl(rt.source)?el('a',{href:rt.source,target:'_blank',rel:'noopener',text:'See the full forecast'}):null))}
+ else if(rt)kids.push(el('p',{class:'note',style:'margin-top:12px',text:'No Wall Street analysts publish ratings on this stock yet. That is common for small or newly listed companies, and it means there is less independent research behind the chatter.'}));
+ return sec('Price and ratings',...kids)};
+const openBuzz=(o,btn)=>{opener=btn||null;const r=o.rd,t=o.st,g=growth(r);
+ const sec=(h,...k)=>el('section',{},el('h3',{text:h}),...k);
+ const fact=(l,v,c)=>el('div',{class:'fact'},el('small',{text:l}),el('b',{class:c||'',text:v}));
+ const hs=inHead.get(o.ticker);
+ pane.replaceChildren(
+  el('div',{class:'ph'},el('div',{},el('p',{class:'eyebrow',text:o.early?'Before the headlines':'In the headlines and online'}),el('h2',{id:'paneH',text:`${o.name} (${o.ticker})`})),el('button',{class:'ghost',type:'button',text:'Close',onclick:()=>pane.close()})),
+  el('div',{class:'pb'},
+   sec('What the crowd is saying',el('p',{text:blurb(o)}),t?.summaryAt?el('p',{class:'small',style:'margin-top:6px',text:`StockTwits summary of its message stream, ${when(t.summaryAt)}. It reflects what traders are posting, not verified news.`}):null),
+   priceSec(o,sec,fact),
+   sec('The buzz in numbers',el('div',{class:'facts'},
+     fact('Reddit mentions, 24h',r?String(r.mentions):'n/a'),
+     fact('Day before',r?String(r.mentions24??'n/a'):'n/a'),
+     fact('Change',r&&r.mentions24?(g>=3?Math.round(g)+'× as many':M.signed((g-1)*100,0,'%')):r?'New today':'n/a',r&&g>=1?'up':r?'down':''),
+     fact('StockTwits trend',t?'#'+t.rank:'Not trending'),
+     fact('StockTwits watchers',t?.watchers?Number(t.watchers).toLocaleString('en-US'):'n/a'),
+     fact('Market value',capTxt(t?.mcap)))),
+   sec('Before you repeat it',el('div',{class:'warn'},el('ul',{},cautions(o).map(x=>el('li',{text:x}))))),
+   sec('If a client asks',el('p',{class:'say',text:clientSay(o)})),
+   hs?el('div',{},el('button',{class:'btn',type:'button',text:'See its analyst ratings',onclick:()=>open(hs,btn)})):null,
+   el('div',{class:'src'},el('p',{style:'margin-bottom:4px',text:'Check it yourself'}),
+    [['StockTwits stream',`https://stocktwits.com/symbol/${encodeURIComponent(o.ticker)}`],['Reddit mentions (ApeWisdom)',`https://apewisdom.io/stocks/${encodeURIComponent(o.ticker)}/`],['Analyst ratings',`https://stockanalysis.com/stocks/${encodeURIComponent(o.ticker.toLowerCase())}/forecast/`],['Latest news',`https://finance.yahoo.com/quote/${encodeURIComponent(o.ticker)}/news/`]].map(([x,u])=>el('a',{href:u,target:'_blank',rel:'noopener',text:x})),
+    el('p',{style:'margin-top:8px',text:'Social chatter is a heads-up about what people are talking about, not a rating or a recommendation. Counts are snapshots and change through the day.'}))));
+ pane.scrollTop=0;if(!pane.open)pane.showModal();history.replaceState(null,'','#buzz-'+o.ticker)};
+const tagsOf=o=>{const tg=[];if(o.early)tg.push('Not in the headlines yet');if(isRising(o))tg.push('Rising fast');if(o.st)tg.push('StockTwits');if(o.rd)tg.push('Reddit');if(isSmall(o))tg.push('Small cap');return tg};
+const bcard=o=>{const r=o.rd,t=o.st,tg=tagsOf(o);
+ const sect=sectorName(t?.sector);
+ return el('article',{class:'hs','data-tags':tg.join('|'),id:'buzz-card-'+o.ticker},
+  el('div',{class:'top'},el('div',{},el('button',{class:'tk',type:'button',text:o.ticker,'aria-label':`${o.ticker}, ${o.name}: price, ratings and chatter`,onclick:e=>openBuzz(o,e.currentTarget)}),el('div',{class:'nm',text:o.name}),pxLine(o)),el('span',{class:'cons '+(o.early?'early':'inhl'),text:o.early?'Early chatter':'In the headlines'})),
+  el('p',{class:'hl',text:firstSentence(blurb(o))}),
+  el('div',{class:'bz'},
+   el('div',{},'Reddit, 24h',el('b',{text:r?`${r.mentions} mentions`:'Quiet'}),r?el('span',{class:r.mentions>r.mentions24?'up':'',text:r.mentions24?`${r.mentions>=r.mentions24?'▲':'▼'} from ${r.mentions24}`:'▲ new today'}):null),
+   el('div',{},'StockTwits',el('b',{text:t?`#${t.rank} trending`:'Not trending'}),t?.watchers?el('span',{text:`${Number(t.watchers).toLocaleString('en-US')} watching`}):null)),
+  el('div',{class:'tags'},tg.filter(x=>!/StockTwits|Reddit/.test(x)).concat(sect&&sect!=='0'?[sect]:[]).map(x=>el('span',{class:'tag',text:x}))),
+  el('button',{class:'btn open',type:'button',text:'Price, ratings & chatter',onclick:e=>openBuzz(o,e.currentTarget)}))};
+if(picks.length){
+ const bgrid=el('div',{class:'hsgrid'});picks.forEach(o=>bgrid.append(bcard(o)));
+ const btags=['All','Not in the headlines yet','Rising fast','StockTwits','Reddit','Small cap'].filter(t=>t==='All'||picks.some(o=>tagsOf(o).includes(t)));
+ const bfilt=el('div',{class:'filters',role:'group','aria-label':'Filter the chatter list'},btags.map(t=>el('button',{class:'pill',type:'button','aria-pressed':String(t==='All'),text:t,onclick:e=>{
+  [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));
+  [...bgrid.children].forEach(c=>c.hidden=t!=='All'&&!c.dataset.tags.split('|').includes(t))}})));
+ const tkb=o=>el('button',{class:'tkb',type:'button',text:o.ticker,'aria-label':`${o.name}: what the crowd says`,onclick:e=>openBuzz(o,e.currentTarget)});
+ const redTop=[...bz.values()].filter(o=>o.rd).sort((a,b)=>b.rd.mentions-a.rd.mentions).slice(0,10);
+ const stTop=[...bz.values()].filter(o=>o.st).sort((a,b)=>a.st.rank-b.st.rank).slice(0,10);
+ const boards=el('div',{class:'boards'},
+  redTop.length?el('div',{class:'panel'},el('h3',{text:'Most mentioned on Reddit'}),el('p',{class:'small',text:`r/wallstreetbets, r/stocks, r/investing and more, last 24 hours. ${B.reddit?.asOf?'Counted '+when(B.reddit.asOf)+'.':''}`}),
+   el('table',{class:'board'},el('thead',{},el('tr',{},['Stock','Mentions','Day before'].map((h,i)=>el('th',{class:i?'n':'',text:h})))),
+    el('tbody',{},redTop.map(o=>el('tr',{},el('td',{},tkb(o),el('div',{class:'nm',text:o.name})),el('td',{class:'n',text:String(o.rd.mentions)}),el('td',{class:'n '+(o.rd.mentions>o.rd.mentions24?'up':'down'),text:`${o.rd.mentions24} ${o.rd.mentions>o.rd.mentions24?'▲':'▼'}`})))))):null,
+  stTop.length?el('div',{class:'panel'},el('h3',{text:'Trending on StockTwits'}),el('p',{class:'small',text:`Ranked by how fast message volume is picking up. ${B.stocktwits?.asOf?'Checked '+when(B.stocktwits.asOf)+'.':''}`}),
+   el('table',{class:'board'},el('thead',{},el('tr',{},['Rank','Stock','Market value'].map((h,i)=>el('th',{class:i===2?'n':'',text:h})))),
+    el('tbody',{},stTop.map(o=>el('tr',{},el('td',{text:'#'+o.st.rank}),el('td',{},tkb(o),el('div',{class:'nm',text:o.name})),el('td',{class:'n',text:capTxt(o.st.mcap)})))))):null);
+ const stale=[B.reddit?.asOf,B.stocktwits?.asOf].filter(Boolean).every(a=>Date.now()-new Date(a)>3*864e5);
+ W.append(M.section('buzz','Before the headlines','The stocks the crowd is talking about',
+  'Names getting chatter on Reddit and StockTwits right now. Online buzz often shows up before the news does, so this is an early heads-up on what clients may ask about next, not a list of buys.',
+  stale?el('p',{class:'notice',style:'margin-bottom:12px',text:'This chatter snapshot is more than three days old.'}):null,
+  bfilt,bgrid,boards,
+  el('p',{class:'small',style:'margin-top:12px'},'Tap a ticker for its price, analyst ratings and what the crowd is saying. Reddit counts from ',el('a',{href:'https://apewisdom.io/',target:'_blank',rel:'noopener',text:'ApeWisdom'}),'; trending list and crowd summaries from ',el('a',{href:'https://stocktwits.com/sentiment/trending',target:'_blank',rel:'noopener',text:'StockTwits'}),'; prices from Yahoo Finance; analyst ratings from stockanalysis.com (S&P Global). Refreshed automatically every 15 minutes on market days. Tickers that are also common words (like IT or ALL) are left out of the Reddit counts.')));
+}
+
+/* ---------- IPO watch ---------- */
+if(D.upcoming?.length)W.append(M.section('ipos','IPO watch','Coming to market next','Expected listings people are already asking about. Timing and valuations are reports, not confirmed deals.',
+ el('div',{class:'hsgrid'},D.upcoming.map(u=>el('article',{class:'panel ipo'},el('span',{class:'when',text:u.when}),el('h3',{text:u.name}),el('p',{class:'note',text:u.detail}),M.safeUrl(u.source)?el('a',{class:'small',href:u.source,target:'_blank',rel:'noopener',text:'Source'}):null)))));
+
+/* ---------- ratings guide ---------- */
+const G=[['Strong Buy / Buy','The analyst expects the stock to beat the market or its sector over about 12 months. Firms call this Buy, Outperform or Overweight.'],
+ ['Hold','Expected to roughly match the market. Also called Neutral, Market Perform or Equal Weight. A downgrade to Hold is often as telling as a Sell.'],
+ ['Sell','Expected to lag the market (Underperform, Underweight). Rare: usually under 5% of ratings, so any Sell stands out.'],
+ ['Price target','Where the analyst thinks the stock trades in 12 months. Watch the direction of changes: a Buy with a falling target is a weaker vote than it looks.'],
+ ['Consensus','The mix of all covering analysts. A wide gap between the lowest and highest targets means the Street disagrees about what the business is worth.'],
+ ['Underwriter coverage','After an IPO, the banks that sold the shares start coverage once the quiet period ends. Those first ratings are almost always bullish.']];
+W.append(M.section('ratings','How to read ratings','What the labels mean','Plain-English definitions for explaining a rating to a client.',el('div',{class:'guide'},G.map(([t,p])=>el('div',{class:'panel'},el('h3',{text:t}),el('p',{text:p}))))));
+
+M.footer([D.note,`List updated ${M.fmtDay(D.asOf)}.`]);
+app.setAttribute('aria-busy','false');
+const h=location.hash.slice(1).toUpperCase();const deep=D.stocks.find(s=>s.ticker===h);if(deep)open(deep,$('card-'+deep.ticker)?.querySelector('button'));
+else if(h.startsWith('BUZZ-')){const o=bz.get(h.slice(5));if(o)openBuzz(o,$('buzz-card-'+o.ticker)?.querySelector('button'))}
+})();
+</script>
+</body>
+</html>

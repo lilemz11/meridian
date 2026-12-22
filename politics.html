@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Politics</title>
+<meta name="description" content="Government actions and what they mean for businesses: official sources, policy stories, exposure by industry and a personal bill tracker.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style></style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('politics');
+await M.load();
+const app=$('app'),AC='#8b7bff';
+
+const DESKS=[
+ ['Legislation','Track introduced bills, amendments, sponsors, cosponsors and where a bill stands.',[['Congress.gov','https://www.congress.gov/'],['House committees','https://www.house.gov/committees'],['Senate committees','https://www.senate.gov/committees/']]],
+ ['Executive actions & regulation','Tell an announcement from a proposed rule, a final rule and its effective date.',[['Federal Register','https://www.federalregister.gov/'],['White House actions','https://www.whitehouse.gov/presidential-actions/'],['Regulations.gov','https://www.regulations.gov/']]],
+ ['Trade, tariffs & industrial policy','Follow changes to import costs, export controls and incentives for domestic manufacturing.',[['USTR','https://ustr.gov/'],['Commerce Department','https://www.commerce.gov/'],['Bureau of Industry and Security','https://www.bis.gov/']]],
+ ['Tax, spending & budget','Proposed tax changes, appropriations, official cost estimates and how they are carried out.',[['Congressional Budget Office','https://www.cbo.gov/'],['Joint Committee on Taxation','https://www.jct.gov/'],['Treasury','https://home.treasury.gov/']]],
+ ['Lobbying & advocacy','Disclosed lobbying clients, issues and filings. Spending alone does not prove influence or outcomes.',[['Senate lobbying disclosure','https://lda.senate.gov/'],['OpenSecrets','https://www.opensecrets.org/']]],
+ ['Government contracts','Federal awards, who received them, and open procurement opportunities.',[['USAspending','https://www.usaspending.gov/'],['SAM.gov','https://sam.gov/']]]];
+const brief=(M.brief?.stories||[]).filter(s=>s.dept==='policy');
+
+/* hero */
+const hero=M.heroMarkup({eyebrow:'Policy & business intelligence',title:'Separate what was proposed from what is law',
+ lede:'A headline about Washington is only useful once you know three things: what actually changed, whether it is binding yet, and which businesses feel it. Start from the official source every time.',
+ chips:[M.chip(brief.length?`${brief.length} policy stories today`:'Official sources first',AC),M.chip('Proposal ≠ law ≠ effective')],cta:['#method','How to read a policy headline ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:AC,motif:'capitol',nodes:DESKS.map(d=>({key:d[0],label:d[0].split(/[ ,&]/)[0],d:0})),mood:.5});
+const trade=M.S('BOPGSTB');
+if(trade)art.ribbon({label:'US trade balance',series:trade,obs:M.win(trade)},null,'where tariff policy shows up');
+
+const W=el('div',{class:'wrap'});app.append(W);
+
+/* method */
+const steps=[['What changed?','Find the actual bill, rule or official announcement, not a summary of it.'],['Is it binding?','Check its status, effective date and how it will be carried out.'],['Who is exposed?','Trace possible effects on revenue, costs, demand and compliance, both good and bad.']];
+W.append(M.section('method','Start here','Read any policy headline in three steps','Keep proposals, enacted law and speculation about motives apart.',
+ el('div',{class:'steps'},steps.map(([h,p],i)=>el('div',{class:'step'},el('span',{class:'n',text:i+1}),el('h3',{text:h}),el('p',{text:p}))))));
+
+/* stories */
+if(brief.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In today’s brief','Policy stories worth knowing','Tap a story for why it matters to your clients.',box));M.storyCards(box,brief)}
+
+/* data */
+const ids=['BOPGSTB','DTWEXBGS','CPIAUCSL','DGS10'].filter(M.S);
+if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('data','Policy in the numbers','Where Washington shows up in the data','Trade policy moves the trade balance and the dollar; tariffs reach households through the prices of goods; deficits and debt show up in long-term rates.',g));M.chartCards(g,ids)}
+
+/* news desk */
+const TOPICS=[['Congress & business legislation','Congress bills business legislation'],['Federal regulation','Federal regulation business'],['Tariffs & trade','US tariffs trade policy'],['Budget & tax bills','Federal budget tax legislation'],['AI & chip export controls','AI semiconductor export controls'],['Energy & permitting','Energy infrastructure permitting'],['Healthcare reimbursement','Healthcare reimbursement policy'],['Defense spending','Defense procurement spending']];
+const news=el('div',{class:'cards'});
+M.infoCards(news,TOPICS.map(([t,q])=>({tag:'Last 7 days',title:t,motif:'policy',color:AC,links:[['Open recent reporting','https://news.google.com/search?q='+encodeURIComponent(q+' when:7d')]]})),{art:false});
+W.append(M.section('news','Policy news desk','Current reporting by topic','Live search links that open Google News. Headlines are not checked by MERIDIAN.',news));
+
+/* primary sources */
+const src=el('div',{class:'cards'});
+M.infoCards(src,DESKS.map(([t,p,l])=>({tag:'Primary sources',title:t,text:p,links:l,motif:'policy',color:AC})));
+W.append(M.section('sources','Research desks','Go to the official source','Each desk links to where the binding text lives.',src));
+
+/* exposure */
+const EXP=[['Energy & utilities','Permitting, generation, grid investment, environmental rules','https://www.energy.gov/','#fbbf24'],['Technology & AI','Export controls, privacy, competition, chip incentives','https://www.bis.gov/','#38bdf8'],['Financial services','Capital rules, securities regulation, retirement and tax policy','https://www.sec.gov/','#60a5fa'],['Healthcare','Reimbursement, drug pricing, approvals and insurance','https://www.cms.gov/','#f472b6'],['Defense & aerospace','Appropriations, procurement and export policy','https://www.defense.gov/','#a78bfa'],['Construction & infrastructure','Federal procurement, tariffs, construction and transportation','https://www.transportation.gov/','#f5a35b'],['Consumer & retail','Tariffs, labor costs, consumer protection and taxes','https://www.ftc.gov/','#2dd4bf'],['Agriculture','Farm policy, subsidies, trade and commodity programs','https://www.usda.gov/','#84cc16']];
+const ex=el('div',{class:'cards'});
+M.infoCards(ex,EXP.map(([t,p,u,c])=>({tag:'Exposure',title:t,text:p,color:c,motif:t.startsWith('Construction')?'trades':t.startsWith('Financial')?'markets':t.startsWith('Healthcare')?'benefits':'economy',links:[['Agency source',u]]})));
+W.append(M.section('exposure','Industry exposure map','Which industries policy tends to touch','Categories to research, not a current assessment of any policy’s effect.',ex));
+
+/* tracker */
+const STAT=['Introduced / proposed','Committee / comment period','Passed one chamber','Passed Congress','Signed / enacted','Final rule','In effect','Withdrawn / blocked'];
+const kind=s=>/enacted|Final|effect/.test(s)?'supportive':/Withdrawn/.test(s)?'caution':'neutral';
+const f={name:el('input',{id:'tName',required:true,placeholder:'e.g. H.R. 1234 or a proposed rule'}),status:el('select',{id:'tStatus'},STAT.map(s=>el('option',{text:s}))),ind:el('input',{id:'tInd',placeholder:'e.g. Construction'}),url:el('input',{id:'tUrl',type:'url',placeholder:'https://www.congress.gov/…'})};
+const log=el('div',{class:'log',role:'list'}),msg=el('p',{class:'note',role:'status'});
+const draw=()=>{const L=M.store.get('bills',[]);log.replaceChildren(...L.map((b,i)=>el('div',{class:'logrow',role:'listitem'},el('div',{},el('strong',{text:b.name}),el('small',{text:' · '+(b.ind||'All industries')+' · added '+b.added})),el('span',{class:'sig '+kind(b.status),text:b.status}),M.safeUrl(b.url)?M.ext('Official source',b.url):el('small',{text:'No source link'}),el('button',{class:'btn small',type:'button','aria-label':'Remove '+b.name,text:'Remove',onclick:()=>{const L=M.store.get('bills',[]);L.splice(i,1);M.store.set('bills',L);draw()}}))));if(!L.length)log.append(el('p',{class:'note',text:'Nothing tracked yet. Entries stay in this browser only.'}))};
+const form=el('form',{class:'form',onsubmit:e=>{e.preventDefault();const name=f.name.value.trim();if(!name)return;const url=f.url.value.trim();if(url&&!M.safeUrl(url)){msg.textContent='Use a full https:// link to the official source.';return}const L=M.store.get('bills',[]);L.unshift({name,status:f.status.value,ind:f.ind.value.trim(),url,added:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});M.store.set('bills',L.slice(0,50));form.reset();msg.textContent='Added '+name+'.';draw()}},
+ el('label',{class:'wide'},'Bill or action',f.name),el('label',{},'Status',f.status),el('label',{},'Industry',f.ind),el('label',{class:'wide'},'Official source link',f.url),el('button',{class:'btn',type:'submit',text:'Add'}));
+W.append(M.section('tracker','Your research log','Bill and policy tracker','Log a verified public proposal or action. Saved in this browser, nothing is sent anywhere.',el('div',{class:'panel'},form,msg,log)));draw();
+
+/* releases */
+const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the SEC and the Federal Reserve','Collected automatically from official feeds.',rel));
+if(!M.releases(rel,{sources:['SEC','Federal Reserve'],limit:8}))rel.closest('section').hidden=true;
+
+W.append(M.studyPanel([['Fiscal policy','https://www.khanacademy.org/economics-finance-domain/macroeconomics'],['International trade','https://www.khanacademy.org/economics-finance-domain/macroeconomics'],['Federal budget','https://www.khanacademy.org/economics-finance-domain/macroeconomics']],'politics'));
+M.footer(['Policy summaries are research starting points. Confirm status and effective dates with the official source.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

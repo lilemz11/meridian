@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-22",
+  "updated": "6:14 AM ET",
+  "mood": "A calm holiday week, with interest rates back in focus",
+  "plain": [
+    {
+      "q": "How did the market do yesterday?",
+      "a": "Stocks rose for a fourth day in a row on Monday. The S&P 500 gained about 0.7% to 7,349, and the Dow and the Nasdaq each rose about 0.5%. This morning looks quieter: before the open, Dow futures were slightly higher while technology-heavy Nasdaq futures were down about 1%."
+    },
+    {
+      "q": "Why are interest rates in the news again?",
+      "a": "The 10-year Treasury yield closed at about 5.01% on Monday, back above 5% for the first time since early this month. Investors expect the Fed may keep raising rates because inflation is still above its goal. Higher yields mean better income on new bonds and cash, but they also lower the price of bonds people already own and keep borrowing costly."
+    },
+    {
+      "q": "Are mortgage rates coming down?",
+      "a": "A little, but they are still high. Freddie Mac's latest weekly average for a 30-year fixed loan was 7.15% on December 17, down from 7.23% the week before but above 6.21% a year ago. If you are thinking about buying or refinancing, the best test is whether the payment fits your budget today."
+    },
+    {
+      "q": "What happened to gold and oil?",
+      "a": "They moved in opposite directions. Gold fell about 1% on Monday to around $3,636 an ounce and touched its lowest level in nearly three weeks overnight. U.S. oil rose about 1% to near $82 a barrel because of worries about shipping in the Middle East."
+    },
+    {
+      "q": "What is coming up this week?",
+      "a": "A consumer confidence report is due at 10 a.m. Eastern today, and November's PCE inflation report and a final look at third-quarter growth come out Wednesday. The stock market closes early, at 1 p.m. Eastern, on Thursday and is closed Friday for Christmas. If you need money moved before the holiday or year end, it is best to ask now."
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Stocks rise a fourth day, then tech futures slip",
+      "source": "TipRanks",
+      "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access",
+      "what": "The S&P 500 gained 0.7% on Monday, with the Dow and Nasdaq up 0.5% each. Early this morning Nasdaq-100 futures were down about 1% as chip companies fell, while Dow futures were little changed.",
+      "ask": "“Should I take some money off the table while the market is up?”",
+      "say": "“That’s a fair question, and the answer starts with your plan rather than the last four days. Let’s look at whether your mix has drifted from where we set it, and whether you need any of this money soon. If either is true, we can talk about rebalancing.”",
+      "avoid": "Suggesting that now is a good or bad time to get in or out of the market."
+    },
+    {
+      "title": "10-year Treasury yield climbs back above 5%",
+      "source": "Quartz",
+      "url": "https://qz.com/how-the-10-year-treasury-yield-rose-from-4-15-to-back-above-5",
+      "what": "The 10-year yield, which influences mortgages and many other loans, began the year near 4.15% and is now just above 5%. Higher energy prices, inflation and expectations for more Fed increases have pushed it up.",
+      "ask": "“My bond fund is down. Aren’t bonds supposed to be safe?”",
+      "say": "“It’s frustrating to see that. When rates rise, the bonds a fund already owns lose some value, but the fund can also reinvest at higher rates over time. Let’s look at what this money is for and when you need it, and make sure the bonds you own match that timing.”",
+      "avoid": "Saying that bonds can’t lose money, or that rates have peaked."
+    },
+    {
+      "title": "Congress sends AI chip export limits to the president",
+      "source": "Quartz",
+      "url": "https://qz.com/house-passes-ai-chip-export-controls-trump-122126",
+      "what": "The House voted 331-0 on Monday to tighten controls on exports of advanced AI chips, one day after the Senate passed the bill. It now goes to President Trump, and chip stocks were lower before the open.",
+      "ask": "“Will this new law hurt my technology holdings?”",
+      "say": "“It could affect some companies more than others, and it’s too early to know how much. What we can do is check how much of your money depends on a handful of technology names, including the ones inside your funds. That’s useful to know in any market.”",
+      "avoid": "Naming a chip stock to buy or sell, or speaking as if the bill is already signed."
+    },
+    {
+      "title": "SpaceX shares begin arriving in children’s Trump Accounts",
+      "source": "Kiplinger",
+      "url": "https://www.kiplinger.com/taxes/free-spacex-shares-for-trump-accounts",
+      "what": "Donated shares, generally up to two per child, began appearing Monday in accounts that parents have claimed. They generally can’t be sold for five years or until the end of the year the child turns 17, whichever comes first.",
+      "ask": "“Do my kids or grandkids get these shares, and what should we do?”",
+      "say": "“It depends on whether a parent has claimed and activated the child’s account, so the first step is to check at TrumpAccounts.gov or in the official app. The shares are a gift with rules about selling and taxes. I’m happy to talk about how this fits with the other ways you’re saving for the children.”",
+      "avoid": "Giving an opinion on the stock, or promising that a particular child will qualify."
+    },
+    {
+      "title": "Gold touches its lowest level in almost three weeks",
+      "source": "Business Recorder",
+      "url": "https://www.brecorder.com/news/40454767/gold-hits-near-three-week-low-as-us-rate-hike-bets-weigh",
+      "what": "Gold slipped to about $3,603 an ounce overnight and is down more than 16% this year. Higher interest rates and a strong dollar have made it less attractive, because gold pays no interest.",
+      "ask": "“I thought gold was a safe place. Why is it falling?”",
+      "say": "“Gold can hold up well in some difficult periods, but its price can swing a lot and it doesn’t pay income. That’s why we think about the role each holding plays rather than calling any one thing safe. Let’s review what you wanted gold to do for you.”",
+      "avoid": "Calling gold a guaranteed inflation hedge, or guessing where its price goes next."
+    },
+    {
+      "title": "Consumer confidence today, key inflation report tomorrow",
+      "source": "Fox Business",
+      "url": "https://www.foxbusiness.com/economy/week-ahead-new-inflation-data-gdp-reading-possible-santa-claus-rally",
+      "what": "The Conference Board’s December confidence index is due today, after a reading of 103.3 in November. On Wednesday, PCE inflation is forecast to ease to 3.7% from 3.8%, and third-quarter growth was last reported at 4.3%.",
+      "ask": "“If the economy is growing, why does everything still feel so expensive?”",
+      "say": "“Both can be true. The economy can grow while prices keep rising, and slower inflation means prices are going up less quickly, not coming back down. Let’s look at your actual spending and make sure your plan keeps up with it.”",
+      "avoid": "Dismissing how a client feels about prices, or predicting what the reports will show."
+    }
+  ],
+  "whatsnew": [
+    {
+      "area": "Retirement",
+      "title": "Congress passes SECURE 2.0 corrections",
+      "detail": "The Senate passed H.R. 11373 on December 16, two days after the House. It fixes drafting errors in the 2022 retirement law, including language on RMD ages and Roth catch-up contributions, and adds taxpayer protections at the IRS. As of December 21 it was awaiting the president’s signature, so check its status before discussing it as law.",
+      "effective": "Awaiting signature; most retirement fixes would date back to the 2022 law",
+      "source": "Thomson Reuters",
+      "url": "https://tax.thomsonreuters.com/news/retirement-reforms-clear-congress-in-year-end-package/"
+    },
+    {
+      "area": "Children’s savings",
+      "title": "IRS reopens comments on Trump Account rules",
+      "detail": "The proposed rules cover how accounts are opened, automatic enrollment by the Treasury, and gifts of stock. They are not final, so details may change. Expect questions from parents and grandparents now that donated shares are arriving.",
+      "effective": "Reopened December 18, 2026; comments due January 19, 2027",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts"
+    },
+    {
+      "area": "Compliance",
+      "title": "FINRA’s 2027 oversight report flags annuities and senior clients",
+      "detail": "New findings include swapping one annuity living-benefit rider for another without weighing the client’s costs, age and time horizon, and taking a position of trust for an older client without the firm’s approval. The report also covers the use of AI tools. Ask compliance how your firm handles each one.",
+      "effective": "Released December 7, 2026",
+      "source": "WilmerHale",
+      "url": "https://www.wilmerhale.com/en/insights/client-alerts/20261218-finras-2027-annual-regulatory-oversight-report-key-updates-on-ai-extended-hours-trading-and-thirdparty-risk"
+    },
+    {
+      "area": "Retirement",
+      "title": "RMDs for 2026 are due by December 31",
+      "detail": "Required minimum distributions must be taken by year end. Clients who turned 73 this year can delay their first one to April 1, but then take two in 2027. A missed RMD carries a 25% penalty, reduced to 10% if corrected within two years. Giving directly from an IRA to charity can count toward the RMD.",
+      "effective": "December 31, 2026",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/articles/new-years-rmd-checklist-avoid-costly-mistakes-dec-31-2026"
+    },
+    {
+      "area": "Retirement",
+      "title": "2027 401(k) limit rises to $25,500",
+      "detail": "Catch-up for 50 and older rises to $8,500, and the ages 60–63 catch-up is $11,750. The IRA limit stays $7,500, with a $1,100 catch-up. Roth IRA phase-outs rise to $158,000–$173,000 (single) and $250,000–$260,000 (joint). New for planning: workers age 50 and older whose 2026 wages from that employer topped $155,000 must make 401(k) catch-up contributions as Roth in 2027.",
+      "effective": "January 1, 2027",
+      "source": "IRS",
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+    },
+    {
+      "area": "Social Security",
+      "title": "3.6% cost-of-living raise for 2027",
+      "detail": "The largest increase in five years. The taxable wage maximum rises to $192,300, and the earnings test limit before full retirement age is $25,560.",
+      "effective": "January 2027 payments",
+      "source": "SSA",
+      "url": "https://www.ssa.gov/cola/factsheets/2027.html"
+    },
+    {
+      "area": "Medicare",
+      "title": "Part B premium rises to $209.40 a month",
+      "detail": "Up from $202.90 in 2026. The Part A hospital deductible rises to $1,776. Clients will see the premium taken out of their Social Security check, which eats part of the COLA.",
+      "effective": "January 2027",
+      "source": "Milliman summary of CMS",
+      "url": "https://www.milliman.com/en/insight/2027-health-plan-limits-aca-medicare-premiums-deductibles"
+    },
+    {
+      "area": "Estate and gifts",
+      "title": "2027 estate exemption rises to $15.48 million",
+      "detail": "That is per person, or $30.96 million for a married couple. The annual gift exclusion rises to $20,000 per recipient, or $40,000 when a married couple splits gifts. Clients who plan to use this year’s annual exclusion should finish those gifts by December 31.",
+      "effective": "January 1, 2027",
+      "source": "Buchanan Ingersoll & Rooney",
+      "url": "https://www.bipc.com/irs-publishes-increases-to-exemptions-and-exclusions-for-2027"
+    }
+  ],
+  "training": {
+    "focus": "Explaining why bond prices fall when interest rates rise",
+    "term": {
+      "t": "Duration",
+      "b": "Duration estimates how sensitive a bond or bond fund is to interest rates. As a rule of thumb, a fund with a duration of 5 would lose about 5% of its price if rates rose by one percentage point, and gain about 5% if they fell by the same amount. Shorter duration usually means smaller price swings."
+    },
+    "drill": "In 60 seconds, explain to a retired client why the bond fund they already own can lose value while new bonds pay more. Do it without using the words duration, basis points or yield curve.",
+    "model": "“Imagine you own a bond that pays 4%, and new ones now pay 5%. Someone buying yours would want a discount, so its price drops. The bond still pays its interest, and if the issuer stays sound and you hold it to maturity, you get the full amount back. A fund doesn’t have one maturity date, but it can keep replacing older bonds with ones that pay more. What matters is that the money you need soon isn’t in something that can swing too much.”",
+    "roleplay": "A 68-year-old client calls: “I just read that rates are over 5%. Why don’t we sell my bond fund and put it all in CDs?” Practice: thank them for raising it, ask what the money is for and when they need it, explain the trade-offs (a CD offers a fixed rate and FDIC insurance up to the limits, but can carry early-withdrawal penalties and may renew at a lower rate), and offer to compare both options side by side before deciding anything.",
+    "read": {
+      "title": "Quartz: How the 10-year Treasury yield rose from 4.15% to back above 5%",
+      "url": "https://qz.com/how-the-10-year-treasury-yield-rose-from-4-15-to-back-above-5"
+    }
+  }
+}

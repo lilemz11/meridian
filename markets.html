@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Markets &amp; Portfolio</title>
+<meta name="description" content="Markets, risk, rates and portfolio evidence for financial advisors, from official data.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style></style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217perf"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('markets');
+await M.load();
+const app=$('app');
+if(!M.markets){app.append(el('div',{class:'wrap block'},el('p',{class:'notice',text:'Market data could not load. Refresh in a moment; the Toolkit is still available.'})));return}
+const S=M.S,L=id=>M.latest(S(id));
+
+/* ---------- regime read: transparent rules ---------- */
+const{rules,tally,lean}=M.regime();
+
+/* ---------- hero ---------- */
+const sp=L('SP500'),vix=L('VIXCLS');
+const tiles=M.seriesTiles(['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DCOILWTICO','DTWEXBGS']);
+const title=lean==='cautious'?'The evidence leans cautious':lean==='supportive'?'The evidence leans supportive':'The evidence is mixed';
+const hero=M.heroMarkup({eyebrow:'Financial Advisor desk · Markets & Portfolio',title,lede:`${tally.caution} of ${rules.length} market signals flag caution, ${tally.supportive} are supportive. Every reading below shows its rule, so you can explain it to a client in one sentence.`,
+ chips:[sp&&M.chip(`S&P 500 ${sp.ch.t}`,sp.ch.d>0?'#4f9bff':sp.ch.d<0?'#f0645a':null),vix&&M.chip(`VIX ${vix.v.toFixed(1)}`,vix.v<16?'#4f9bff':vix.v<22?'#f5c76b':'#f0645a'),M.chip(`${tally.supportive} supportive · ${tally.neutral} neutral · ${tally.caution} caution`)],cta:['#regime','See the evidence ↓']});
+app.append(hero);
+const art=M.hero(hero,{accent:'#38bdf8',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:t.d})),mood:vix?Math.max(.2,Math.min(2,(vix.v-12)/12)):1,dir:sp?.ch.d||0});
+const showRib=key=>{const t=tiles.find(x=>x.key===key)||tiles[0];art.ribbon(t,key&&t.key===key?key:null,key?'':M.hint())};showRib(null);
+
+const W=el('div',{class:'wrap'});app.append(W);
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#pulse','Market pulse'],['#regime','Regime read'],['#curve','Yield curve'],['#risk','Risk radar'],['#rates','Rates & cash'],['#posture','Portfolio evidence'],['#sectors','Sectors'],['#tools','Advisor tools']].map(([h,t])=>el('a',{href:h,text:t}))));
+
+/* pulse */
+const tbox=el('div',{class:'tiles'});
+W.append(M.section('pulse','Market pulse','Where things closed','Official closes from FRED, '+M.fmtDay(sp?.date||M.todayNY,{weekday:'short',month:'short',day:'numeric'})+'. Click a tile for its chart.',tbox));
+M.tiles(tbox,tiles,{onActive:showRib});
+
+/* regime board */
+const icon=s=>{const g=M.sv('svg',{viewBox:'0 0 12 12','aria-hidden':'true'});g.append(s==='supportive'?M.sv('path',{d:'M2 6.5l2.5 2.5L10 3.5',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round'}):s==='neutral'?M.sv('path',{d:'M2.5 6h7',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round'}):M.sv('path',{d:'M6 1.5L11 10.5H1Z',fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linejoin':'round'}));return g};
+const LBL={supportive:'Supportive',neutral:'Neutral',caution:'Caution'};
+const board=el('div',{class:'board'},rules.map(r=>el('div',{class:'erow'},el('div',{class:'k'},r.label,el('small',{text:r.sub})),el('div',{class:'val num',text:r.value}),el('div',{},el('span',{class:'sig '+r.signal},icon(r.signal),LBL[r.signal])),el('div',{class:'rule',text:r.rule}))));
+const meter=el('div',{style:'display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:4px 0 16px','role':'img','aria-label':`${tally.supportive} supportive, ${tally.neutral} neutral, ${tally.caution} caution`},
+ [['supportive','#4f9bff'],['neutral','#f5c76b'],['caution','#f0645a']].filter(([k])=>tally[k]).map(([k,c])=>el('span',{style:`flex:${tally[k]};background:${c}`})));
+W.append(M.section('regime','Market regime read','What the evidence says today','Rule-based readings of public data. Not a forecast and not a recommendation.',meter,board));
+
+/* scenarios */
+const has=k=>rules.find(r=>r.key===k);
+const scen=[['Upside','#4f9bff','Improving earnings, broadening participation, easing inflation and stable credit.',['trend','inflation','credit','vix'],'supportive'],
+ ['Base','#f5c76b','Mixed growth and inflation, stable credit, earnings broadly meeting expectations.',['credit','conditions','claims'],'neutral'],
+ ['Downside','#f0645a','Widening credit spreads, weakening labor data, deteriorating earnings or renewed inflation.',['credit','claims','inflation','curve','drawdown'],'caution']];
+W.append(el('div',{class:'three',style:'margin-top:16px'},scen.map(([n,c,txt,keys,sig])=>{const hits=keys.map(has).filter(r=>r&&r.signal===sig);return el('div',{class:'panel',style:`border-top:3px solid ${c}`},el('h3',{text:n+' scenario'}),el('p',{class:'note',text:txt}),el('p',{style:'font-size:14px'},el('b',{text:`${hits.length} of ${keys.length}`}),' related signals point this way'+(hits.length?': '+hits.map(h=>h.label.toLowerCase()).join(', ')+'.':'.')))})),el('p',{class:'small',style:'margin-top:10px',text:'Conditional scenarios with no assigned probabilities.'}));
+
+/* yield curve */
+const mats=[['3m','DGS3MO',.25],['2y','DGS2',2],['10y','DGS10',10],['30y','DGS30',30]].filter(m=>S(m[1]));
+if(mats.length>=3){const at=(id,back)=>{const o=S(id).obs;return o[Math.max(0,o.length-1-back)]};
+ const now=mats.map(m=>[m[0],at(m[1],0)[1]]),then=mats.map(m=>[m[0],at(m[1],63)[1]]);
+ const box=el('div');const tbl=M.table(mats.map((m,i)=>[m[0],now[i][1].toFixed(2)+'%',then[i][1].toFixed(2)+'%']),['Maturity','Latest','About 3 months ago']);tbl.hidden=true;
+ const tb=el('button',{class:'ghost',type:'button',text:'Show table',onclick:()=>{tbl.hidden=!tbl.hidden;tb.textContent=tbl.hidden?'Show table':'Hide table'}});
+ const spread=now.at(-2)[1]-now[0][1];
+ W.append(M.section('curve','Yield curve','The Treasury curve, now and three months ago',el('div',{class:'legend'},el('span',{},el('i',{style:'--c:#f5c76b'}),'Latest'),el('span',{},el('i',{class:'dash',style:'--c:#8b93b5'}),'About 3 months ago')),
+  el('div',{class:'panel'},el('p',{class:'note',text:spread<0?`Inverted: 3-month bills pay ${Math.abs(spread).toFixed(2)} points more than 10-year notes. Cash out-yields bonds.`:`Normal slope: 10-year notes pay ${spread.toFixed(2)} points more than 3-month bills.`}),box,el('div',{style:'display:flex;justify-content:flex-end;margin-top:6px'},tb),tbl)));
+ M.lineChart(box,[{obs:now,label:'Latest',color:'#f5c76b'},{obs:then,label:'3 months ago',color:'#8b93b5',dash:true}],{fmt:v=>v.toFixed(2)+'%',height:220,xfmt:d=>d,xs:mats.map(m=>Math.sqrt(m[2]))});
+}
+
+/* risk radar */
+const risk=el('div',{class:'cgrid'});W.append(M.section('risk','Risk radar','Where stress shows up first','Credit, volatility, conditions and layoffs.',risk));
+M.chartCards(risk,['BAMLH0A0HYM2','BAMLC0A0CM','BAMLH0A3HYC','VIXCLS','NFCI','STLFSI4','T10Y3M','ICSA','DRTSCILM']);
+
+/* rates and cash */
+const rates=el('div',{class:'cgrid'});W.append(M.section('rates','Rates & cash','What bonds and cash pay','Treasury yields, the Fed, mortgages and money funds.',rates));
+M.chartCards(rates,['DGS2','DGS10','DGS30','DFII10','T10YIE','MORTGAGE30US','DFF','SOFR','DGS3MO','WRMFNS','RRPONTSYD','WALCL']);
+
+/* portfolio evidence */
+const r3=L('DGS3MO'),cpi=L('CPIAUCSL'),d10=L('DGS10'),dfi=L('DFII10'),hy=L('BAMLH0A0HYM2'),usd=S('DTWEXBGS');
+const usdCh=usd?(usd.obs.at(-1)[1]/usd.obs[Math.max(0,usd.obs.length-64)][1]-1)*100:null;
+const post=[
+ ['Equities','Trend, drawdown and volatility',[has('trend'),has('drawdown'),has('vix')].filter(Boolean).map(r=>`${r.label}: ${r.value} (${LBL[r.signal].toLowerCase()})`).join('. ')],
+ ['Fixed income','Yield, real yield and credit',[d10&&`10-year yield ${d10.v.toFixed(2)}%`,dfi&&`real yield ${dfi.v.toFixed(2)}%`,hy&&`high-yield spread ${hy.v.toFixed(2)}%`].filter(Boolean).join(', ')+'. Higher yields mean more income from new bonds; wider spreads mean more credit risk.'],
+ ['Cash','Short-term yield after inflation',r3&&cpi?`3-month Treasury ${r3.v.toFixed(2)}% vs CPI inflation ${cpi.v.toFixed(1)}%: cash earns about ${M.signed(r3.v-cpi.v,1,' points')} after inflation.`:'Data unavailable.'],
+ ['International','The dollar’s 3-month move',usdCh!=null?`The broad dollar is ${M.signed(usdCh,1,'%')} over about three months. A weaker dollar lifts returns on overseas holdings for US investors; a stronger one weighs on them.`:'Data unavailable.'],
+ ['Sector positioning','Last session’s sector moves',M.brief?.sectors?.length?`Best: ${M.brief.sectors[0].n} (${M.signed(+M.brief.sectors[0].v,2,'%')}). Worst: ${M.brief.sectors.at(-1).n} (${M.signed(+M.brief.sectors.at(-1).v,2,'%')}). Price moves are not fund flows.`:'See the Morning Brief for sector moves.'],
+ ['Risk budget','Concentration and drawdowns',has('drawdown')?`The S&P 500 is ${has('drawdown').value} from its 6-month high. Compare each client’s drawdown tolerance with this move before rebalancing conversations.`:'Data unavailable.']];
+W.append(M.section('posture','Portfolio evidence','What the data says for each sleeve','Observations to frame a review. This page does not produce an allocation.',el('div',{class:'cards'},post.map(([h,sub,txt],i)=>el('article',{class:'card'},el('div',{class:'body'},el('p',{class:'tag',text:sub}),el('h3',{text:h}),el('p',{text:txt})))))));
+
+/* sectors and rotation baskets */
+const secBox=el('div',{class:'bars'});const secs=(M.brief?.sectors||[]).map(x=>({n:x.n,v:+x.v})).filter(x=>isFinite(x.v)).sort((a,b)=>b.v-a.v),smax=Math.max(.01,...secs.map(x=>Math.abs(x.v)));
+secs.forEach(x=>secBox.append(el('div',{class:'brow',tabindex:'0',title:`${x.n}: ${M.signed(x.v)}%`},el('span',{text:x.n}),el('span',{class:'track'},el('span',{class:'fill '+(x.v<0?'neg':'pos'),style:`width:${Math.max(.6,Math.abs(x.v)/smax*50)}%`})),el('b',{class:'num',text:M.signed(x.v,2,'%')}))));
+const pairs=[['Value retail','WMT,COST,DG,TJX','Luxury retail','LVMUY,HESAY,PPRUY,CFRUY'],['Food at home','KR,CPB,GIS','Dining out','MCD,CMG,DRI'],['Value footwear','SHOO,CROX','Premium footwear','DECK,ONON,NKE'],['Defensive staples','PG,CL,KO','Discretionary goods','AMZN,BBY,HD'],['Defensive utilities','NEE,DUK,SO','Cyclical industrials','CAT,DE,CMI']];
+const tv=t=>el('a',{href:`https://www.tradingview.com/symbols/${encodeURIComponent(t)}/`,target:'_blank',rel:'noopener noreferrer',text:t});
+W.append(M.section('sectors','Sector rotation','Who led, who lagged, and what consumers are choosing',M.brief?.sectorNote||'',
+ el('div',{class:'two'},el('div',{class:'panel'},el('h3',{text:'Sector funds, last session'}),el('p',{class:'note',text:'Price change, not fund flows.'}),secs.length?secBox:el('p',{class:'note',text:'Sector data arrives with the Morning Brief.'})),
+  el('div',{class:'panel'},el('h3',{text:'Consumer trade-down baskets'}),el('p',{class:'note',text:'Compare each pair to see whether shoppers are trading down. Stock returns reflect expectations, not actual spending.'}),el('div',{style:'display:grid;gap:12px'},pairs.map(([a,at,b,bt])=>el('div',{style:'display:grid;gap:4px'},el('b',{text:`${a} vs ${b}`,style:'font-size:14.5px'}),el('div',{class:'card',style:'border:0;background:none'},el('div',{class:'links'},at.split(',').map(tv),el('span',{class:'small',text:'vs',style:'align-self:center'}),bt.split(',').map(tv))))))))));
+
+/* tools in the Toolkit */
+const tools=[['watch','Watchlist','Track your research names and theses.'],['opportunity','Stock screener','Screen US equities with market context.'],['portfolio','My portfolio','Private allocation snapshot, stored in your browser.'],['gov','Government trading','Congressional disclosures and an anomaly scanner.'],['stockTracker','Sector stock tracker','Build a research universe by sector.'],['lab','Investment lab','Company discovery gallery and theme research.'],['dislocations','Market dislocations','Drawdowns, breadth and unusual moves.'],['institution','Institutional intelligence','13F and insider filing sources.'],['technical','Technical analysis','Interactive charting and indicators.'],['leaders','Market leaders','Institutional outlooks and research sources.'],['money','Capital radar','Cross-asset capital movement.']];
+W.append(M.section('tools','Advisor tools','Interactive tools','These open in the Toolkit.',el('div',{class:'cards'},tools.map(([h,t,d],i)=>el('a',{class:'card',href:'toolkit.html#'+h,style:'text-decoration:none'},el('span',{class:'art'},M.cardArt(t,'idea','#38bdf8',i)),el('div',{class:'body'},el('p',{class:'tag',text:'Toolkit'}),el('h3',{text:t+' ↗'}),el('p',{text:d})))))));
+
+/* official releases */
+const rel=el('div',{class:'releases'});W.append(M.section('releases','From the regulators','Latest Federal Reserve and SEC releases','Collected automatically from official feeds.',rel));
+if(!M.releases(rel,{sources:['Federal Reserve','SEC'],limit:6}))rel.closest('section').hidden=true;
+
+M.footer([`Market data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

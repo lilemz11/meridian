@@ -1,0 +1,170 @@
+{
+  "asOf": "2026-12-18",
+  "note": "Hand-curated from public news and analyst-rating pages. Prices and ratings are snapshots with their own dates; check them at the source before using them with clients.",
+  "market": "Stocks have been choppy in December. The Fed raised rates a quarter point on Dec. 9 to 4.00–4.25% and signaled two more hikes in 2027, and the Nasdaq slid into a correction before a sharp AI-led rebound on Dec. 17 (S&P 500 +3%, Nasdaq +4%).",
+  "stocks": [
+    {
+      "ticker": "NVDA", "name": "Nvidia", "sector": "Semiconductors", "tags": ["Policy", "Analyst calls", "Retail buzz"],
+      "headline": "Down about a third this year on governance and China export questions, then up about 12% on Dec. 17.",
+      "price": 127.53, "priceDate": "2026-12-11",
+      "street": {"consensus": "Buy", "analysts": 65, "sb": 40, "b": 11, "h": 12, "s": 0, "ss": 2, "avg": 233.16, "low": 135, "high": 350, "asOf": "2026-12-11", "source": "https://stockanalysis.com/stocks/nvda/forecast/"},
+      "actions": [
+        ["2026-12-11", "StoneX", "Buy, target cut $270 → $200"],
+        ["2026-12-10", "Canaccord Genuity", "Initiated at Buy, $180"],
+        ["2026-12-10", "UBS", "Buy kept, $170"],
+        ["2026-12-10", "William Blair", "Hold kept"],
+        ["2026-12-10", "Citi / Rosenblatt / Argus", "Targets cut to $190 / $250 / $175, Buy kept"]
+      ],
+      "why": "Analysts still rate it a Buy because AI data-center demand and Nvidia's lead in AI chips haven't changed, but nearly every firm cut its target this month. The cuts reflect governance risk, not weaker demand.",
+      "bull": ["Still the default supplier of AI training chips; data-center demand remains strong.", "After a roughly 37% pullback the stock trades far below most targets.", "Treasury signaled the ceiling on chips sold to China (now the H200) could rise."],
+      "bear": ["A delayed 10-Q disclosed internal-control lapses and eight lawsuits.", "Congressional probes into chip smuggling to China and the CEO's handling of it.", "Plan to rent, not sell, Vera Rubin systems to regional clouds raises accounting questions (StoneX)."],
+      "pending": [
+        ["Ongoing", "House and Senate scrutiny of China chip smuggling and export controls"],
+        ["2027", "Possible higher limit on chips allowed for sale to China"],
+        ["Late Feb 2027", "Fiscal Q4 earnings (date not yet confirmed)"]
+      ],
+      "client": "A client who bought the AI boom may own a lot of this through index funds and tech ETFs. It's a good moment to check concentration rather than react to headlines.",
+      "sources": [["Benzinga, Dec 12", "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"], ["Investing.com, Dec 11", "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"]]
+    },
+    {
+      "ticker": "MU", "name": "Micron Technology", "sector": "Semiconductors (memory)", "tags": ["Earnings", "Analyst calls"],
+      "headline": "Record quarter on Dec. 17 ($63.6B revenue, $36B more buyback), yet shares fell about 5% after hours.",
+      "price": 859.81, "priceDate": "2026-12-17",
+      "street": {"consensus": "Strong Buy", "analysts": 49, "sb": 36, "b": 8, "h": 5, "s": 0, "ss": 0, "avg": 1421, "low": 361, "high": 3000, "asOf": "2026-12-10", "source": "https://stockanalysis.com/stocks/mu/forecast/"},
+      "actions": [
+        ["2026-12-10", "Goldman Sachs", "Upgraded to Buy, $1,100"],
+        ["2026-12-10", "Bernstein", "Downgraded to Market Perform, $1,300 → $760"],
+        ["2026-12-10", "Deutsche Bank", "Buy kept, $1,550 → $1,000"],
+        ["2026-12-10", "Citi", "Buy kept, $1,300 → $1,000"],
+        ["2026-12-09", "Stifel", "Buy kept, $1,500 → $1,000"]
+      ],
+      "why": "Most analysts rate it Strong Buy because AI servers need huge amounts of high-bandwidth memory and Micron keeps beating its own forecasts. The debate is timing: memory is a boom-and-bust business, and some think prices peak in 2027.",
+      "bull": ["Fiscal Q1 revenue of $63.6B and EPS of $39.93 beat guidance; data-center revenue up 778% year over year.", "Guided next quarter to about $68B, another record.", "Buyback raised by $36B; $8.5B Apple supply deal announced this week."],
+      "bear": ["Bernstein downgraded on fears the memory cycle is peaking.", "JPMorgan expects memory prices to peak in the first half of 2027.", "Stock still about 31% below its 52-week high; it closed higher after only 6 of its last 12 reports."],
+      "pending": [
+        ["Dec 18", "First full trading day after earnings; watch for target changes"],
+        ["Mar 2027", "Fiscal Q2 report against the ~$68B guide"],
+        ["Ongoing", "China export-control warnings"]
+      ],
+      "client": "The classic example of a great company in a cyclical industry. Useful for explaining why strong results don't always mean a rising stock.",
+      "sources": [["Yahoo Finance, Dec 17", "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"], ["Benzinga, Dec 12", "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"]]
+    },
+    {
+      "ticker": "AVGO", "name": "Broadcom", "sector": "Semiconductors", "tags": ["Earnings", "Dividend"],
+      "headline": "Record quarter, AI revenue guidance raised to $125B, a $20B buyback and a bigger dividend.",
+      "price": 350.80, "priceDate": "2026-12-11",
+      "street": {"consensus": "Strong Buy", "analysts": 50, "sb": 39, "b": 8, "h": 3, "s": 0, "ss": 0, "avg": 503.98, "low": 350, "high": 690, "asOf": "2026-12-10", "source": "https://stockanalysis.com/stocks/avgo/forecast/"},
+      "actions": [
+        ["2026-12-10", "Cantor Fitzgerald", "Buy reiterated, $525 → $600"],
+        ["2026-12-10", "Goldman Sachs", "Buy kept, $460"],
+        ["2026-12-10", "Truist", "Buy kept, $520 → $490"],
+        ["2026-12-10", "Baird / JPMorgan", "Targets raised to $690 / $600"]
+      ],
+      "why": "Nearly every analyst rates it a Buy: custom AI chips for the biggest cloud companies are growing fast, and it pays a rising dividend. Targets moved both ways after earnings, mostly on valuation and margin mix.",
+      "bull": ["Fiscal Q4 revenue $35.44B (up 97%) beat; AI chip revenue $22.3B, up 245%.", "Fiscal 2027 AI revenue guide raised to $125B from $115B.", "Dividend raised from 65¢ to 72¢ a quarter, plus a $20B buyback."],
+      "bear": ["AI is now about 63% of sales, so it depends on a few hyperscale customers.", "Several firms trimmed targets on lower margins from custom-chip mix."],
+      "pending": [
+        ["Mar 2027", "Fiscal Q1 earnings; guided $26B of AI chip revenue"],
+        ["Ongoing", "Hyperscaler capital-spending plans for 2027"]
+      ],
+      "client": "An AI name that also pays a growing dividend, which can appeal to clients who want growth with some income.",
+      "sources": [["Investing.com, Dec 11", "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"]]
+    },
+    {
+      "ticker": "ANT", "name": "Anthropic", "sector": "AI software (2026 IPO)", "tags": ["IPO", "Index add", "Analyst calls"],
+      "headline": "New listing joins the Nasdaq-100 on Dec. 21 as Wall Street starts coverage with mostly Buy ratings.",
+      "price": 126.00, "priceDate": "2026-12-04",
+      "street": {"consensus": "Buy", "analysts": 18, "sb": 11, "b": 3, "h": 3, "s": 1, "ss": 0, "avg": 131.09, "low": 90, "high": 300, "asOf": "2026-12-02", "source": "https://stockanalysis.com/stocks/ant/forecast/"},
+      "actions": [
+        ["2026-12-14", "Morgan Stanley", "Overweight, $175 (top pick)"],
+        ["2026-12-14", "Goldman Sachs", "Buy, $164"],
+        ["2026-12-14", "UBS / RBC", "Buy $160 / Outperform $154"],
+        ["2026-12-14", "Barclays", "Overweight, $148 (most cautious of the underwriters)"],
+        ["2026-12-01", "CLSA / HSBC", "Hold, $105 / $90"]
+      ],
+      "why": "The underwriting banks started coverage on Dec. 14 with 22 Buy-type ratings and no Sells, citing fast enterprise growth and access to computing capacity. Underwriter ratings tend to start bullish; the Hold ratings come from firms outside the IPO syndicate.",
+      "bull": ["Rapid enterprise adoption of its AI models and coding tools.", "Morgan Stanley expects it to have the largest pool of compute among enterprise-focused AI peers.", "Nasdaq-100 inclusion brings index-fund buying."],
+      "bear": ["Enterprise AI adoption could be slower than expected (Barclays).", "Data-center delays, such as Nscale pausing a West Virginia site meant to supply it.", "About 303 million shares become eligible for sale after a lockup expires."],
+      "pending": [
+        ["Dec 21", "Joins the Nasdaq-100 in the annual reconstitution"],
+        ["Upcoming", "Lockup expiration on about 303 million shares"],
+        ["Early 2027", "First earnings report as a public company"]
+      ],
+      "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
+      "sources": [["Finviz, Dec 14", "https://finviz.com/news/432992/anthropic-receives-22-buy-ratings-as-wall-street-analysts-initiate-coverage-following-ipo-quiet-period"], ["Benzinga, Dec 5", "https://www.benzinga.com/markets/equities/26/12/63900476/nvidia-anthropic-salesforce-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"], ["Weiss Ratings, Dec 14", "https://weissratings.com/en/weiss-ratings-daily/ipo-market-2027-outlook-why-the-pipeline-is-loaded-after-a-quiet-december"]],
+      "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation."
+    },
+    {
+      "ticker": "SPCX", "name": "SpaceX", "sector": "Aerospace & satellite internet (2026 IPO)", "tags": ["IPO", "Policy", "Retail buzz"],
+      "headline": "Merger talks with Tesla ended Dec. 7; analysts mostly Buy but with an unusually wide range of targets.",
+      "price": 151.12, "priceDate": "2026-12-18",
+      "street": {"consensus": "Buy", "analysts": 42, "sb": 25, "b": 8, "h": 6, "s": 1, "ss": 2, "avg": 252.42, "low": 70, "high": 800, "asOf": "2026-12-16", "source": "https://stockanalysis.com/stocks/spcx/forecast/"},
+      "actions": [
+        ["2026-12-16", "Morgan Stanley", "Buy kept, $300"],
+        ["2026-12-14", "Goldman Sachs", "Buy reiterated, $245"],
+        ["2026-12-14", "Wells Fargo", "Buy kept, $274 → $240"],
+        ["2026-12-14", "Jefferies", "Buy kept, $210"],
+        ["2026-12-11", "UBS", "Buy kept, $230"]
+      ],
+      "why": "Most analysts rate it a Buy on Starlink's subscriber growth and its lead in launches. The $70 to $800 target range shows how differently they value long-dated businesses like satellite broadband and space infrastructure.",
+      "bull": ["Starlink is a growing, recurring-revenue business.", "Dominant share of commercial launches.", "Goldman sees several possible trillion-dollar markets over the next five-plus years."],
+      "bear": ["Valuation rests on businesses that are years away from maturity.", "Senate Democrats are challenging a $42.5B federal broadband program as favoring it.", "Tesla merger talks collapsed over valuation."],
+      "pending": [
+        ["Ongoing", "Congressional challenge to the federal broadband program"],
+        ["2027", "First full year of quarterly reports as a public company"]
+      ],
+      "client": "A household name many younger clients want to own. Useful for discussing position sizing in a single high-expectation stock.",
+      "sources": [["StockAnalysis, Dec 18", "https://stockanalysis.com/stocks/spcx/forecast/"], ["Benzinga, Dec 12", "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"]]
+    },
+    {
+      "ticker": "TSLA", "name": "Tesla", "sector": "Autos & energy", "tags": ["Analyst calls", "Retail buzz"],
+      "headline": "SpaceX merger talks ended, a battery executive left, and BNP Paribas downgraded to Underperform.",
+      "price": 345.00, "priceDate": "2026-12-11",
+      "street": {"consensus": "Buy", "analysts": 45, "sb": 16, "b": 5, "h": 23, "s": 0, "ss": 1, "avg": 419.05, "low": 128.11, "high": 600, "asOf": "2026-11-24", "source": "https://stockanalysis.com/stocks/tsla/forecast/"},
+      "actions": [
+        ["2026-12", "BNP Paribas", "Downgraded to Underperform, $268"],
+        ["2026-12", "JPMorgan", "Target cut to $380"],
+        ["2026-12", "Jefferies", "Hold kept, target raised to $435"],
+        ["2026-11-24", "Barclays", "Buy kept, $450"],
+        ["2026-11-24", "UBS", "Hold kept, $430"]
+      ],
+      "why": "The Street is split almost evenly between Buy and Hold. Bulls pay for robotaxis, robots and energy storage; Hold-raters say the car business alone doesn't support the price. The $128 to $600 target range is one of the widest of any large company.",
+      "bull": ["Energy storage and autonomy could become large businesses.", "Settled the dry-electrode battery lawsuit on Dec. 10."],
+      "bear": ["Down about 23% this year; SpaceX merger talks ended over valuation.", "Battery production chief reportedly left.", "BNP Paribas sees downside to $268."],
+      "pending": [
+        ["Early Jan 2027", "Q4 deliveries report"],
+        ["Late Jan 2027", "Q4 earnings"]
+      ],
+      "client": "Often a big single-stock position for younger clients. A natural opening for a conversation about concentration and diversification.",
+      "sources": [["Benzinga, Dec 12", "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"]],
+      "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below."
+    },
+    {
+      "ticker": "NFLX", "name": "Netflix", "sector": "Media & streaming", "tags": ["Analyst calls", "News"],
+      "headline": "Down about 45% from its high; won U.S. rights to the 2030 and 2034 World Cups this week.",
+      "price": 60.48, "priceDate": "2026-12-17",
+      "street": {"consensus": "Buy", "analysts": 52, "sb": 26, "b": 6, "h": 18, "s": 0, "ss": 2, "avg": 83.81, "low": 57, "high": 126, "asOf": "2026-12-11", "source": "https://stockanalysis.com/stocks/nflx/forecast/"},
+      "actions": [
+        ["2026-12-11", "Piper Sandler", "Downgraded to Neutral, $78 → $70"],
+        ["2026-12-08", "Stifel", "Initiated at Hold, $65"],
+        ["2026-12-08", "UBS", "Buy kept, $100"],
+        ["2026-12-04", "Bank of America", "Buy kept, $90"],
+        ["2026-11-25", "Needham", "Hold kept"]
+      ],
+      "why": "Still a Buy on balance because revenue and margins keep growing, but a third of analysts now say Hold after the ad business came in below plan. The stock looks cheap against its own history at about 16 times 2027 earnings.",
+      "bull": ["Q3 revenue up 12% to $12.9B; operating margin 34.6%, up from 28.2%.", "Trades at about 15.7 times 2027 earnings estimates.", "Live sports rights (World Cup 2030 and 2034) support advertising."],
+      "bear": ["2026 ad-revenue outlook cut to about $2.7B from $3B.", "Piper Sandler and Stifel moved to Hold this month."],
+      "pending": [
+        ["Mid Jan 2027", "Q4 earnings and 2027 outlook"]
+      ],
+      "client": "A familiar brand that has fallen hard. Good for explaining the difference between a falling stock price and a weakening business.",
+      "sources": [["Motley Fool, Dec 18", "https://www.fool.com/investing/2026/12/18/2-unstoppable-growth-stocks-to-buy-in-december-s-market-sell-off/"], ["StockAnalysis", "https://stockanalysis.com/stocks/nflx/forecast/"]]
+    }
+  ],
+  "upcoming": [
+    {"name": "OpenAI", "when": "Expected 2027", "detail": "Valued at $1.25 trillion in its latest private round (Wall Street Journal). Most-anticipated listing; high expectations already priced in.", "source": "https://www.fool.com/investing/2026/12/09/spacex-and-anthropic-opened-the-ipo-floodgates-here-are-3-tech-ipos-to-watch-next/"},
+    {"name": "Databricks", "when": "Expected 2027", "detail": "Data and AI platform used by about 70% of the Fortune 500. Reportedly in talks to raise at a $232 billion valuation (Bloomberg).", "source": "https://www.fool.com/investing/2026/12/09/spacex-and-anthropic-opened-the-ipo-floodgates-here-are-3-tech-ipos-to-watch-next/"},
+    {"name": "Canva", "when": "Expected 2027", "detail": "Design platform with over 220 million monthly users; valued at $42 billion at the start of 2026. AI tools are both an opportunity and a threat.", "source": "https://www.fool.com/investing/2026/12/09/spacex-and-anthropic-opened-the-ipo-floodgates-here-are-3-tech-ipos-to-watch-next/"},
+    {"name": "American Barrick Gold (AGBC)", "when": "On file, ready to launch", "detail": "Carve-out of Barrick's North American gold assets, including the Nevada Gold Mines joint venture. December has been the quietest IPO month since 2016.", "source": "https://weissratings.com/en/weiss-ratings-daily/ipo-market-2027-outlook-why-the-pipeline-is-loaded-after-a-quiet-december"}
+  ]
+}

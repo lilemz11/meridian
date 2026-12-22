@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Research tools</title>
+<meta name="description" content="Watchlist, live chart, research universe, portfolio snapshot, sector baskets, fund flows, public disclosures and research sources.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261217clean">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+.inrow{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.inrow label{display:grid;gap:4px;font-size:13.5px;color:var(--dim);flex:1 1 160px}
+.inrow input,.inrow select,textarea{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--ink);width:100%}
+textarea{min-height:110px;font:14px/1.45 ui-monospace,Menlo,monospace}
+.tickers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tk{display:flex;align-items:center;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px}
+.tk b{font:700 14px ui-monospace,Menlo,monospace;margin-right:4px}
+.tk button,.tk a{font-size:12.5px;border:0;background:none;color:var(--link);padding:6px 6px;min-height:32px;text-decoration:none;border-radius:6px}
+.tk button[aria-pressed=true]{background:var(--brand2);color:#fff}
+.tk .x{color:var(--faint)}
+#tv{height:460px;margin-top:14px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+#tv:has(.fallback){height:auto}
+#tv .fallback{padding:18px;color:var(--dim)}
+.uni{display:grid;gap:8px;margin-top:14px}
+.urow{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) 150px auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.urow small{color:var(--faint);display:block}
+.urow select{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;min-height:36px}
+@media(max-width:800px){.urow{grid-template-columns:1fr 1fr}}
+.wbar{display:grid;grid-template-columns:6em 1fr 5em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.wbar span{height:12px;border-radius:4px;background:var(--chart)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair h4{font-size:14px;margin-bottom:4px}
+.co{display:grid;gap:6px}
+.co .t{font-size:13px;font-weight:650;color:var(--chart)}
+.co dl{margin:0;display:grid;gap:2px;font-size:14px}.co dt{font-weight:650;display:inline}.co dd{display:inline;margin:0;color:var(--dim)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.srcs a{display:grid;gap:2px;padding:12px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.srcs a:hover{border-color:var(--link)}.srcs a span{font-size:13.5px;color:var(--dim)}
+.result{margin-top:12px}
+.check{display:grid;gap:6px;margin:0;padding-left:20px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261217clean"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('tools');
+await M.load();
+const app=$('app');
+const TV=t=>'https://www.tradingview.com/symbols/'+encodeURIComponent(t)+'/',YF=t=>'https://finance.yahoo.com/quote/'+encodeURIComponent(t),SEC=t=>'https://www.sec.gov/edgar/search/#/q='+encodeURIComponent(t);
+const clean=v=>String(v||'').toUpperCase().split(/[\s,]+/).map(x=>x.trim()).filter(x=>/^[A-Z0-9.:-]{1,14}$/.test(x));
+const copy=async(text,btn)=>{try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500)}catch{btn.textContent='Copy blocked'}};
+
+/* watchlist: migrate the old toolkit list once */
+let watch=M.store.get('watchlist',null);
+if(!watch){let old='';try{old=localStorage.getItem('market-watch')||''}catch{}watch=clean(old);if(!watch.length)watch=['SPY','QQQ','DIA','IWM'];M.store.set('watchlist',watch)}
+
+const hero=M.heroMarkup({eyebrow:'Research tools',title:'Your research workbench',lede:'Keep a watchlist, pull up a live chart, track companies over time, check a portfolio snapshot and go straight to the official disclosures. Everything you type stays in this browser.',
+ chips:[M.chip(`${watch.length} on your watchlist`),M.chip('No brokerage connection','var(--faint)')],cta:['#watchlist','Open the watchlist ↓']});
+app.append(hero);
+const art=M.hero(hero);const sp=M.S('SP500');if(sp)art.ribbon({label:sp.label,series:sp,obs:M.win(sp)},'SP500','');
+const W=el('div',{class:'wrap'});app.append(W);
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#watchlist','Watchlist & chart'],['#universe','Research universe'],['#portfolio','Portfolio snapshot'],['#gallery','Company ideas'],['#baskets','Sector baskets'],['#flows','Fund flows'],['#disclosures','Disclosures'],['#outlooks','Outlooks'],['#sources','Sources & news']].map(([h,t])=>el('a',{href:h,text:t}))));
+
+/* ---------- watchlist + live chart ---------- */
+const wIn=el('input',{id:'wIn',type:'text',placeholder:'Add tickers, e.g. AAPL, MSFT, SPY','aria-label':'Tickers to add',autocomplete:'off'});
+const tks=el('div',{class:'tickers'}),tv=el('div',{id:'tv'});let active=watch[0]||'SPY';
+const chart=t=>{active=t;drawW();tv.replaceChildren();const id='tvc'+Date.now(),box=el('div',{id,style:'height:100%'});tv.append(box);
+ const fb=()=>tv.replaceChildren(el('div',{class:'fallback'},el('p',{text:`The live chart for ${t} can’t load in this view. Open it directly:`}),el('p',{class:'row',style:'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'},el('a',{class:'linkpill',href:TV(t),target:'_blank',rel:'noopener',text:'TradingView ↗'}),el('a',{class:'linkpill',href:YF(t),target:'_blank',rel:'noopener',text:'Yahoo Finance ↗'}),el('a',{class:'linkpill',href:SEC(t),target:'_blank',rel:'noopener',text:'SEC filings ↗'}))));
+ const go=()=>{try{new window.TradingView.widget({container_id:id,symbol:t,interval:'D',autosize:true,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'en',hide_side_toolbar:false,allow_symbol_change:true})}catch{fb()}};
+ if(window.TradingView)go();else{const s=document.createElement('script');s.src='https://s3.tradingview.com/tv.js';s.onload=()=>window.TradingView?go():fb();s.onerror=fb;document.head.append(s);setTimeout(()=>{if(!window.TradingView)fb()},5000)}};
+const drawW=()=>{tks.replaceChildren(...(watch.length?watch.map(t=>el('span',{class:'tk'},el('b',{text:t}),el('button',{type:'button','aria-pressed':String(t===active),text:'Chart',onclick:()=>chart(t)}),el('a',{href:YF(t),target:'_blank',rel:'noopener',text:'Quote ↗'}),el('a',{href:SEC(t),target:'_blank',rel:'noopener',text:'Filings ↗'}),el('button',{type:'button',class:'x','aria-label':'Remove '+t,text:'✕',onclick:()=>{watch=watch.filter(x=>x!==t);M.store.set('watchlist',watch);drawW()}}))):[el('p',{class:'note',text:'Your watchlist is empty. Add a few tickers above.'})]))};
+const addW=()=>{const add=clean(wIn.value);if(!add.length)return;watch=[...new Set([...watch,...add])].slice(0,60);M.store.set('watchlist',watch);wIn.value='';drawW();chart(add[0])};
+wIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addW()}});
+W.append(M.section('watchlist','Watchlist','Tickers you are researching','Public ticker symbols only. A watchlist is a list of research candidates, not a portfolio or a recommendation.',
+ el('div',{class:'panel'},el('div',{class:'inrow'},el('label',{},'Tickers',wIn),el('button',{type:'button',class:'btn',text:'Add',onclick:addW})),tks,tv,
+  el('p',{class:'note',style:'margin-top:10px',text:'Live chart by TradingView; exchange delays may apply. Never enter account numbers, balances or client information here.'}))));
+drawW();chart(active);
+
+/* ---------- research universe (stock tracker) ---------- */
+const SECTORS=['Information Technology','Communication Services','Consumer Discretionary','Consumer Staples','Energy','Financials','Health Care','Industrials','Materials','Real Estate','Utilities'],STAGES=['Watching','Researching','Review candidate','Archived'];
+let uni=M.store.get('universe',[]);
+const uT=el('input',{id:'uT',type:'text',placeholder:'Ticker'}),uN=el('input',{id:'uN',type:'text',placeholder:'Company name'}),uS=el('select',{id:'uS'},SECTORS.map(s=>el('option',{text:s}))),uThesis=el('input',{id:'uThesis',type:'text',placeholder:'Thesis or what would change your mind'});
+const fS=el('select',{id:'fS','aria-label':'Filter by sector'},el('option',{value:'',text:'All sectors'}),SECTORS.map(s=>el('option',{text:s}))),fG=el('select',{id:'fG','aria-label':'Filter by stage'},el('option',{value:'',text:'All stages'}),STAGES.map(s=>el('option',{text:s})));
+const ulist=el('div',{class:'uni'});
+const drawU=()=>{const rows=uni.filter(u=>(!fS.value||u.sector===fS.value)&&(!fG.value||u.stage===fG.value));
+ ulist.replaceChildren(...(rows.length?rows.map(u=>{const st=el('select',{'aria-label':'Stage for '+u.t},STAGES.map(s=>el('option',{text:s,selected:s===u.stage})));st.onchange=()=>{u.stage=st.value;M.store.set('universe',uni)};
+  return el('div',{class:'urow'},el('b',{class:'num',text:u.t}),el('div',{},el('span',{text:u.name||u.t}),el('small',{text:u.sector})),el('span',{class:'note',text:u.thesis||'No thesis yet'}),st,el('div',{style:'display:flex;gap:6px'},el('a',{class:'linkpill',href:SEC(u.t),target:'_blank',rel:'noopener',text:'SEC ↗'}),el('button',{type:'button',class:'btn small',text:'Remove',onclick:()=>{uni=uni.filter(x=>x!==u);M.store.set('universe',uni);drawU()}})))}):[el('p',{class:'note',text:uni.length?'No companies match these filters.':'Nothing tracked yet. Add a company, or start from the ideas gallery below.'})]))};
+fS.onchange=fG.onchange=drawU;
+const addU=(t,name,sector,thesis)=>{t=clean(t)[0];if(!t)return;if(!uni.some(u=>u.t===t))uni.push({t,name,sector,thesis,stage:'Watching',added:M.todayNY});M.store.set('universe',uni);drawU()};
+const exp=el('button',{type:'button',class:'btn small',text:'Copy as JSON'});exp.onclick=()=>copy(JSON.stringify(uni,null,1),exp);
+W.append(M.section('universe','Stock tracker','Your research universe','Follow companies over time and move them through your own research stages.',
+ el('div',{class:'panel'},el('div',{class:'inrow'},el('label',{},'Ticker',uT),el('label',{},'Company',uN),el('label',{},'Sector',uS),el('label',{style:'flex:2 1 260px'},'Thesis',uThesis),el('button',{type:'button',class:'btn',text:'Add to research',onclick:()=>{addU(uT.value,uN.value.trim(),uS.value,uThesis.value.trim());uT.value=uN.value=uThesis.value=''}})),
+  el('div',{class:'inrow',style:'margin-top:14px'},el('label',{},'Sector',fS),el('label',{},'Stage',fG),exp),ulist,
+  el('p',{class:'note',style:'margin-top:10px',text:'Stored in this browser only. Review candidates are not approved recommendations.'}))));
+drawU();
+
+/* ---------- portfolio snapshot ---------- */
+const csv=el('textarea',{id:'csv',placeholder:'account,symbol,value,cost,income\nIRA,VTI,52000,41000,780\nIRA,BND,18000,19500,610\nTaxable,AAPL,12500,6000,120','aria-label':'Portfolio CSV'});
+const pf=el('div',{class:'result'});
+const file=el('input',{type:'file',accept:'.csv,text/csv','aria-label':'Choose a CSV file'});
+file.onchange=async()=>{const f=file.files?.[0];if(f){csv.value=await f.text();runP()}};
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const runP=()=>{const lines=csv.value.trim().split(/\r?\n/).filter(Boolean);if(!lines.length){pf.replaceChildren();return}
+ const head=lines[0].toLowerCase().includes('symbol')?lines.shift().toLowerCase().split(',').map(x=>x.trim()):['account','symbol','value','cost','income'];
+ const rows=lines.map(l=>{const c=l.split(',').map(x=>x.trim()),o={};head.forEach((h,i)=>o[h]=c[i]);return{account:o.account||'',symbol:(o.symbol||'').toUpperCase(),value:+o.value||0,cost:+o.cost||0,income:+o.income||0}}).filter(r=>r.symbol&&r.value>0);
+ if(!rows.length){pf.replaceChildren(el('p',{class:'notice',text:'No rows with a symbol and a value were found.'}));return}
+ const tot=rows.reduce((a,r)=>a+r.value,0),cost=rows.reduce((a,r)=>a+r.cost,0),inc=rows.reduce((a,r)=>a+r.income,0);
+ const bySym={};rows.forEach(r=>bySym[r.symbol]=(bySym[r.symbol]||0)+r.value);const byAcct={};rows.forEach(r=>byAcct[r.account||'—']=(byAcct[r.account||'—']||0)+r.value);
+ const top=Object.entries(bySym).sort((a,b)=>b[1]-a[1]),big=top[0];
+ pf.replaceChildren(el('div',{class:'tiles'},[['Total value',usd(tot)],['Gain over cost',cost?M.signed((tot/cost-1)*100,1,'%'):'—'],['Yearly income',usd(inc)+(tot?` (${(inc/tot*100).toFixed(2)}%)`:'')],['Largest position',`${big[0]} · ${(big[1]/tot*100).toFixed(1)}%`]].map(([n,v])=>el('div',{class:'tile'},el('span',{class:'n',text:n}),el('span',{class:'v num',text:v})))),
+  el('div',{class:'two',style:'margin-top:14px'},el('div',{class:'panel'},el('h3',{text:'Weight by holding'}),...top.slice(0,12).map(([s,v])=>el('div',{class:'wbar'},el('b',{text:s}),el('span',{style:`width:${(v/big[1]*100).toFixed(1)}%`}),el('span',{class:'num',style:'text-align:right;background:none',text:(v/tot*100).toFixed(1)+'%'})))),
+   el('div',{class:'panel'},el('h3',{text:'By account'}),M.table(Object.entries(byAcct).sort((a,b)=>b[1]-a[1]).map(([a,v])=>[a,usd(v),(v/tot*100).toFixed(1)+'%']),['Account','Value','Weight']))),
+  big[1]/tot>.2?el('p',{class:'notice',style:'margin-top:12px',text:`${big[0]} is ${(big[1]/tot*100).toFixed(0)}% of the total. A single position above 20% can dominate portfolio risk.`}):null)};
+W.append(M.section('portfolio','Portfolio snapshot','Understand a set of holdings','Paste or load a sanitized CSV with columns account, symbol, value, cost, income. Values are a snapshot, not live prices. Nothing is saved; a reload clears it.',
+ el('div',{class:'panel'},csv,el('div',{class:'inrow',style:'margin-top:10px'},el('button',{type:'button',class:'btn',text:'Analyze',onclick:runP}),el('label',{style:'flex:0 1 280px'},'Or load a CSV file',file),el('button',{type:'button',class:'btn small',text:'Clear',onclick:()=>{csv.value='';pf.replaceChildren()}})),pf,
+  el('p',{class:'note',style:'margin-top:10px',text:'No brokerage connection. Avoid confidential client data; use only on an approved device.'}))));
+
+/* ---------- company ideas gallery (from the Investment Lab) ---------- */
+const LAB=[['Vertiv','VRT','AI cooling and power','Data centers need thermal management and reliable power.','Organic orders, backlog conversion, margins','Hyperscaler capex slowdown; valuation','vertiv.com','Industrials'],
+['Arista Networks','ANET','AI networking','High-speed Ethernet connects compute clusters.','AI networking revenue, customer mix, margins','Large customer concentration; competing architectures','arista.com','Information Technology'],
+['Astera Labs','ALAB','Connectivity chips','Connectivity products address bandwidth bottlenecks.','Design wins, revenue growth, gross margin','Customer concentration; competition','asteralabs.com','Information Technology'],
+['Credo Technology','CRDO','High-speed connectivity','Active electrical cables and connectivity silicon support data movement.','Product mix, customer diversification, cash flow','Design cycles and concentrated demand','credosemi.com','Information Technology'],
+['Eaton','ETN','Electrical infrastructure','Power distribution equipment supports electrification and data centers.','Electrical backlog, capacity, segment margins','Industrial cycle and valuation','eaton.com','Industrials'],
+['Quanta Services','PWR','Grid construction','Transmission and electrical infrastructure require skilled construction capacity.','Backlog, execution, free cash flow','Labor shortages and project delays','quantaservices.com','Industrials'],
+['GE Vernova','GEV','Power generation','Generation and grid equipment address electricity supply needs.','Orders, service revenue, cash conversion','Project execution and cyclical orders','gevernova.com','Industrials'],
+['Coherent','COHR','Optical components','Optical networking supports high-bandwidth connections.','Datacom revenue, leverage, margins','Pricing pressure and capital intensity','coherent.com','Information Technology'],
+['Teradyne','TER','Testing and robotics','Chip testing and industrial automation support complex manufacturing.','Test demand, robotics orders, margins','Semiconductor cyclicality','teradyne.com','Information Technology'],
+['Symbotic','SYM','Warehouse automation','Automated warehouses may improve logistics productivity.','Deployment pace, backlog quality, cash flow','Customer concentration and execution','symbotic.com','Industrials'],
+['CrowdStrike','CRWD','Cybersecurity','Cloud security platforms address expanding digital attack surfaces.','ARR growth, retention, cash flow','Competition, operational incidents, valuation','crowdstrike.com','Information Technology'],
+['Rocket Lab','RKLB','Space infrastructure','Launch and spacecraft systems serve commercial and government missions.','Launch cadence, contract execution, cash runway','Launch failure, dilution and development risk','rocketlabusa.com','Industrials']];
+W.append(M.section('gallery','Investment lab','Company ideas to research','Independent thematic research candidates, not ranked recommendations. Descriptions are qualitative; results and valuations are not verified here.',
+ el('div',{class:'cards'},LAB.map(([n,t,theme,d,track,risk,site,sector])=>el('article',{class:'card'},el('div',{class:'body co'},el('span',{class:'t',text:`${t} · ${theme}`}),el('h3',{text:n}),el('p',{text:d}),el('dl',{},el('div',{},el('dt',{text:'Track: '}),el('dd',{text:track})),el('div',{},el('dt',{text:'Risk: '}),el('dd',{text:risk}))),
+  el('div',{class:'links'},el('button',{type:'button',class:'linkpill',text:'Chart',onclick:()=>{if(!watch.includes(t)){watch.push(t);M.store.set('watchlist',watch)}chart(t);document.getElementById('watchlist').scrollIntoView({behavior:M.reduced?'auto':'smooth'})}}),el('button',{type:'button',class:'linkpill',text:'+ Track',onclick:e=>{addU(t,n,sector,theme+': '+track);e.currentTarget.textContent='Tracked ✓'}}),el('a',{href:SEC(t),target:'_blank',rel:'noopener',text:'SEC ↗'}),el('a',{href:'https://'+site,target:'_blank',rel:'noopener',text:'Website ↗'}),el('a',{href:`https://www.tradingview.com/symbols/${t}/financials-overview/`,target:'_blank',rel:'noopener',text:'Financials ↗'}))))))));
+
+/* ---------- sector baskets ---------- */
+const PAIRS=[['Value retail',['WMT','COST','DG','TJX'],'Luxury retail',['LVMUY','HESAY','PPRUY','CFRUY']],['Food at home',['KR','CPB','GIS'],'Dining out',['MCD','CMG','DRI']],['Value footwear',['SHOO','CROX'],'Premium footwear',['DECK','ONON','NKE']],['Defensive staples',['PG','CL','KO'],'Discretionary goods',['AMZN','BBY','HD']],['Defensive utilities',['NEE','DUK','SO'],'Cyclical industrials',['CAT','DE','CMI']]];
+const SECT=[['XLK','Technology'],['XLV','Health care'],['XLF','Financials'],['XLI','Industrials'],['XLE','Energy'],['XLU','Utilities'],['XLP','Staples'],['XLY','Discretionary'],['XLB','Materials'],['XLRE','Real estate'],['XLC','Communication']];
+const tick=t=>el('a',{class:'tick',href:TV(t),target:'_blank',rel:'noopener',text:t});
+W.append(M.section('baskets','Sector rotation','Consumer and sector baskets','Compare what people are choosing. Stock returns reflect market expectations, not direct consumer spending or fund flows. Latest sector moves are on the Markets page.',
+ el('div',{class:'pairs'},PAIRS.map(([a,as,b,bs])=>el('div',{class:'panel'},el('div',{class:'pair'},el('div',{},el('h4',{text:a}),as.map(tick)),el('div',{},el('h4',{text:b}),bs.map(tick)))))),
+ el('div',{class:'panel',style:'margin-top:12px'},el('h3',{style:'margin-bottom:8px',text:'Sector ETFs'}),SECT.map(([t,n])=>el('a',{class:'tick',href:TV(t),target:'_blank',rel:'noopener',text:`${t} ${n}`})),
+  el('p',{class:'note',style:'margin-top:8px'},'Confirm with ',M.ext('Census retail sales','https://www.census.gov/retail/index.html'),', ',M.ext('BEA consumer spending','https://www.bea.gov/data/consumer-spending/main'),' and ',M.ext('ETF flow research','https://www.etf.com/'),'.'))));
+
+/* ---------- fund flows log ---------- */
+const CATS=['US equity','International equity','Taxable bonds','Municipal bonds','Commodity funds','Money market asset change'];
+let flows={};try{flows=JSON.parse(localStorage.getItem('flow-v2')||'{}')}catch{}
+const fDate=el('input',{id:'fDate',type:'date',value:flows.date||''}),fIns=CATS.map((c,i)=>el('input',{id:'flow'+i,type:'number',step:'any',value:flows.values?.[i]??'','aria-label':c+' in billions'}));
+const fOut=el('div',{class:'bars',style:'margin-top:14px'});
+const drawF=()=>{const v=fIns.map(i=>parseFloat(i.value));const mx=Math.max(1,...v.filter(isFinite).map(Math.abs));fOut.replaceChildren(...CATS.map((c,i)=>isFinite(v[i])?el('div',{class:'brow'},el('span',{text:c}),el('span',{class:'track'},el('i',{class:'fill '+(v[i]<0?'neg':'pos'),style:`width:${Math.abs(v[i])/mx*50}%`})),el('b',{class:'num',text:M.signed(v[i],1,'B')})):null).filter(Boolean))};
+const saveF=()=>{try{localStorage.setItem('flow-v2',JSON.stringify({date:fDate.value,values:fIns.map(i=>i.value)}))}catch{}drawF()};
+W.append(M.section('flows','Capital movement','Weekly fund flows','Enter the latest ICI weekly estimates (billions of dollars) to see where money moved. Saved in this browser.',
+ el('div',{class:'panel'},el('div',{class:'inrow'},el('label',{},'Week ending',fDate),...CATS.map((c,i)=>el('label',{},c+' ($B)',fIns[i])),el('button',{type:'button',class:'btn',text:'Save',onclick:saveF})),fOut,
+  el('p',{class:'note',style:'margin-top:10px'},'Sources: ',M.ext('ICI combined fund flows','https://www.ici.org/research/statistics/etfs/weekly-combined-estimated-etf-and-longterm-flows'),' · ',M.ext('ICI money market assets','https://www.ici.org/research/stats/mmf'),' · ',M.ext('FRED retail money funds','https://fred.stlouisfed.org/series/WRMFNS')))));
+drawF();
+
+/* ---------- public disclosures ---------- */
+const gIn=el('textarea',{id:'gIn',placeholder:'[{"official":"…","role":"Senator","ticker":"XYZ","side":"buy","tradeDate":"2026-11-03","filedDate":"2026-12-10","minUSD":15001,"maxUSD":50000,"source":"https://…"}]','aria-label':'Disclosure records JSON'}),gOut=el('div',{class:'result'});
+const scan=()=>{let recs;try{recs=JSON.parse(gIn.value)}catch{gOut.replaceChildren(el('p',{class:'notice',text:'That is not valid JSON. Paste an array of records.'}));return}
+ if(!Array.isArray(recs)){gOut.replaceChildren(el('p',{class:'notice',text:'Paste a JSON array of records.'}));return}
+ const ok=recs.filter(r=>r&&r.ticker&&r.official&&/^(buy|sell)$/i.test(r.side||''));const by={};ok.forEach(r=>{const k=String(r.ticker).toUpperCase();(by[k]=by[k]||[]).push(r)});
+ const rows=Object.entries(by).map(([t,rs])=>{const buyers=new Set(rs.filter(r=>/buy/i.test(r.side)).map(r=>r.official)),sellers=new Set(rs.filter(r=>/sell/i.test(r.side)).map(r=>r.official)),late=rs.filter(r=>r.tradeDate&&r.filedDate&&(Date.parse(r.filedDate)-Date.parse(r.tradeDate))/864e5>45).length,max=rs.reduce((a,r)=>a+(+r.maxUSD||0),0);return{t,b:buyers.size,s:sellers.size,late,max,n:rs.length}}).sort((a,b)=>b.b-a.b||b.max-a.max);
+ gOut.replaceChildren(el('p',{class:'note',text:`${ok.length} valid records across ${rows.length} tickers. A cluster is a research lead, not evidence of privileged knowledge.`}),M.table(rows.map(r=>[r.t,String(r.b),String(r.s),String(r.late),'$'+r.max.toLocaleString('en-US'),String(r.n)]),['Ticker','Distinct buyers','Distinct sellers','Filed 45+ days late','Max disclosed','Records']))};
+const SRC_GOV=[['Recent congressional trades','https://www.capitoltrades.com/trades','Aggregated public disclosures'],['Senate filings','https://efdsearch.senate.gov/search/','Senate electronic financial disclosures'],['House filings','https://disclosures-clerk.house.gov/FinancialDisclosure','House Clerk disclosure search'],['Executive branch','https://www.oge.gov/','Office of Government Ethics'],['SEC Form 4 and 13F','https://www.sec.gov/edgar/search/','EDGAR full-text search'],['SEC 13F data sets','https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets','Quarterly institutional holdings'],['SEC insider data sets','https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets','Insider transaction data'],['SEC market data','https://www.sec.gov/data-research/sec-markets-data','All SEC datasets']];
+const srcGrid=list=>el('div',{class:'srcs'},list.map(([n,u,d])=>el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},el('b',{text:n+' ↗'}),el('span',{text:d}))));
+W.append(M.section('disclosures','Government & insider trading','Public disclosures','Look for several distinct buyers of the same ticker and check filing delays. Reported ranges are not exact amounts, and filings can lag trades by weeks.',
+ srcGrid(SRC_GOV),
+ el('div',{class:'panel',style:'margin-top:12px'},el('h3',{text:'Disclosure cluster scanner'}),el('p',{class:'note',text:'Paste public disclosure records as a JSON array. Each record needs official, role, ticker, side (buy or sell), tradeDate, filedDate, minUSD, maxUSD and source.'}),gIn,el('div',{class:'inrow',style:'margin-top:10px'},el('button',{type:'button',class:'btn',text:'Scan',onclick:scan})),gOut)));
+
+/* ---------- market leaders and outlooks ---------- */
+const oIn=el('textarea',{id:'oIn',placeholder:'[{"name":"Firm","date":"2026-12-01","outlook":"neutral","summary":"…","source":"https://…"}]','aria-label':'Outlook records JSON'}),oOut=el('div',{class:'result'});
+const tally=()=>{let recs;try{recs=JSON.parse(oIn.value)}catch{oOut.replaceChildren(el('p',{class:'notice',text:'That is not valid JSON.'}));return}
+ const latest={};(Array.isArray(recs)?recs:[]).filter(r=>r&&r.name&&/^(bullish|neutral|bearish)$/i.test(r.outlook||'')&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')).forEach(r=>{if(!latest[r.name]||latest[r.name].date<r.date)latest[r.name]=r});
+ const L=Object.values(latest),c={bullish:0,neutral:0,bearish:0};L.forEach(r=>c[r.outlook.toLowerCase()]++);
+ oOut.replaceChildren(el('div',{class:'tiles'},Object.entries(c).map(([k,v])=>el('div',{class:'tile'},el('span',{class:'n',text:k[0].toUpperCase()+k.slice(1)}),el('span',{class:'v num',text:String(v)})))),
+  M.table(L.sort((a,b)=>b.date.localeCompare(a.date)).map(r=>[r.name,r.date,r.outlook,String(r.summary||'').slice(0,120)]),['Source','Date','Outlook','Summary']),el('p',{class:'note',text:'An unweighted sample of the latest dated record per source, not a market forecast.'}))};
+const SRC_OUT=[['Federal Reserve speeches','https://www.federalreserve.gov/newsevents/speeches.htm','Policy makers in their own words'],['IMF World Economic Outlook','https://www.imf.org/en/Publications/WEO','Global growth projections'],['BIS Quarterly Review','https://www.bis.org/publ/qtrpdf/r_qt.htm','International markets and banking'],['J.P. Morgan Guide to the Markets','https://am.jpmorgan.com/us/en/asset-management/adv/insights/market-insights/guide-to-the-markets/','Charts on the market backdrop'],['PIMCO insights','https://www.pimco.com/us/en/insights','Fixed income outlooks'],['Oaktree memos','https://www.oaktreecapital.com/insights/memos','Howard Marks on markets and risk'],['GMO research','https://www.gmo.com/americas/research-library/','Long-horizon valuation views'],['First Trust economics','https://www.ftportfolios.com/Commentary/EconomicResearch/','Weekly economic commentary']];
+W.append(M.section('outlooks','Market leaders','Compare independent outlooks','Check each view’s date, time horizon and assumptions. Disagreement often reflects different mandates. Views are not collected or verified automatically.',
+ srcGrid(SRC_OUT),
+ el('div',{class:'panel',style:'margin-top:12px'},el('h3',{text:'Outlook comparison'}),el('p',{class:'note',text:'Paste verified public outlooks as a JSON array with name, date (YYYY-MM-DD), outlook (bullish, neutral or bearish), summary and source.'}),oIn,el('div',{class:'inrow',style:'margin-top:10px'},el('button',{type:'button',class:'btn',text:'Compare',onclick:tally})),oOut)));
+
+/* ---------- screener, technicals, news and calendars ---------- */
+const SRC_TOOLS=[['TradingView stock screener','https://www.tradingview.com/screener/','Filter by valuation, growth and technicals'],['Finviz screener','https://finviz.com/screener.ashx','Fast filters and heatmaps'],['S&P 500 heatmap','https://www.tradingview.com/heatmap/stock/','Who led and lagged today'],['S&P 500 technicals','https://www.tradingview.com/symbols/SPY/technicals/','Trend and momentum summary'],['BLS release calendar','https://www.bls.gov/schedule/','Jobs and inflation release dates'],['BEA release schedule','https://www.bea.gov/news/schedule','GDP, income and spending'],['FOMC calendar','https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm','Fed meetings and minutes'],['Investor.gov','https://www.investor.gov/','SEC investor education']];
+const rbox=el('div',{class:'releases'});
+W.append(M.section('sources','Screeners, technicals & news','Research sources','',srcGrid(SRC_TOOLS),
+ el('div',{class:'panel',style:'margin-top:12px'},el('h3',{style:'margin-bottom:6px',text:'Opportunity research checklist'}),el('ul',{class:'check'},['Start with a small peer group and compare growth and valuation together.','Relative strength versus SPY, and whether it is broad or narrow.','Earnings revisions and valuation against history and peers.','Institutional accumulation in 13F filings and insider open-market purchases (Form 4).','Investigate why a metric is unusually high or low before acting; a low P/E can reflect falling earnings.'].map(t=>el('li',{text:t})))),
+ el('h3',{style:'margin:20px 0 10px',text:'Latest official releases'}),rbox,
+ el('p',{class:'note',style:'margin-top:16px'},'Looking for something from the old terminal? ',el('a',{href:'toolkit.html#home',text:'Open the classic toolkit archive'}),'.')));
+M.releases(rbox,{limit:10});
+
+M.footer(['Research tools are for your own analysis. Nothing here is a recommendation, and nothing you type leaves this browser.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>new Promise(r=>setTimeout(r,800))).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(!e.id)return;if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
