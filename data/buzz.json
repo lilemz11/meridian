@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-22T22:51:27+00:00",
+ "asOf": "2026-12-22T23:21:23+00:00",
  "notes": {
   "VKTX": {
    "client": "Obesity-drug stocks swing hard on deal rumors. If a client asks, the lesson is that a buyout premium can vanish overnight; a diversified health-care fund owns the whole GLP-1 race without betting on one outcome.",
@@ -46,7 +46,7 @@
  },
  "errors": [],
  "reddit": {
-  "asOf": "2026-12-22T22:51:27+00:00",
+  "asOf": "2026-12-22T23:21:23+00:00",
   "source": "https://apewisdom.io/all-stocks/",
   "items": [
    {
@@ -55,35 +55,35 @@
     "rank": 1,
     "rank24": 2,
     "mentions": 320,
-    "mentions24": 254,
-    "upvotes": 1572
+    "mentions24": 256,
+    "upvotes": 1589
    },
    {
     "ticker": "MU",
     "name": "Micron Technology",
     "rank": 4,
     "rank24": 3,
-    "mentions": 98,
-    "mentions24": 140,
-    "upvotes": 218
+    "mentions": 99,
+    "mentions24": 139,
+    "upvotes": 224
    },
    {
     "ticker": "AMD",
     "name": "AMD",
     "rank": 6,
     "rank24": 16,
-    "mentions": 56,
-    "mentions24": 25,
-    "upvotes": 199
+    "mentions": 55,
+    "mentions24": 27,
+    "upvotes": 208
    },
    {
     "ticker": "SPCX",
     "name": "SpaceX",
     "rank": 7,
-    "rank24": 11,
+    "rank24": 10,
     "mentions": 55,
-    "mentions24": 44,
-    "upvotes": 975
+    "mentions24": 43,
+    "upvotes": 1002
    },
    {
     "ticker": "XRX",
@@ -91,62 +91,62 @@
     "rank": 8,
     "rank24": 32,
     "mentions": 50,
-    "mentions24": 13,
-    "upvotes": 116
-   },
-   {
-    "ticker": "ASTS",
-    "name": "AST SpaceMobile",
-    "rank": 11,
-    "rank24": 4,
-    "mentions": 36,
-    "mentions24": 127,
-    "upvotes": 66
+    "mentions24": 15,
+    "upvotes": 119
    },
    {
     "ticker": "MSTR",
     "name": "MicroStrategy",
-    "rank": 12,
+    "rank": 11,
     "rank24": 14,
     "mentions": 35,
-    "mentions24": 34,
-    "upvotes": 73
+    "mentions24": 35,
+    "upvotes": 71
+   },
+   {
+    "ticker": "ASTS",
+    "name": "AST SpaceMobile",
+    "rank": 12,
+    "rank24": 4,
+    "mentions": 33,
+    "mentions24": 130,
+    "upvotes": 62
    },
    {
     "ticker": "GOOG",
     "name": "Alphabet (Google)",
     "rank": 13,
     "rank24": 6,
-    "mentions": 31,
-    "mentions24": 63,
-    "upvotes": 101
+    "mentions": 32,
+    "mentions24": 62,
+    "upvotes": 106
    },
    {
     "ticker": "GOOGL",
     "name": "Alphabet (Google)",
     "rank": 14,
     "rank24": 8,
-    "mentions": 31,
-    "mentions24": 56,
-    "upvotes": 81
+    "mentions": 30,
+    "mentions24": 57,
+    "upvotes": 58
    },
    {
     "ticker": "TSLA",
     "name": "Tesla",
     "rank": 15,
-    "rank24": 10,
+    "rank24": 12,
     "mentions": 28,
-    "mentions24": 29,
-    "upvotes": 78
+    "mentions24": 28,
+    "upvotes": 82
    },
    {
     "ticker": "SNDK",
     "name": "Sandisk",
     "rank": 16,
-    "rank24": 12,
+    "rank24": 11,
     "mentions": 28,
-    "mentions24": 32,
-    "upvotes": 68
+    "mentions24": 31,
+    "upvotes": 65
    },
    {
     "ticker": "ASML",
@@ -154,14 +154,14 @@
     "rank": 17,
     "rank24": 33,
     "mentions": 24,
-    "mentions24": 11,
-    "upvotes": 183
+    "mentions24": 12,
+    "upvotes": 179
    },
    {
     "ticker": "AMZN",
     "name": "Amazon",
-    "rank": 19,
-    "rank24": 18,
+    "rank": 18,
+    "rank24": 20,
     "mentions": 23,
     "mentions24": 15,
     "upvotes": 89
@@ -173,21 +173,21 @@
     "rank24": 29,
     "mentions": 20,
     "mentions24": 13,
-    "upvotes": 40
+    "upvotes": 38
    },
    {
     "ticker": "RDDT",
     "name": "Reddit",
     "rank": 23,
-    "rank24": 31,
-    "mentions": 20,
-    "mentions24": 18,
-    "upvotes": 36
+    "rank24": 28,
+    "mentions": 19,
+    "mentions24": 17,
+    "upvotes": 34
    },
    {
     "ticker": "INTC",
     "name": "Intel",
-    "rank": 25,
+    "rank": 26,
     "rank24": 57,
     "mentions": 15,
     "mentions24": 7,
@@ -197,7 +197,7 @@
     "ticker": "NBIS",
     "name": "Nebius Group",
     "rank": 30,
-    "rank24": 27,
+    "rank24": 23,
     "mentions": 13,
     "mentions24": 18,
     "upvotes": 33
@@ -209,34 +209,34 @@
     "rank24": 17,
     "mentions": 12,
     "mentions24": 20,
-    "upvotes": 44
+    "upvotes": 43
    },
    {
     "ticker": "BB",
     "name": "BlackBerry",
     "rank": 32,
-    "rank24": 74,
+    "rank24": 52,
     "mentions": 12,
     "mentions24": 6,
-    "upvotes": 159
+    "upvotes": 162
    },
    {
     "ticker": "IBKR",
     "name": "Interactive Brokers",
     "rank": 34,
-    "rank24": 60,
+    "rank24": 61,
     "mentions": 11,
     "mentions24": 10,
-    "upvotes": 179
+    "upvotes": 187
    },
    {
     "ticker": "SLS",
     "name": "Sellas Life Sciences",
     "rank": 36,
-    "rank24": 103,
+    "rank24": 104,
     "mentions": 11,
-    "mentions24": 2,
-    "upvotes": 87
+    "mentions24": 3,
+    "upvotes": 94
    },
    {
     "ticker": "AA",
@@ -245,22 +245,22 @@
     "rank24": 334,
     "mentions": 10,
     "mentions24": 1,
-    "upvotes": 257
+    "upvotes": 268
    },
    {
     "ticker": "AAPL",
     "name": "Apple",
     "rank": 39,
-    "rank24": 23,
+    "rank24": 24,
     "mentions": 9,
-    "mentions24": 13,
+    "mentions24": 12,
     "upvotes": 12
    },
    {
     "ticker": "GIS",
     "name": "General Mills",
-    "rank": 45,
-    "rank24": 163,
+    "rank": 44,
+    "rank24": 164,
     "mentions": 8,
     "mentions24": 1,
     "upvotes": 12
@@ -268,8 +268,8 @@
    {
     "ticker": "OI",
     "name": "O-I Glass",
-    "rank": 46,
-    "rank24": 64,
+    "rank": 45,
+    "rank24": 97,
     "mentions": 8,
     "mentions24": 2,
     "upvotes": 19
@@ -277,16 +277,34 @@
    {
     "ticker": "NKE",
     "name": "Nike",
-    "rank": 53,
-    "rank24": 90,
-    "mentions": 6,
+    "rank": 50,
+    "rank24": 89,
+    "mentions": 7,
     "mentions24": 4,
-    "upvotes": 8
+    "upvotes": 9
+   },
+   {
+    "ticker": "PLTR",
+    "name": "Palantir",
+    "rank": 51,
+    "rank24": 18,
+    "mentions": 7,
+    "mentions24": 20,
+    "upvotes": 21
+   },
+   {
+    "ticker": "JPM",
+    "name": "JPMorgan Chase",
+    "rank": 55,
+    "rank24": 60,
+    "mentions": 6,
+    "mentions24": 3,
+    "upvotes": 244
    },
    {
     "ticker": "SNAP",
     "name": "Snap",
-    "rank": 54,
+    "rank": 56,
     "rank24": 258,
     "mentions": 6,
     "mentions24": 0,
@@ -295,34 +313,25 @@
    {
     "ticker": "PANW",
     "name": "Palo Alto Networks",
-    "rank": 55,
-    "rank24": 44,
+    "rank": 57,
+    "rank24": 43,
     "mentions": 6,
     "mentions24": 8,
     "upvotes": 11
    },
    {
-    "ticker": "PLTR",
-    "name": "Palantir",
-    "rank": 57,
-    "rank24": 19,
-    "mentions": 6,
-    "mentions24": 20,
-    "upvotes": 18
-   },
-   {
     "ticker": "IREN",
     "name": "Iris Energy",
-    "rank": 60,
+    "rank": 61,
     "rank24": 54,
     "mentions": 6,
     "mentions24": 5,
-    "upvotes": 14
+    "upvotes": 15
    },
    {
     "ticker": "RR",
     "name": "Richtech Robotics",
-    "rank": 61,
+    "rank": 62,
     "rank24": 116,
     "mentions": 6,
     "mentions24": 4,
@@ -331,7 +340,7 @@
    {
     "ticker": "TP",
     "name": "Ticketplus",
-    "rank": 62,
+    "rank": 63,
     "rank24": 56,
     "mentions": 6,
     "mentions24": 4,
@@ -340,8 +349,8 @@
    {
     "ticker": "DOW",
     "name": "Dow",
-    "rank": 63,
-    "rank24": 158,
+    "rank": 64,
+    "rank24": 159,
     "mentions": 5,
     "mentions24": 0,
     "upvotes": 10
@@ -349,26 +358,17 @@
    {
     "ticker": "LRCX",
     "name": "Lam Research",
-    "rank": 64,
-    "rank24": 175,
+    "rank": 65,
+    "rank24": 176,
     "mentions": 5,
     "mentions24": 2,
     "upvotes": 10
    },
    {
-    "ticker": "JPM",
-    "name": "JPMorgan Chase",
-    "rank": 65,
-    "rank24": 59,
-    "mentions": 5,
-    "mentions24": 3,
-    "upvotes": 209
-   },
-   {
     "ticker": "SMCI",
     "name": "Supermicro",
     "rank": 66,
-    "rank24": 225,
+    "rank24": 227,
     "mentions": 5,
     "mentions24": 1,
     "upvotes": 32
@@ -388,7 +388,7 @@
     "rank": 70,
     "rank24": 34,
     "mentions": 5,
-    "mentions24": 11,
+    "mentions24": 12,
     "upvotes": 6
    },
    {
@@ -404,7 +404,7 @@
     "ticker": "SOC",
     "name": "Sable Offshore",
     "rank": 72,
-    "rank24": 551,
+    "rank24": 554,
     "mentions": 5,
     "mentions24": 0,
     "upvotes": 7
@@ -412,15 +412,15 @@
   ]
  },
  "stocktwits": {
-  "asOf": "2026-12-22T22:51:27+00:00",
+  "asOf": "2026-12-22T23:21:23+00:00",
   "source": "https://stocktwits.com/sentiment/trending",
   "items": [
    {
     "ticker": "MSTR",
     "name": "Strategy",
-    "rank": 1,
-    "score": 14.52,
-    "watchers": 85379,
+    "rank": 2,
+    "score": 12.77,
+    "watchers": 85384,
     "sector": "Finance",
     "industry": "FinancialConglomerates",
     "mcap": 24488.105337,
@@ -430,9 +430,9 @@
    {
     "ticker": "BMNR",
     "name": "BitMine Immersion Technologies Inc",
-    "rank": 4,
-    "score": 11.44,
-    "watchers": 29550,
+    "rank": 3,
+    "score": 11.29,
+    "watchers": 29552,
     "sector": "Finance",
     "industry": "FinancialConglomerates",
     "mcap": 7974.7208,
@@ -440,35 +440,35 @@
     "summaryAt": "2026-12-22T22:38:18Z"
    },
    {
-    "ticker": "IREN",
-    "name": "IREN Limited",
-    "rank": 6,
-    "score": 9.91,
-    "watchers": 56827,
-    "sector": "TechnologyServices",
-    "industry": "DataProcessingServices",
-    "mcap": 5728.824398,
-    "summary": "Traders are linking IREN's sharp selloff to the chip-export bill and possible limits on remote GPU access, though some argue the company's largely U.S.-based business has limited China exposure. Discussion also points to dilution and funding concerns and weakness across neocloud stocks, with bearish frustration competing against dip-buying and short-squeeze hopes.",
-    "summaryAt": "2026-12-22T22:33:24Z"
-   },
-   {
     "ticker": "HOOD",
     "name": "Robinhood Markets Inc",
-    "rank": 8,
-    "score": 9.22,
-    "watchers": 102626,
+    "rank": 6,
+    "score": 9.21,
+    "watchers": 102627,
     "sector": "Finance",
     "industry": "InvestmentBanksOrBrokers",
     "mcap": 67581.87,
-    "summary": "Robinhood's rebound has traders focused on whether it can clear the $75-$78 resistance area; some point to bullish call activity, a possible crypto recovery, and the proposed crypto-custody trust-bank charter as supportive themes. Bulls see breakout potential, while skeptics cite resistance and the stock's position below longer-term moving averages.",
-    "summaryAt": "2026-12-22T22:33:26Z"
+    "summary": "HOOD's rebound and attempt to clear resistance around $75 are driving discussion, with traders split between expecting a breakout and calling the move a possible fake pump. Some link the stock's swings to Bitcoin and crypto sentiment, while others point to its crypto-custody trust-bank application and insider buying as supportive developments.",
+    "summaryAt": "2026-12-22T22:53:19Z"
+   },
+   {
+    "ticker": "IREN",
+    "name": "IREN Limited",
+    "rank": 7,
+    "score": 9.03,
+    "watchers": 56826,
+    "sector": "TechnologyServices",
+    "industry": "DataProcessingServices",
+    "mcap": 5728.824398,
+    "summary": "IREN's sharp selloff is being linked by traders to proposed U.S. chip-export rules that could restrict remote GPU access to China, though some argue the company has limited exposure. The debate also centers on broader neocloud weakness and concerns about financing, dilution and debt, countered by bullish views of IREN's power and data-center assets.",
+    "summaryAt": "2026-12-22T22:53:23Z"
    },
    {
     "ticker": "COIN",
     "name": "Coinbase Global Inc",
-    "rank": 9,
-    "score": 9.07,
-    "watchers": 139416,
+    "rank": 8,
+    "score": 8.39,
+    "watchers": 139417,
     "sector": "Finance",
     "industry": "InvestmentBanksOrBrokers",
     "mcap": 25637.043311,
@@ -478,8 +478,8 @@
    {
     "ticker": "MP",
     "name": "MP Materials Corporation",
-    "rank": 10,
-    "score": 8.24,
+    "rank": 9,
+    "score": 8.14,
     "watchers": 36894,
     "sector": "NonEnergyMinerals",
     "industry": "OtherMetalsOrMinerals",
@@ -490,9 +490,9 @@
    {
     "ticker": "ASST",
     "name": "Strive Inc.",
-    "rank": 11,
-    "score": 7.83,
-    "watchers": 20081,
+    "rank": 10,
+    "score": 8.02,
+    "watchers": 20087,
     "sector": "Finance",
     "industry": "FinancialConglomerates",
     "mcap": 1221.821605,
@@ -502,9 +502,9 @@
    {
     "ticker": "SPCX",
     "name": "SpaceX",
-    "rank": 13,
-    "score": 7.34,
-    "watchers": 117674,
+    "rank": 12,
+    "score": 7.66,
+    "watchers": 117681,
     "sector": "Communications",
     "industry": "SpecialtyTelecommunications",
     "mcap": 2061198.066425,
@@ -515,19 +515,31 @@
     "ticker": "KODK",
     "name": "Eastman Kodak Co.",
     "rank": 14,
-    "score": 6.86,
-    "watchers": 37716,
+    "score": 7.02,
+    "watchers": 37717,
     "sector": "ProducerManufacturing",
     "industry": "IndustrialMachinery",
     "mcap": 1000.619966,
-    "summary": "Kodak's return to microfilm is drawing attention as traders connect offline record preservation with cybersecurity and data-security concerns, alongside a sharp rise in trading activity and share momentum. Some see a potential new market, while skeptics argue the demand case is speculative and the rally may be hype-driven.",
-    "summaryAt": "2026-12-22T22:33:19Z"
+    "summary": "Kodak's return to microfilm is driving discussion, with traders framing offline archival storage as a potential beneficiary of cybersecurity concerns and backing up the thesis with unusually high volume and call activity. Some see momentum building, while skeptics question whether microfilm demand can justify the rally and warn it may be hype.",
+    "summaryAt": "2026-12-22T22:53:16Z"
+   },
+   {
+    "ticker": "FLO",
+    "name": "Flowers Foods, Inc.",
+    "rank": 17,
+    "score": 5.59,
+    "watchers": 1718,
+    "sector": "ConsumerNonDurables",
+    "industry": "FoodSpecialtyOrCandy",
+    "mcap": 967.091337,
+    "summary": null,
+    "summaryAt": null
    },
    {
     "ticker": "GILD",
     "name": "Gilead Sciences, Inc.",
-    "rank": 16,
-    "score": 6.07,
+    "rank": 22,
+    "score": 4.71,
     "watchers": 77710,
     "sector": "HealthTechnology",
     "industry": "Biotechnology",
@@ -536,35 +548,11 @@
     "summaryAt": null
    },
    {
-    "ticker": "XERS",
-    "name": "Xeris Biopharma Holdings Inc",
-    "rank": 18,
-    "score": 5.4,
-    "watchers": 11038,
-    "sector": "HealthTechnology",
-    "industry": "Biotechnology",
-    "mcap": 3789.198528,
-    "summary": null,
-    "summaryAt": null
-   },
-   {
-    "ticker": "COHR",
-    "name": "Coherent Corp",
-    "rank": 25,
-    "score": 4.33,
-    "watchers": 12557,
-    "sector": "ElectronicTechnology",
-    "industry": "Semiconductors",
-    "mcap": 56042.624262,
-    "summary": null,
-    "summaryAt": null
-   },
-   {
     "ticker": "GLW",
     "name": "Corning, Inc.",
-    "rank": 26,
+    "rank": 24,
     "score": 4.16,
-    "watchers": 16598,
+    "watchers": 16599,
     "sector": "ElectronicTechnology",
     "industry": "ElectronicComponents",
     "mcap": 95382.949247,
@@ -572,26 +560,38 @@
     "summaryAt": null
    },
    {
-    "ticker": "LUNR",
-    "name": "Intuitive Machines Inc",
-    "rank": 29,
-    "score": 4.03,
-    "watchers": 39381,
-    "sector": "ElectronicTechnology",
-    "industry": "AerospaceAndDefense",
-    "mcap": 2603.234677,
+    "ticker": "AMAT",
+    "name": "Applied Materials Inc.",
+    "rank": 26,
+    "score": 3.94,
+    "watchers": 36826,
+    "sector": "ProducerManufacturing",
+    "industry": "IndustrialMachinery",
+    "mcap": 250109.783295,
     "summary": null,
     "summaryAt": null
    },
    {
-    "ticker": "WYFI",
-    "name": "WhiteFiber, Inc.",
-    "rank": 30,
-    "score": 3.99,
-    "watchers": 7114,
+    "ticker": "SNAP",
+    "name": "Snap Inc",
+    "rank": 27,
+    "score": 3.9,
+    "watchers": 234155,
     "sector": "TechnologyServices",
-    "industry": "DataProcessingServices",
-    "mcap": 447.895865,
+    "industry": "PackagedSoftware",
+    "mcap": 10031.410319,
+    "summary": null,
+    "summaryAt": null
+   },
+   {
+    "ticker": "ANT",
+    "name": "Anthropic",
+    "rank": 28,
+    "score": 3.86,
+    "watchers": 54872,
+    "sector": "TechnologyServices",
+    "industry": "PackagedSoftware",
+    "mcap": 1984946.37916,
     "summary": null,
     "summaryAt": null
    }
@@ -688,7 +688,7 @@
   },
   "JPM": {
    "first": "2026-12-21",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "IBKR": {
    "first": "2026-12-21",
@@ -5740,538 +5740,6 @@
     "mixMonth": "Oct '26"
    }
   },
-  "IREN": {
-   "quote": {
-    "price": 12.34,
-    "asOf": "2026-12-22T21:00+00:00",
-    "prev": 13.5,
-    "hi52": 70.707,
-    "lo52": 11.07,
-    "volume": 76727091,
-    "exchange": "NasdaqGS",
-    "closes": [
-     [
-      "2026-06-25",
-      47.74
-     ],
-     [
-      "2026-06-26",
-      47.21
-     ],
-     [
-      "2026-06-29",
-      45.91
-     ],
-     [
-      "2026-06-30",
-      45.73
-     ],
-     [
-      "2026-07-01",
-      43.32
-     ],
-     [
-      "2026-07-02",
-      38.82
-     ],
-     [
-      "2026-07-06",
-      43.91
-     ],
-     [
-      "2026-07-07",
-      39.81
-     ],
-     [
-      "2026-07-08",
-      43.01
-     ],
-     [
-      "2026-07-09",
-      41.72
-     ],
-     [
-      "2026-07-10",
-      41.14
-     ],
-     [
-      "2026-07-13",
-      38.98
-     ],
-     [
-      "2026-07-14",
-      38.59
-     ],
-     [
-      "2026-07-15",
-      38.28
-     ],
-     [
-      "2026-07-16",
-      34.83
-     ],
-     [
-      "2026-07-17",
-      33.62
-     ],
-     [
-      "2026-07-20",
-      40.2
-     ],
-     [
-      "2026-07-21",
-      41.29
-     ],
-     [
-      "2026-07-22",
-      41.28
-     ],
-     [
-      "2026-07-23",
-      40.58
-     ],
-     [
-      "2026-07-24",
-      37.07
-     ],
-     [
-      "2026-07-27",
-      36.29
-     ],
-     [
-      "2026-07-28",
-      33.93
-     ],
-     [
-      "2026-07-29",
-      29.31
-     ],
-     [
-      "2026-07-30",
-      38.26
-     ],
-     [
-      "2026-07-31",
-      36.8
-     ],
-     [
-      "2026-08-03",
-      39.75
-     ],
-     [
-      "2026-08-04",
-      40.85
-     ],
-     [
-      "2026-08-05",
-      38.89
-     ],
-     [
-      "2026-08-06",
-      37.93
-     ],
-     [
-      "2026-08-07",
-      41.23
-     ],
-     [
-      "2026-08-10",
-      38.74
-     ],
-     [
-      "2026-08-11",
-      39.75
-     ],
-     [
-      "2026-08-12",
-      43.67
-     ],
-     [
-      "2026-08-13",
-      44.76
-     ],
-     [
-      "2026-08-14",
-      44.06
-     ],
-     [
-      "2026-08-17",
-      44.9
-     ],
-     [
-      "2026-08-18",
-      42.0
-     ],
-     [
-      "2026-08-19",
-      42.84
-     ],
-     [
-      "2026-08-20",
-      42.6
-     ],
-     [
-      "2026-08-21",
-      41.88
-     ],
-     [
-      "2026-08-24",
-      39.81
-     ],
-     [
-      "2026-08-25",
-      42.21
-     ],
-     [
-      "2026-08-26",
-      39.58
-     ],
-     [
-      "2026-08-27",
-      40.53
-     ],
-     [
-      "2026-08-28",
-      35.45
-     ],
-     [
-      "2026-08-31",
-      37.12
-     ],
-     [
-      "2026-09-01",
-      36.82
-     ],
-     [
-      "2026-09-02",
-      39.6
-     ],
-     [
-      "2026-09-03",
-      41.65
-     ],
-     [
-      "2026-09-04",
-      44.68
-     ],
-     [
-      "2026-09-08",
-      46.93
-     ],
-     [
-      "2026-09-09",
-      45.37
-     ],
-     [
-      "2026-09-10",
-      43.64
-     ],
-     [
-      "2026-09-11",
-      43.83
-     ],
-     [
-      "2026-09-14",
-      43.17
-     ],
-     [
-      "2026-09-15",
-      41.58
-     ],
-     [
-      "2026-09-16",
-      42.62
-     ],
-     [
-      "2026-09-17",
-      43.48
-     ],
-     [
-      "2026-09-18",
-      46.68
-     ],
-     [
-      "2026-09-21",
-      47.23
-     ],
-     [
-      "2026-09-22",
-      48.55
-     ],
-     [
-      "2026-09-23",
-      47.05
-     ],
-     [
-      "2026-09-24",
-      46.15
-     ],
-     [
-      "2026-09-25",
-      44.12
-     ],
-     [
-      "2026-09-28",
-      41.72
-     ],
-     [
-      "2026-09-29",
-      41.38
-     ],
-     [
-      "2026-09-30",
-      40.88
-     ],
-     [
-      "2026-10-01",
-      40.65
-     ],
-     [
-      "2026-10-02",
-      41.76
-     ],
-     [
-      "2026-10-05",
-      40.48
-     ],
-     [
-      "2026-10-06",
-      41.28
-     ],
-     [
-      "2026-10-07",
-      38.69
-     ],
-     [
-      "2026-10-08",
-      35.71
-     ],
-     [
-      "2026-10-09",
-      35.19
-     ],
-     [
-      "2026-10-12",
-      34.8
-     ],
-     [
-      "2026-10-13",
-      34.8
-     ],
-     [
-      "2026-10-14",
-      30.56
-     ],
-     [
-      "2026-10-15",
-      30.39
-     ],
-     [
-      "2026-10-16",
-      26.99
-     ],
-     [
-      "2026-10-19",
-      27.73
-     ],
-     [
-      "2026-10-20",
-      26.62
-     ],
-     [
-      "2026-10-21",
-      27.84
-     ],
-     [
-      "2026-10-22",
-      25.51
-     ],
-     [
-      "2026-10-23",
-      24.91
-     ],
-     [
-      "2026-10-26",
-      25.43
-     ],
-     [
-      "2026-10-27",
-      27.44
-     ],
-     [
-      "2026-10-28",
-      28.84
-     ],
-     [
-      "2026-10-29",
-      26.25
-     ],
-     [
-      "2026-10-30",
-      23.95
-     ],
-     [
-      "2026-11-02",
-      22.02
-     ],
-     [
-      "2026-11-03",
-      24.46
-     ],
-     [
-      "2026-11-04",
-      21.71
-     ],
-     [
-      "2026-11-05",
-      18.03
-     ],
-     [
-      "2026-11-06",
-      21.64
-     ],
-     [
-      "2026-11-09",
-      21.41
-     ],
-     [
-      "2026-11-10",
-      19.73
-     ],
-     [
-      "2026-11-11",
-      20.84
-     ],
-     [
-      "2026-11-12",
-      19.48
-     ],
-     [
-      "2026-11-13",
-      18.17
-     ],
-     [
-      "2026-11-16",
-      16.39
-     ],
-     [
-      "2026-11-17",
-      15.81
-     ],
-     [
-      "2026-11-18",
-      15.24
-     ],
-     [
-      "2026-11-19",
-      14.41
-     ],
-     [
-      "2026-11-20",
-      11.82
-     ],
-     [
-      "2026-11-23",
-      14.64
-     ],
-     [
-      "2026-11-24",
-      12.95
-     ],
-     [
-      "2026-11-25",
-      12.85
-     ],
-     [
-      "2026-11-27",
-      13.61
-     ],
-     [
-      "2026-11-30",
-      14.89
-     ],
-     [
-      "2026-12-01",
-      15.78
-     ],
-     [
-      "2026-12-02",
-      16.26
-     ],
-     [
-      "2026-12-03",
-      16.3
-     ],
-     [
-      "2026-12-04",
-      14.48
-     ],
-     [
-      "2026-12-07",
-      13.27
-     ],
-     [
-      "2026-12-08",
-      13.35
-     ],
-     [
-      "2026-12-09",
-      14.29
-     ],
-     [
-      "2026-12-10",
-      13.74
-     ],
-     [
-      "2026-12-11",
-      12.06
-     ],
-     [
-      "2026-12-14",
-      11.54
-     ],
-     [
-      "2026-12-15",
-      11.84
-     ],
-     [
-      "2026-12-16",
-      12.29
-     ],
-     [
-      "2026-12-17",
-      13.19
-     ],
-     [
-      "2026-12-18",
-      14.18
-     ],
-     [
-      "2026-12-21",
-      13.5
-     ],
-     [
-      "2026-12-22",
-      12.34
-     ]
-    ]
-   },
-   "ratings": {
-    "analysts": 22,
-    "consensus": "Buy",
-    "avg": 48.15,
-    "source": "https://stockanalysis.com/stocks/iren/forecast/",
-    "asOf": "2026-12-22T22:14+00:00",
-    "low": 20.0,
-    "high": 80.0,
-    "sb": 13,
-    "b": 3,
-    "h": 4,
-    "s": 0,
-    "ss": 0,
-    "mixMonth": "Nov '26"
-   }
-  },
   "HOOD": {
    "quote": {
     "price": 75.31,
@@ -6801,6 +6269,538 @@
     "h": 6,
     "s": 0,
     "ss": 1,
+    "mixMonth": "Nov '26"
+   }
+  },
+  "IREN": {
+   "quote": {
+    "price": 12.34,
+    "asOf": "2026-12-22T21:00+00:00",
+    "prev": 13.5,
+    "hi52": 70.707,
+    "lo52": 11.07,
+    "volume": 76727091,
+    "exchange": "NasdaqGS",
+    "closes": [
+     [
+      "2026-06-25",
+      47.74
+     ],
+     [
+      "2026-06-26",
+      47.21
+     ],
+     [
+      "2026-06-29",
+      45.91
+     ],
+     [
+      "2026-06-30",
+      45.73
+     ],
+     [
+      "2026-07-01",
+      43.32
+     ],
+     [
+      "2026-07-02",
+      38.82
+     ],
+     [
+      "2026-07-06",
+      43.91
+     ],
+     [
+      "2026-07-07",
+      39.81
+     ],
+     [
+      "2026-07-08",
+      43.01
+     ],
+     [
+      "2026-07-09",
+      41.72
+     ],
+     [
+      "2026-07-10",
+      41.14
+     ],
+     [
+      "2026-07-13",
+      38.98
+     ],
+     [
+      "2026-07-14",
+      38.59
+     ],
+     [
+      "2026-07-15",
+      38.28
+     ],
+     [
+      "2026-07-16",
+      34.83
+     ],
+     [
+      "2026-07-17",
+      33.62
+     ],
+     [
+      "2026-07-20",
+      40.2
+     ],
+     [
+      "2026-07-21",
+      41.29
+     ],
+     [
+      "2026-07-22",
+      41.28
+     ],
+     [
+      "2026-07-23",
+      40.58
+     ],
+     [
+      "2026-07-24",
+      37.07
+     ],
+     [
+      "2026-07-27",
+      36.29
+     ],
+     [
+      "2026-07-28",
+      33.93
+     ],
+     [
+      "2026-07-29",
+      29.31
+     ],
+     [
+      "2026-07-30",
+      38.26
+     ],
+     [
+      "2026-07-31",
+      36.8
+     ],
+     [
+      "2026-08-03",
+      39.75
+     ],
+     [
+      "2026-08-04",
+      40.85
+     ],
+     [
+      "2026-08-05",
+      38.89
+     ],
+     [
+      "2026-08-06",
+      37.93
+     ],
+     [
+      "2026-08-07",
+      41.23
+     ],
+     [
+      "2026-08-10",
+      38.74
+     ],
+     [
+      "2026-08-11",
+      39.75
+     ],
+     [
+      "2026-08-12",
+      43.67
+     ],
+     [
+      "2026-08-13",
+      44.76
+     ],
+     [
+      "2026-08-14",
+      44.06
+     ],
+     [
+      "2026-08-17",
+      44.9
+     ],
+     [
+      "2026-08-18",
+      42.0
+     ],
+     [
+      "2026-08-19",
+      42.84
+     ],
+     [
+      "2026-08-20",
+      42.6
+     ],
+     [
+      "2026-08-21",
+      41.88
+     ],
+     [
+      "2026-08-24",
+      39.81
+     ],
+     [
+      "2026-08-25",
+      42.21
+     ],
+     [
+      "2026-08-26",
+      39.58
+     ],
+     [
+      "2026-08-27",
+      40.53
+     ],
+     [
+      "2026-08-28",
+      35.45
+     ],
+     [
+      "2026-08-31",
+      37.12
+     ],
+     [
+      "2026-09-01",
+      36.82
+     ],
+     [
+      "2026-09-02",
+      39.6
+     ],
+     [
+      "2026-09-03",
+      41.65
+     ],
+     [
+      "2026-09-04",
+      44.68
+     ],
+     [
+      "2026-09-08",
+      46.93
+     ],
+     [
+      "2026-09-09",
+      45.37
+     ],
+     [
+      "2026-09-10",
+      43.64
+     ],
+     [
+      "2026-09-11",
+      43.83
+     ],
+     [
+      "2026-09-14",
+      43.17
+     ],
+     [
+      "2026-09-15",
+      41.58
+     ],
+     [
+      "2026-09-16",
+      42.62
+     ],
+     [
+      "2026-09-17",
+      43.48
+     ],
+     [
+      "2026-09-18",
+      46.68
+     ],
+     [
+      "2026-09-21",
+      47.23
+     ],
+     [
+      "2026-09-22",
+      48.55
+     ],
+     [
+      "2026-09-23",
+      47.05
+     ],
+     [
+      "2026-09-24",
+      46.15
+     ],
+     [
+      "2026-09-25",
+      44.12
+     ],
+     [
+      "2026-09-28",
+      41.72
+     ],
+     [
+      "2026-09-29",
+      41.38
+     ],
+     [
+      "2026-09-30",
+      40.88
+     ],
+     [
+      "2026-10-01",
+      40.65
+     ],
+     [
+      "2026-10-02",
+      41.76
+     ],
+     [
+      "2026-10-05",
+      40.48
+     ],
+     [
+      "2026-10-06",
+      41.28
+     ],
+     [
+      "2026-10-07",
+      38.69
+     ],
+     [
+      "2026-10-08",
+      35.71
+     ],
+     [
+      "2026-10-09",
+      35.19
+     ],
+     [
+      "2026-10-12",
+      34.8
+     ],
+     [
+      "2026-10-13",
+      34.8
+     ],
+     [
+      "2026-10-14",
+      30.56
+     ],
+     [
+      "2026-10-15",
+      30.39
+     ],
+     [
+      "2026-10-16",
+      26.99
+     ],
+     [
+      "2026-10-19",
+      27.73
+     ],
+     [
+      "2026-10-20",
+      26.62
+     ],
+     [
+      "2026-10-21",
+      27.84
+     ],
+     [
+      "2026-10-22",
+      25.51
+     ],
+     [
+      "2026-10-23",
+      24.91
+     ],
+     [
+      "2026-10-26",
+      25.43
+     ],
+     [
+      "2026-10-27",
+      27.44
+     ],
+     [
+      "2026-10-28",
+      28.84
+     ],
+     [
+      "2026-10-29",
+      26.25
+     ],
+     [
+      "2026-10-30",
+      23.95
+     ],
+     [
+      "2026-11-02",
+      22.02
+     ],
+     [
+      "2026-11-03",
+      24.46
+     ],
+     [
+      "2026-11-04",
+      21.71
+     ],
+     [
+      "2026-11-05",
+      18.03
+     ],
+     [
+      "2026-11-06",
+      21.64
+     ],
+     [
+      "2026-11-09",
+      21.41
+     ],
+     [
+      "2026-11-10",
+      19.73
+     ],
+     [
+      "2026-11-11",
+      20.84
+     ],
+     [
+      "2026-11-12",
+      19.48
+     ],
+     [
+      "2026-11-13",
+      18.17
+     ],
+     [
+      "2026-11-16",
+      16.39
+     ],
+     [
+      "2026-11-17",
+      15.81
+     ],
+     [
+      "2026-11-18",
+      15.24
+     ],
+     [
+      "2026-11-19",
+      14.41
+     ],
+     [
+      "2026-11-20",
+      11.82
+     ],
+     [
+      "2026-11-23",
+      14.64
+     ],
+     [
+      "2026-11-24",
+      12.95
+     ],
+     [
+      "2026-11-25",
+      12.85
+     ],
+     [
+      "2026-11-27",
+      13.61
+     ],
+     [
+      "2026-11-30",
+      14.89
+     ],
+     [
+      "2026-12-01",
+      15.78
+     ],
+     [
+      "2026-12-02",
+      16.26
+     ],
+     [
+      "2026-12-03",
+      16.3
+     ],
+     [
+      "2026-12-04",
+      14.48
+     ],
+     [
+      "2026-12-07",
+      13.27
+     ],
+     [
+      "2026-12-08",
+      13.35
+     ],
+     [
+      "2026-12-09",
+      14.29
+     ],
+     [
+      "2026-12-10",
+      13.74
+     ],
+     [
+      "2026-12-11",
+      12.06
+     ],
+     [
+      "2026-12-14",
+      11.54
+     ],
+     [
+      "2026-12-15",
+      11.84
+     ],
+     [
+      "2026-12-16",
+      12.29
+     ],
+     [
+      "2026-12-17",
+      13.19
+     ],
+     [
+      "2026-12-18",
+      14.18
+     ],
+     [
+      "2026-12-21",
+      13.5
+     ],
+     [
+      "2026-12-22",
+      12.34
+     ]
+    ]
+   },
+   "ratings": {
+    "analysts": 22,
+    "consensus": "Buy",
+    "avg": 48.15,
+    "source": "https://stockanalysis.com/stocks/iren/forecast/",
+    "asOf": "2026-12-22T22:14+00:00",
+    "low": 20.0,
+    "high": 80.0,
+    "sb": 13,
+    "b": 3,
+    "h": 4,
+    "s": 0,
+    "ss": 0,
     "mixMonth": "Nov '26"
    }
   },
@@ -8921,6 +8921,538 @@
     "asOf": "2026-12-22T21:01+00:00"
    }
   },
+  "FLO": {
+   "quote": {
+    "price": 5.33,
+    "asOf": "2026-12-22T21:00+00:00",
+    "prev": 4.56,
+    "hi52": 12.14,
+    "lo52": 3.92,
+    "volume": 25445584,
+    "exchange": "NYSE",
+    "closes": [
+     [
+      "2026-06-25",
+      7.6
+     ],
+     [
+      "2026-06-26",
+      7.97
+     ],
+     [
+      "2026-06-29",
+      8.05
+     ],
+     [
+      "2026-06-30",
+      7.9
+     ],
+     [
+      "2026-07-01",
+      8.41
+     ],
+     [
+      "2026-07-02",
+      8.63
+     ],
+     [
+      "2026-07-06",
+      8.61
+     ],
+     [
+      "2026-07-07",
+      8.6
+     ],
+     [
+      "2026-07-08",
+      8.37
+     ],
+     [
+      "2026-07-09",
+      8.08
+     ],
+     [
+      "2026-07-10",
+      8.34
+     ],
+     [
+      "2026-07-13",
+      8.29
+     ],
+     [
+      "2026-07-14",
+      8.29
+     ],
+     [
+      "2026-07-15",
+      8.25
+     ],
+     [
+      "2026-07-16",
+      8.65
+     ],
+     [
+      "2026-07-17",
+      8.49
+     ],
+     [
+      "2026-07-20",
+      8.49
+     ],
+     [
+      "2026-07-21",
+      8.5
+     ],
+     [
+      "2026-07-22",
+      8.26
+     ],
+     [
+      "2026-07-23",
+      7.75
+     ],
+     [
+      "2026-07-24",
+      7.74
+     ],
+     [
+      "2026-07-27",
+      7.64
+     ],
+     [
+      "2026-07-28",
+      7.54
+     ],
+     [
+      "2026-07-29",
+      7.46
+     ],
+     [
+      "2026-07-30",
+      7.14
+     ],
+     [
+      "2026-07-31",
+      7.02
+     ],
+     [
+      "2026-08-03",
+      7.22
+     ],
+     [
+      "2026-08-04",
+      7.33
+     ],
+     [
+      "2026-08-05",
+      7.39
+     ],
+     [
+      "2026-08-06",
+      7.24
+     ],
+     [
+      "2026-08-07",
+      7.4
+     ],
+     [
+      "2026-08-10",
+      7.14
+     ],
+     [
+      "2026-08-11",
+      7.16
+     ],
+     [
+      "2026-08-12",
+      7.17
+     ],
+     [
+      "2026-08-13",
+      7.53
+     ],
+     [
+      "2026-08-14",
+      7.52
+     ],
+     [
+      "2026-08-17",
+      7.31
+     ],
+     [
+      "2026-08-18",
+      7.38
+     ],
+     [
+      "2026-08-19",
+      7.46
+     ],
+     [
+      "2026-08-20",
+      7.1
+     ],
+     [
+      "2026-08-21",
+      6.95
+     ],
+     [
+      "2026-08-24",
+      7.28
+     ],
+     [
+      "2026-08-25",
+      7.11
+     ],
+     [
+      "2026-08-26",
+      7.17
+     ],
+     [
+      "2026-08-27",
+      6.98
+     ],
+     [
+      "2026-08-28",
+      7.1
+     ],
+     [
+      "2026-08-31",
+      6.92
+     ],
+     [
+      "2026-09-01",
+      6.69
+     ],
+     [
+      "2026-09-02",
+      6.68
+     ],
+     [
+      "2026-09-03",
+      6.45
+     ],
+     [
+      "2026-09-04",
+      6.27
+     ],
+     [
+      "2026-09-08",
+      6.32
+     ],
+     [
+      "2026-09-09",
+      6.21
+     ],
+     [
+      "2026-09-10",
+      6.11
+     ],
+     [
+      "2026-09-11",
+      6.09
+     ],
+     [
+      "2026-09-14",
+      6.0
+     ],
+     [
+      "2026-09-15",
+      6.14
+     ],
+     [
+      "2026-09-16",
+      6.15
+     ],
+     [
+      "2026-09-17",
+      6.09
+     ],
+     [
+      "2026-09-18",
+      5.94
+     ],
+     [
+      "2026-09-21",
+      5.96
+     ],
+     [
+      "2026-09-22",
+      5.88
+     ],
+     [
+      "2026-09-23",
+      5.81
+     ],
+     [
+      "2026-09-24",
+      5.81
+     ],
+     [
+      "2026-09-25",
+      5.74
+     ],
+     [
+      "2026-09-28",
+      5.65
+     ],
+     [
+      "2026-09-29",
+      5.68
+     ],
+     [
+      "2026-09-30",
+      5.55
+     ],
+     [
+      "2026-10-01",
+      5.56
+     ],
+     [
+      "2026-10-02",
+      5.57
+     ],
+     [
+      "2026-10-05",
+      5.6
+     ],
+     [
+      "2026-10-06",
+      5.74
+     ],
+     [
+      "2026-10-07",
+      5.84
+     ],
+     [
+      "2026-10-08",
+      5.94
+     ],
+     [
+      "2026-10-09",
+      5.81
+     ],
+     [
+      "2026-10-12",
+      6.04
+     ],
+     [
+      "2026-10-13",
+      5.97
+     ],
+     [
+      "2026-10-14",
+      5.97
+     ],
+     [
+      "2026-10-15",
+      6.12
+     ],
+     [
+      "2026-10-16",
+      6.11
+     ],
+     [
+      "2026-10-19",
+      5.98
+     ],
+     [
+      "2026-10-20",
+      6.0
+     ],
+     [
+      "2026-10-21",
+      5.81
+     ],
+     [
+      "2026-10-22",
+      6.42
+     ],
+     [
+      "2026-10-23",
+      6.15
+     ],
+     [
+      "2026-10-26",
+      6.14
+     ],
+     [
+      "2026-10-27",
+      6.2
+     ],
+     [
+      "2026-10-28",
+      6.14
+     ],
+     [
+      "2026-10-29",
+      6.18
+     ],
+     [
+      "2026-10-30",
+      6.27
+     ],
+     [
+      "2026-11-02",
+      6.77
+     ],
+     [
+      "2026-11-03",
+      6.72
+     ],
+     [
+      "2026-11-04",
+      7.1
+     ],
+     [
+      "2026-11-05",
+      7.1
+     ],
+     [
+      "2026-11-06",
+      6.71
+     ],
+     [
+      "2026-11-09",
+      6.4
+     ],
+     [
+      "2026-11-10",
+      6.45
+     ],
+     [
+      "2026-11-11",
+      6.25
+     ],
+     [
+      "2026-11-12",
+      6.01
+     ],
+     [
+      "2026-11-13",
+      5.53
+     ],
+     [
+      "2026-11-16",
+      5.24
+     ],
+     [
+      "2026-11-17",
+      5.0
+     ],
+     [
+      "2026-11-18",
+      5.25
+     ],
+     [
+      "2026-11-19",
+      5.0
+     ],
+     [
+      "2026-11-20",
+      4.91
+     ],
+     [
+      "2026-11-23",
+      4.94
+     ],
+     [
+      "2026-11-24",
+      5.15
+     ],
+     [
+      "2026-11-25",
+      5.08
+     ],
+     [
+      "2026-11-27",
+      5.27
+     ],
+     [
+      "2026-11-30",
+      4.92
+     ],
+     [
+      "2026-12-01",
+      4.73
+     ],
+     [
+      "2026-12-02",
+      4.62
+     ],
+     [
+      "2026-12-03",
+      4.46
+     ],
+     [
+      "2026-12-04",
+      4.53
+     ],
+     [
+      "2026-12-07",
+      4.4
+     ],
+     [
+      "2026-12-08",
+      4.39
+     ],
+     [
+      "2026-12-09",
+      4.26
+     ],
+     [
+      "2026-12-10",
+      4.06
+     ],
+     [
+      "2026-12-11",
+      4.23
+     ],
+     [
+      "2026-12-14",
+      3.97
+     ],
+     [
+      "2026-12-15",
+      4.04
+     ],
+     [
+      "2026-12-16",
+      4.14
+     ],
+     [
+      "2026-12-17",
+      4.26
+     ],
+     [
+      "2026-12-18",
+      4.34
+     ],
+     [
+      "2026-12-21",
+      4.56
+     ],
+     [
+      "2026-12-22",
+      5.33
+     ]
+    ]
+   },
+   "ratings": {
+    "analysts": 5,
+    "consensus": "Hold",
+    "avg": 5.8,
+    "source": "https://stockanalysis.com/stocks/flo/forecast/",
+    "asOf": "2026-12-22T23:21+00:00",
+    "low": 4.5,
+    "high": 9.0,
+    "sb": 0,
+    "b": 0,
+    "h": 4,
+    "s": 0,
+    "ss": 0,
+    "mixMonth": "Nov '26"
+   }
+  },
   "GILD": {
    "quote": {
     "price": 161.51,
@@ -9449,1070 +9981,6 @@
     "b": 6,
     "h": 5,
     "s": 1,
-    "ss": 0,
-    "mixMonth": "Nov '26"
-   }
-  },
-  "XERS": {
-   "quote": {
-    "price": 20.93,
-    "asOf": "2026-12-22T21:00+00:00",
-    "prev": 20.74,
-    "hi52": 20.98,
-    "lo52": 5.25,
-    "volume": 2034148,
-    "exchange": "NasdaqGS",
-    "closes": [
-     [
-      "2026-06-25",
-      7.4
-     ],
-     [
-      "2026-06-26",
-      7.69
-     ],
-     [
-      "2026-06-29",
-      7.74
-     ],
-     [
-      "2026-06-30",
-      7.92
-     ],
-     [
-      "2026-07-01",
-      8.0
-     ],
-     [
-      "2026-07-02",
-      8.28
-     ],
-     [
-      "2026-07-06",
-      8.37
-     ],
-     [
-      "2026-07-07",
-      8.94
-     ],
-     [
-      "2026-07-08",
-      8.67
-     ],
-     [
-      "2026-07-09",
-      8.62
-     ],
-     [
-      "2026-07-10",
-      8.34
-     ],
-     [
-      "2026-07-13",
-      8.16
-     ],
-     [
-      "2026-07-14",
-      8.28
-     ],
-     [
-      "2026-07-15",
-      8.7
-     ],
-     [
-      "2026-07-16",
-      8.69
-     ],
-     [
-      "2026-07-17",
-      8.8
-     ],
-     [
-      "2026-07-20",
-      8.6
-     ],
-     [
-      "2026-07-21",
-      8.78
-     ],
-     [
-      "2026-07-22",
-      8.38
-     ],
-     [
-      "2026-07-23",
-      8.41
-     ],
-     [
-      "2026-07-24",
-      8.32
-     ],
-     [
-      "2026-07-27",
-      8.21
-     ],
-     [
-      "2026-07-28",
-      8.24
-     ],
-     [
-      "2026-07-29",
-      8.38
-     ],
-     [
-      "2026-07-30",
-      8.42
-     ],
-     [
-      "2026-07-31",
-      8.08
-     ],
-     [
-      "2026-08-03",
-      8.13
-     ],
-     [
-      "2026-08-04",
-      8.19
-     ],
-     [
-      "2026-08-05",
-      8.11
-     ],
-     [
-      "2026-08-06",
-      7.36
-     ],
-     [
-      "2026-08-07",
-      7.93
-     ],
-     [
-      "2026-08-10",
-      7.99
-     ],
-     [
-      "2026-08-11",
-      8.39
-     ],
-     [
-      "2026-08-12",
-      8.49
-     ],
-     [
-      "2026-08-13",
-      8.33
-     ],
-     [
-      "2026-08-14",
-      8.6
-     ],
-     [
-      "2026-08-17",
-      8.52
-     ],
-     [
-      "2026-08-18",
-      8.85
-     ],
-     [
-      "2026-08-19",
-      8.78
-     ],
-     [
-      "2026-08-20",
-      8.6
-     ],
-     [
-      "2026-08-21",
-      8.7
-     ],
-     [
-      "2026-08-24",
-      8.74
-     ],
-     [
-      "2026-08-25",
-      8.74
-     ],
-     [
-      "2026-08-26",
-      8.68
-     ],
-     [
-      "2026-08-27",
-      8.6
-     ],
-     [
-      "2026-08-28",
-      8.48
-     ],
-     [
-      "2026-08-31",
-      8.44
-     ],
-     [
-      "2026-09-01",
-      8.43
-     ],
-     [
-      "2026-09-02",
-      8.58
-     ],
-     [
-      "2026-09-03",
-      8.59
-     ],
-     [
-      "2026-09-04",
-      8.53
-     ],
-     [
-      "2026-09-08",
-      8.48
-     ],
-     [
-      "2026-09-09",
-      7.71
-     ],
-     [
-      "2026-09-10",
-      7.67
-     ],
-     [
-      "2026-09-11",
-      7.45
-     ],
-     [
-      "2026-09-14",
-      7.57
-     ],
-     [
-      "2026-09-15",
-      7.49
-     ],
-     [
-      "2026-09-16",
-      7.78
-     ],
-     [
-      "2026-09-17",
-      8.16
-     ],
-     [
-      "2026-09-18",
-      8.2
-     ],
-     [
-      "2026-09-21",
-      8.8
-     ],
-     [
-      "2026-09-22",
-      8.73
-     ],
-     [
-      "2026-09-23",
-      8.66
-     ],
-     [
-      "2026-09-24",
-      8.95
-     ],
-     [
-      "2026-09-25",
-      9.1
-     ],
-     [
-      "2026-09-28",
-      9.83
-     ],
-     [
-      "2026-09-29",
-      9.98
-     ],
-     [
-      "2026-09-30",
-      9.56
-     ],
-     [
-      "2026-10-01",
-      9.25
-     ],
-     [
-      "2026-10-02",
-      9.08
-     ],
-     [
-      "2026-10-05",
-      10.13
-     ],
-     [
-      "2026-10-06",
-      10.07
-     ],
-     [
-      "2026-10-07",
-      10.11
-     ],
-     [
-      "2026-10-08",
-      10.19
-     ],
-     [
-      "2026-10-09",
-      10.48
-     ],
-     [
-      "2026-10-12",
-      10.46
-     ],
-     [
-      "2026-10-13",
-      10.2
-     ],
-     [
-      "2026-10-14",
-      9.77
-     ],
-     [
-      "2026-10-15",
-      10.07
-     ],
-     [
-      "2026-10-16",
-      10.31
-     ],
-     [
-      "2026-10-19",
-      10.95
-     ],
-     [
-      "2026-10-20",
-      11.13
-     ],
-     [
-      "2026-10-21",
-      10.79
-     ],
-     [
-      "2026-10-22",
-      10.86
-     ],
-     [
-      "2026-10-23",
-      10.2
-     ],
-     [
-      "2026-10-26",
-      10.21
-     ],
-     [
-      "2026-10-27",
-      10.45
-     ],
-     [
-      "2026-10-28",
-      10.64
-     ],
-     [
-      "2026-10-29",
-      10.75
-     ],
-     [
-      "2026-10-30",
-      10.71
-     ],
-     [
-      "2026-11-02",
-      10.17
-     ],
-     [
-      "2026-11-03",
-      10.35
-     ],
-     [
-      "2026-11-04",
-      10.46
-     ],
-     [
-      "2026-11-05",
-      13.08
-     ],
-     [
-      "2026-11-06",
-      15.2
-     ],
-     [
-      "2026-11-09",
-      15.86
-     ],
-     [
-      "2026-11-10",
-      15.83
-     ],
-     [
-      "2026-11-11",
-      16.52
-     ],
-     [
-      "2026-11-12",
-      16.65
-     ],
-     [
-      "2026-11-13",
-      16.66
-     ],
-     [
-      "2026-11-16",
-      16.7
-     ],
-     [
-      "2026-11-17",
-      16.8
-     ],
-     [
-      "2026-11-18",
-      16.99
-     ],
-     [
-      "2026-11-19",
-      16.62
-     ],
-     [
-      "2026-11-20",
-      16.97
-     ],
-     [
-      "2026-11-23",
-      17.52
-     ],
-     [
-      "2026-11-24",
-      17.69
-     ],
-     [
-      "2026-11-25",
-      17.37
-     ],
-     [
-      "2026-11-27",
-      17.93
-     ],
-     [
-      "2026-11-30",
-      17.96
-     ],
-     [
-      "2026-12-01",
-      18.66
-     ],
-     [
-      "2026-12-02",
-      18.62
-     ],
-     [
-      "2026-12-03",
-      18.48
-     ],
-     [
-      "2026-12-04",
-      18.94
-     ],
-     [
-      "2026-12-07",
-      18.84
-     ],
-     [
-      "2026-12-08",
-      18.53
-     ],
-     [
-      "2026-12-09",
-      18.83
-     ],
-     [
-      "2026-12-10",
-      18.53
-     ],
-     [
-      "2026-12-11",
-      18.2
-     ],
-     [
-      "2026-12-14",
-      19.18
-     ],
-     [
-      "2026-12-15",
-      20.24
-     ],
-     [
-      "2026-12-16",
-      20.08
-     ],
-     [
-      "2026-12-17",
-      20.64
-     ],
-     [
-      "2026-12-18",
-      20.6
-     ],
-     [
-      "2026-12-21",
-      20.74
-     ],
-     [
-      "2026-12-22",
-      20.93
-     ]
-    ]
-   },
-   "ratings": {
-    "analysts": 7,
-    "consensus": "Strong Buy",
-    "avg": 18.71,
-    "source": "https://stockanalysis.com/stocks/xers/forecast/",
-    "asOf": "2026-12-22T22:14+00:00",
-    "low": 12.0,
-    "high": 23.0,
-    "sb": 5,
-    "b": 1,
-    "h": 1,
-    "s": 0,
-    "ss": 0,
-    "mixMonth": "Nov '26"
-   }
-  },
-  "COHR": {
-   "quote": {
-    "price": 248.63,
-    "asOf": "2026-12-22T21:00+00:00",
-    "prev": 284.54,
-    "hi52": 440.0,
-    "lo52": 160.23,
-    "volume": 12363872,
-    "exchange": "NYSE",
-    "closes": [
-     [
-      "2026-06-25",
-      407.25
-     ],
-     [
-      "2026-06-26",
-      380.56
-     ],
-     [
-      "2026-06-29",
-      391.22
-     ],
-     [
-      "2026-06-30",
-      394.47
-     ],
-     [
-      "2026-07-01",
-      368.65
-     ],
-     [
-      "2026-07-02",
-      333.36
-     ],
-     [
-      "2026-07-06",
-      335.7
-     ],
-     [
-      "2026-07-07",
-      314.13
-     ],
-     [
-      "2026-07-08",
-      317.05
-     ],
-     [
-      "2026-07-09",
-      327.24
-     ],
-     [
-      "2026-07-10",
-      324.5
-     ],
-     [
-      "2026-07-13",
-      307.39
-     ],
-     [
-      "2026-07-14",
-      310.77
-     ],
-     [
-      "2026-07-15",
-      299.38
-     ],
-     [
-      "2026-07-16",
-      276.96
-     ],
-     [
-      "2026-07-17",
-      277.6
-     ],
-     [
-      "2026-07-20",
-      285.4
-     ],
-     [
-      "2026-07-21",
-      317.22
-     ],
-     [
-      "2026-07-22",
-      312.19
-     ],
-     [
-      "2026-07-23",
-      313.22
-     ],
-     [
-      "2026-07-24",
-      282.39
-     ],
-     [
-      "2026-07-27",
-      271.31
-     ],
-     [
-      "2026-07-28",
-      243.33
-     ],
-     [
-      "2026-07-29",
-      222.05
-     ],
-     [
-      "2026-07-30",
-      249.06
-     ],
-     [
-      "2026-07-31",
-      262.89
-     ],
-     [
-      "2026-08-03",
-      288.14
-     ],
-     [
-      "2026-08-04",
-      323.73
-     ],
-     [
-      "2026-08-05",
-      328.22
-     ],
-     [
-      "2026-08-06",
-      334.22
-     ],
-     [
-      "2026-08-07",
-      379.13
-     ],
-     [
-      "2026-08-10",
-      325.15
-     ],
-     [
-      "2026-08-11",
-      328.57
-     ],
-     [
-      "2026-08-12",
-      355.64
-     ],
-     [
-      "2026-08-13",
-      327.23
-     ],
-     [
-      "2026-08-14",
-      325.83
-     ],
-     [
-      "2026-08-17",
-      351.22
-     ],
-     [
-      "2026-08-18",
-      306.43
-     ],
-     [
-      "2026-08-19",
-      287.47
-     ],
-     [
-      "2026-08-20",
-      290.03
-     ],
-     [
-      "2026-08-21",
-      289.52
-     ],
-     [
-      "2026-08-24",
-      275.49
-     ],
-     [
-      "2026-08-25",
-      288.14
-     ],
-     [
-      "2026-08-26",
-      294.37
-     ],
-     [
-      "2026-08-27",
-      295.39
-     ],
-     [
-      "2026-08-28",
-      279.2
-     ],
-     [
-      "2026-08-31",
-      277.83
-     ],
-     [
-      "2026-09-01",
-      272.03
-     ],
-     [
-      "2026-09-02",
-      268.64
-     ],
-     [
-      "2026-09-03",
-      264.41
-     ],
-     [
-      "2026-09-04",
-      281.86
-     ],
-     [
-      "2026-09-08",
-      301.88
-     ],
-     [
-      "2026-09-09",
-      303.48
-     ],
-     [
-      "2026-09-10",
-      293.17
-     ],
-     [
-      "2026-09-11",
-      305.37
-     ],
-     [
-      "2026-09-14",
-      266.5
-     ],
-     [
-      "2026-09-15",
-      271.17
-     ],
-     [
-      "2026-09-16",
-      289.93
-     ],
-     [
-      "2026-09-17",
-      295.98
-     ],
-     [
-      "2026-09-18",
-      317.36
-     ],
-     [
-      "2026-09-21",
-      321.52
-     ],
-     [
-      "2026-09-22",
-      310.39
-     ],
-     [
-      "2026-09-23",
-      300.6
-     ],
-     [
-      "2026-09-24",
-      290.61
-     ],
-     [
-      "2026-09-25",
-      295.83
-     ],
-     [
-      "2026-09-28",
-      282.45
-     ],
-     [
-      "2026-09-29",
-      292.21
-     ],
-     [
-      "2026-09-30",
-      287.81
-     ],
-     [
-      "2026-10-01",
-      319.19
-     ],
-     [
-      "2026-10-02",
-      337.04
-     ],
-     [
-      "2026-10-05",
-      333.64
-     ],
-     [
-      "2026-10-06",
-      338.36
-     ],
-     [
-      "2026-10-07",
-      334.56
-     ],
-     [
-      "2026-10-08",
-      302.35
-     ],
-     [
-      "2026-10-09",
-      312.62
-     ],
-     [
-      "2026-10-12",
-      288.02
-     ],
-     [
-      "2026-10-13",
-      289.98
-     ],
-     [
-      "2026-10-14",
-      263.32
-     ],
-     [
-      "2026-10-15",
-      250.6
-     ],
-     [
-      "2026-10-16",
-      232.9
-     ],
-     [
-      "2026-10-19",
-      232.02
-     ],
-     [
-      "2026-10-20",
-      231.8
-     ],
-     [
-      "2026-10-21",
-      237.53
-     ],
-     [
-      "2026-10-22",
-      207.82
-     ],
-     [
-      "2026-10-23",
-      209.29
-     ],
-     [
-      "2026-10-26",
-      221.5
-     ],
-     [
-      "2026-10-27",
-      235.79
-     ],
-     [
-      "2026-10-28",
-      239.59
-     ],
-     [
-      "2026-10-29",
-      237.22
-     ],
-     [
-      "2026-10-30",
-      210.32
-     ],
-     [
-      "2026-11-02",
-      199.95
-     ],
-     [
-      "2026-11-03",
-      207.49
-     ],
-     [
-      "2026-11-04",
-      195.09
-     ],
-     [
-      "2026-11-05",
-      169.76
-     ],
-     [
-      "2026-11-06",
-      192.81
-     ],
-     [
-      "2026-11-09",
-      225.19
-     ],
-     [
-      "2026-11-10",
-      214.66
-     ],
-     [
-      "2026-11-11",
-      234.51
-     ],
-     [
-      "2026-11-12",
-      232.08
-     ],
-     [
-      "2026-11-13",
-      218.15
-     ],
-     [
-      "2026-11-16",
-      203.43
-     ],
-     [
-      "2026-11-17",
-      210.86
-     ],
-     [
-      "2026-11-18",
-      212.84
-     ],
-     [
-      "2026-11-19",
-      214.94
-     ],
-     [
-      "2026-11-20",
-      187.22
-     ],
-     [
-      "2026-11-23",
-      215.81
-     ],
-     [
-      "2026-11-24",
-      196.24
-     ],
-     [
-      "2026-11-25",
-      196.19
-     ],
-     [
-      "2026-11-27",
-      223.79
-     ],
-     [
-      "2026-11-30",
-      242.64
-     ],
-     [
-      "2026-12-01",
-      265.86
-     ],
-     [
-      "2026-12-02",
-      260.64
-     ],
-     [
-      "2026-12-03",
-      270.04
-     ],
-     [
-      "2026-12-04",
-      244.3
-     ],
-     [
-      "2026-12-07",
-      238.95
-     ],
-     [
-      "2026-12-08",
-      230.5
-     ],
-     [
-      "2026-12-09",
-      240.76
-     ],
-     [
-      "2026-12-10",
-      239.19
-     ],
-     [
-      "2026-12-11",
-      255.83
-     ],
-     [
-      "2026-12-14",
-      252.12
-     ],
-     [
-      "2026-12-15",
-      251.19
-     ],
-     [
-      "2026-12-16",
-      258.98
-     ],
-     [
-      "2026-12-17",
-      287.37
-     ],
-     [
-      "2026-12-18",
-      293.34
-     ],
-     [
-      "2026-12-21",
-      284.54
-     ],
-     [
-      "2026-12-22",
-      248.63
-     ]
-    ]
-   },
-   "ratings": {
-    "analysts": 28,
-    "consensus": "Strong Buy",
-    "avg": 368.96,
-    "source": "https://stockanalysis.com/stocks/cohr/forecast/",
-    "asOf": "2026-12-22T14:45+00:00",
-    "low": 228.0,
-    "high": 524.96,
-    "sb": 18,
-    "b": 4,
-    "h": 5,
-    "s": 0,
     "ss": 0,
     "mixMonth": "Nov '26"
    }
@@ -11049,1067 +10517,1067 @@
     "mixMonth": "Nov '26"
    }
   },
-  "LUNR": {
+  "AMAT": {
    "quote": {
-    "price": 10.19,
+    "price": 299.94,
     "asOf": "2026-12-22T21:00+00:00",
-    "prev": 11.2,
-    "hi52": 46.75,
-    "lo52": 8.005,
-    "volume": 6573996,
-    "exchange": "NasdaqGM",
+    "prev": 317.75,
+    "hi52": 739.67,
+    "lo52": 255.96,
+    "volume": 6747958,
+    "exchange": "NasdaqGS",
     "closes": [
      [
       "2026-06-25",
-      18.7
+      668.0
      ],
      [
       "2026-06-26",
-      19.79
+      626.84
      ],
      [
       "2026-06-29",
-      20.97
+      694.64
      ],
      [
       "2026-06-30",
-      21.39
+      723.0
      ],
      [
       "2026-07-01",
-      20.2
+      650.91
      ],
      [
       "2026-07-02",
-      19.58
+      603.04
      ],
      [
       "2026-07-06",
-      18.89
+      592.79
      ],
      [
       "2026-07-07",
-      17.85
+      554.5
      ],
      [
       "2026-07-08",
-      17.02
+      570.5
      ],
      [
       "2026-07-09",
-      16.9
+      588.66
      ],
      [
       "2026-07-10",
-      16.14
+      602.5
      ],
      [
       "2026-07-13",
-      15.15
+      575.39
      ],
      [
       "2026-07-14",
-      14.91
+      595.7
      ],
      [
       "2026-07-15",
-      14.85
+      579.43
      ],
      [
       "2026-07-16",
-      13.44
+      560.93
      ],
      [
       "2026-07-17",
-      13.52
+      529.66
      ],
      [
       "2026-07-20",
-      13.83
+      525.7
      ],
      [
       "2026-07-21",
-      14.64
+      564.55
      ],
      [
       "2026-07-22",
-      14.09
+      553.92
      ],
      [
       "2026-07-23",
-      13.71
+      562.8
      ],
      [
       "2026-07-24",
-      12.92
+      536.25
      ],
      [
       "2026-07-27",
-      13.31
+      516.89
      ],
      [
       "2026-07-28",
-      12.37
+      476.46
      ],
      [
       "2026-07-29",
-      11.39
+      436.45
      ],
      [
       "2026-07-30",
-      12.25
+      501.77
      ],
      [
       "2026-07-31",
-      12.34
+      507.67
      ],
      [
       "2026-08-03",
-      13.1
+      518.21
      ],
      [
       "2026-08-04",
-      13.96
+      546.62
      ],
      [
       "2026-08-05",
-      13.99
+      534.24
      ],
      [
       "2026-08-06",
-      14.93
+      527.48
      ],
      [
       "2026-08-07",
-      16.4
+      539.14
      ],
      [
       "2026-08-10",
-      15.78
+      522.12
      ],
      [
       "2026-08-11",
-      16.48
+      525.61
      ],
      [
       "2026-08-12",
-      16.95
+      548.15
      ],
      [
       "2026-08-13",
-      17.56
+      534.54
      ],
      [
       "2026-08-14",
-      19.01
+      507.18
      ],
      [
       "2026-08-17",
-      20.38
+      535.31
      ],
      [
       "2026-08-18",
-      19.31
+      514.33
      ],
      [
       "2026-08-19",
-      18.52
+      496.17
      ],
      [
       "2026-08-20",
-      17.93
+      496.21
      ],
      [
       "2026-08-21",
-      18.32
+      492.32
      ],
      [
       "2026-08-24",
-      16.66
+      484.19
      ],
      [
       "2026-08-25",
-      16.6
+      480.04
      ],
      [
       "2026-08-26",
-      16.11
+      479.76
      ],
      [
       "2026-08-27",
-      16.18
+      482.36
      ],
      [
       "2026-08-28",
-      15.37
+      461.67
      ],
      [
       "2026-08-31",
-      15.36
+      458.39
      ],
      [
       "2026-09-01",
-      14.72
+      441.85
      ],
      [
       "2026-09-02",
-      14.86
+      438.46
      ],
      [
       "2026-09-03",
-      14.7
+      435.91
      ],
      [
       "2026-09-04",
-      14.81
+      454.71
      ],
      [
       "2026-09-08",
-      15.68
+      472.79
      ],
      [
       "2026-09-09",
-      14.94
+      468.85
      ],
      [
       "2026-09-10",
-      14.62
+      454.01
      ],
      [
       "2026-09-11",
-      14.35
+      456.49
      ],
      [
       "2026-09-14",
-      13.88
+      424.21
      ],
      [
       "2026-09-15",
-      13.87
+      421.17
      ],
      [
       "2026-09-16",
-      13.87
+      415.38
      ],
      [
       "2026-09-17",
-      14.79
+      417.4
      ],
      [
       "2026-09-18",
-      13.92
+      444.57
      ],
      [
       "2026-09-21",
-      15.72
+      464.24
      ],
      [
       "2026-09-22",
-      16.24
+      472.46
      ],
      [
       "2026-09-23",
-      15.24
+      474.38
      ],
      [
       "2026-09-24",
-      15.7
+      474.25
      ],
      [
       "2026-09-25",
-      15.61
+      485.0
      ],
      [
       "2026-09-28",
-      15.2
+      486.76
      ],
      [
       "2026-09-29",
-      14.55
+      512.01
      ],
      [
       "2026-09-30",
-      14.24
+      511.38
      ],
      [
       "2026-10-01",
-      14.05
+      529.3
      ],
      [
       "2026-10-02",
-      14.71
+      540.04
      ],
      [
       "2026-10-05",
-      14.29
+      542.28
      ],
      [
       "2026-10-06",
-      15.06
+      530.27
      ],
      [
       "2026-10-07",
-      14.41
+      520.65
      ],
      [
       "2026-10-08",
-      13.7
+      509.57
      ],
      [
       "2026-10-09",
-      13.19
+      507.03
      ],
      [
       "2026-10-12",
-      12.86
+      497.53
      ],
      [
       "2026-10-13",
-      12.18
+      464.24
      ],
      [
       "2026-10-14",
-      11.02
+      446.63
      ],
      [
       "2026-10-15",
-      11.57
+      430.01
      ],
      [
       "2026-10-16",
-      10.78
+      409.29
      ],
      [
       "2026-10-19",
-      10.74
+      413.11
      ],
      [
       "2026-10-20",
-      10.54
+      404.98
      ],
      [
       "2026-10-21",
-      10.91
+      408.94
      ],
      [
       "2026-10-22",
-      10.45
+      375.58
      ],
      [
       "2026-10-23",
-      10.52
+      377.24
      ],
      [
       "2026-10-26",
-      10.48
+      387.59
      ],
      [
       "2026-10-27",
-      11.56
+      395.93
      ],
      [
       "2026-10-28",
-      11.59
+      416.0
      ],
      [
       "2026-10-29",
-      11.68
+      421.66
      ],
      [
       "2026-10-30",
-      10.67
+      390.09
      ],
      [
       "2026-11-02",
-      9.86
+      374.53
      ],
      [
       "2026-11-03",
-      10.48
+      381.92
      ],
      [
       "2026-11-04",
-      9.93
+      369.4
      ],
      [
       "2026-11-05",
-      8.62
+      319.25
      ],
      [
       "2026-11-06",
-      10.47
+      332.72
      ],
      [
       "2026-11-09",
-      12.04
+      370.55
      ],
      [
       "2026-11-10",
-      11.81
+      372.53
      ],
      [
       "2026-11-11",
-      12.18
+      395.08
      ],
      [
       "2026-11-12",
-      13.03
+      380.95
      ],
      [
       "2026-11-13",
-      13.0
+      370.5
      ],
      [
       "2026-11-16",
-      11.73
+      350.25
      ],
      [
       "2026-11-17",
-      11.05
+      349.23
      ],
      [
       "2026-11-18",
-      10.12
+      352.3
      ],
      [
       "2026-11-19",
-      9.78
+      338.93
      ],
      [
       "2026-11-20",
-      8.77
+      302.63
      ],
      [
       "2026-11-23",
-      9.75
+      346.87
      ],
      [
       "2026-11-24",
-      8.93
+      323.76
      ],
      [
       "2026-11-25",
-      9.14
+      311.18
      ],
      [
       "2026-11-27",
-      10.0
+      322.04
      ],
      [
       "2026-11-30",
-      10.96
+      331.63
      ],
      [
       "2026-12-01",
-      11.42
+      345.56
      ],
      [
       "2026-12-02",
-      11.27
+      331.23
      ],
      [
       "2026-12-03",
-      11.24
+      344.08
      ],
      [
       "2026-12-04",
-      10.47
+      321.6
      ],
      [
       "2026-12-07",
-      9.87
+      312.06
      ],
      [
       "2026-12-08",
-      9.99
+      316.38
      ],
      [
       "2026-12-09",
-      10.25
+      325.98
      ],
      [
       "2026-12-10",
-      9.87
+      296.9
      ],
      [
       "2026-12-11",
-      9.41
+      309.87
      ],
      [
       "2026-12-14",
-      9.07
+      297.27
      ],
      [
       "2026-12-15",
-      8.71
+      290.13
      ],
      [
       "2026-12-16",
-      8.62
+      304.9
      ],
      [
       "2026-12-17",
-      9.37
+      326.57
      ],
      [
       "2026-12-18",
-      10.82
+      328.26
      ],
      [
       "2026-12-21",
-      11.2
+      317.75
      ],
      [
       "2026-12-22",
-      10.19
+      299.95
      ]
     ]
    },
    "ratings": {
-    "analysts": 11,
+    "analysts": 40,
     "consensus": "Strong Buy",
-    "avg": 24.09,
-    "source": "https://stockanalysis.com/stocks/lunr/forecast/",
-    "asOf": "2026-12-22T22:51+00:00",
-    "low": 11.0,
-    "high": 38.0,
-    "sb": 9,
-    "b": 0,
-    "h": 0,
-    "s": 1,
+    "avg": 539.69,
+    "source": "https://stockanalysis.com/stocks/amat/forecast/",
+    "asOf": "2026-12-22T23:21+00:00",
+    "low": 370.0,
+    "high": 800.0,
+    "sb": 29,
+    "b": 4,
+    "h": 7,
+    "s": 0,
     "ss": 0,
     "mixMonth": "Nov '26"
    }
   },
-  "WYFI": {
+  "SNAP": {
    "quote": {
-    "price": 8.88,
-    "asOf": "2026-12-22T21:00+00:00",
-    "prev": 9.89,
-    "hi52": 46.87,
-    "lo52": 5.8,
-    "volume": 1273153,
-    "exchange": "NasdaqCM",
+    "price": 5.88,
+    "asOf": "2026-12-22T21:03+00:00",
+    "prev": 5.81,
+    "hi52": 9.07,
+    "lo52": 3.81,
+    "volume": 24675261,
+    "exchange": "NYSE",
     "closes": [
      [
       "2026-06-25",
-      36.82
+      4.34
      ],
      [
       "2026-06-26",
-      38.27
+      4.41
      ],
      [
       "2026-06-29",
-      36.04
+      4.42
      ],
      [
       "2026-06-30",
-      38.85
+      4.44
      ],
      [
       "2026-07-01",
-      34.94
+      4.75
      ],
      [
       "2026-07-02",
-      31.44
+      4.84
      ],
      [
       "2026-07-06",
-      35.54
+      4.75
      ],
      [
       "2026-07-07",
-      33.42
+      4.65
      ],
      [
       "2026-07-08",
-      36.74
+      4.63
      ],
      [
       "2026-07-09",
-      38.84
+      4.7
      ],
      [
       "2026-07-10",
-      38.5
+      4.68
      ],
      [
       "2026-07-13",
-      36.29
+      4.66
      ],
      [
       "2026-07-14",
-      31.13
+      4.68
      ],
      [
       "2026-07-15",
-      29.18
+      4.76
      ],
      [
       "2026-07-16",
-      25.8
+      4.69
      ],
      [
       "2026-07-17",
-      25.15
+      4.53
      ],
      [
       "2026-07-20",
-      27.13
+      4.56
      ],
      [
       "2026-07-21",
-      27.55
+      4.56
      ],
      [
       "2026-07-22",
-      27.86
+      4.47
      ],
      [
       "2026-07-23",
-      27.11
+      4.41
      ],
      [
       "2026-07-24",
-      23.63
+      4.35
      ],
      [
       "2026-07-27",
-      23.15
+      4.52
      ],
      [
       "2026-07-28",
-      23.51
+      4.77
      ],
      [
       "2026-07-29",
-      20.58
+      4.73
      ],
      [
       "2026-07-30",
-      26.25
+      4.69
      ],
      [
       "2026-07-31",
-      23.7
+      4.69
      ],
      [
       "2026-08-03",
-      25.95
+      5.04
      ],
      [
       "2026-08-04",
-      26.6
+      5.79
      ],
      [
       "2026-08-05",
-      26.06
+      5.33
      ],
      [
       "2026-08-06",
-      24.71
+      5.22
      ],
      [
       "2026-08-07",
-      24.63
+      5.33
      ],
      [
       "2026-08-10",
-      23.62
+      5.35
      ],
      [
       "2026-08-11",
-      24.22
+      5.51
      ],
      [
       "2026-08-12",
-      28.58
+      5.2
      ],
      [
       "2026-08-13",
-      28.22
+      5.3
      ],
      [
       "2026-08-14",
-      29.52
+      5.41
      ],
      [
       "2026-08-17",
-      30.35
+      5.18
      ],
      [
       "2026-08-18",
-      27.07
+      5.11
      ],
      [
       "2026-08-19",
-      21.38
+      5.24
      ],
      [
       "2026-08-20",
-      21.16
+      5.21
      ],
      [
       "2026-08-21",
-      20.72
+      5.24
      ],
      [
       "2026-08-24",
-      20.78
+      5.53
      ],
      [
       "2026-08-25",
-      20.4
+      5.92
      ],
      [
       "2026-08-26",
-      20.0
+      5.42
      ],
      [
       "2026-08-27",
-      19.38
+      5.33
      ],
      [
       "2026-08-28",
-      17.75
+      5.43
      ],
      [
       "2026-08-31",
-      18.92
+      5.55
      ],
      [
       "2026-09-01",
-      17.5
+      5.35
      ],
      [
       "2026-09-02",
-      17.31
+      5.59
      ],
      [
       "2026-09-03",
-      18.78
+      5.7
      ],
      [
       "2026-09-04",
-      19.54
+      5.47
      ],
      [
       "2026-09-08",
-      20.57
+      5.43
      ],
      [
       "2026-09-09",
-      19.31
+      5.31
      ],
      [
       "2026-09-10",
-      18.53
+      5.52
      ],
      [
       "2026-09-11",
-      19.14
+      5.68
      ],
      [
       "2026-09-14",
-      17.59
+      5.84
      ],
      [
       "2026-09-15",
-      16.82
+      5.83
      ],
      [
       "2026-09-16",
-      17.26
+      5.72
      ],
      [
       "2026-09-17",
-      17.86
+      5.65
      ],
      [
       "2026-09-18",
-      18.97
+      5.53
      ],
      [
       "2026-09-21",
-      19.86
+      5.7
      ],
      [
       "2026-09-22",
-      20.23
+      5.62
      ],
      [
       "2026-09-23",
-      19.05
+      5.29
      ],
      [
       "2026-09-24",
-      20.26
+      5.43
      ],
      [
       "2026-09-25",
-      19.62
+      5.42
      ],
      [
       "2026-09-28",
-      18.83
+      5.22
      ],
      [
       "2026-09-29",
-      18.53
+      5.34
      ],
      [
       "2026-09-30",
-      18.01
+      5.4
      ],
      [
       "2026-10-01",
-      17.48
+      5.65
      ],
      [
       "2026-10-02",
-      17.93
+      5.58
      ],
      [
       "2026-10-05",
-      17.46
+      5.61
      ],
      [
       "2026-10-06",
-      17.33
+      5.78
      ],
      [
       "2026-10-07",
-      16.83
+      5.81
      ],
      [
       "2026-10-08",
-      15.75
+      5.86
      ],
      [
       "2026-10-09",
-      15.69
+      6.23
      ],
      [
       "2026-10-12",
-      14.8
+      6.53
      ],
      [
       "2026-10-13",
-      14.54
+      6.49
      ],
      [
       "2026-10-14",
-      12.73
+      6.1
      ],
      [
       "2026-10-15",
-      13.01
+      6.44
      ],
      [
       "2026-10-16",
-      11.76
+      6.13
      ],
      [
       "2026-10-19",
-      11.76
+      6.27
      ],
      [
       "2026-10-20",
-      11.38
+      6.38
      ],
      [
       "2026-10-21",
-      11.66
-     ],
-     [
-      "2026-10-22",
-      10.55
-     ],
-     [
-      "2026-10-23",
-      9.98
-     ],
-     [
-      "2026-10-26",
-      9.52
-     ],
-     [
-      "2026-10-27",
-      10.99
-     ],
-     [
-      "2026-10-28",
-      11.87
-     ],
-     [
-      "2026-10-29",
-      11.23
-     ],
-     [
-      "2026-10-30",
-      10.36
-     ],
-     [
-      "2026-11-02",
-      9.26
-     ],
-     [
-      "2026-11-03",
-      10.49
-     ],
-     [
-      "2026-11-04",
-      9.15
-     ],
-     [
-      "2026-11-05",
-      7.8
-     ],
-     [
-      "2026-11-06",
-      8.88
-     ],
-     [
-      "2026-11-09",
-      9.57
-     ],
-     [
-      "2026-11-10",
-      9.21
-     ],
-     [
-      "2026-11-11",
-      10.43
-     ],
-     [
-      "2026-11-12",
-      10.34
-     ],
-     [
-      "2026-11-13",
-      9.43
-     ],
-     [
-      "2026-11-16",
-      8.57
-     ],
-     [
-      "2026-11-17",
-      8.51
-     ],
-     [
-      "2026-11-18",
-      8.51
-     ],
-     [
-      "2026-11-19",
-      7.65
-     ],
-     [
-      "2026-11-20",
       6.35
      ],
      [
+      "2026-10-22",
+      6.35
+     ],
+     [
+      "2026-10-23",
+      6.34
+     ],
+     [
+      "2026-10-26",
+      6.34
+     ],
+     [
+      "2026-10-27",
+      6.08
+     ],
+     [
+      "2026-10-28",
+      5.96
+     ],
+     [
+      "2026-10-29",
+      5.68
+     ],
+     [
+      "2026-10-30",
+      5.34
+     ],
+     [
+      "2026-11-02",
+      5.45
+     ],
+     [
+      "2026-11-03",
+      5.59
+     ],
+     [
+      "2026-11-04",
+      5.92
+     ],
+     [
+      "2026-11-05",
+      5.09
+     ],
+     [
+      "2026-11-06",
+      4.96
+     ],
+     [
+      "2026-11-09",
+      5.05
+     ],
+     [
+      "2026-11-10",
+      5.0
+     ],
+     [
+      "2026-11-11",
+      5.34
+     ],
+     [
+      "2026-11-12",
+      5.22
+     ],
+     [
+      "2026-11-13",
+      5.26
+     ],
+     [
+      "2026-11-16",
+      5.09
+     ],
+     [
+      "2026-11-17",
+      5.5
+     ],
+     [
+      "2026-11-18",
+      5.44
+     ],
+     [
+      "2026-11-19",
+      5.12
+     ],
+     [
+      "2026-11-20",
+      4.55
+     ],
+     [
       "2026-11-23",
-      7.38
+      4.92
      ],
      [
       "2026-11-24",
-      6.74
+      4.89
      ],
      [
       "2026-11-25",
-      6.5
+      5.04
      ],
      [
       "2026-11-27",
-      6.58
+      5.19
      ],
      [
       "2026-11-30",
-      7.68
+      5.35
      ],
      [
       "2026-12-01",
-      8.65
+      5.94
      ],
      [
       "2026-12-02",
-      9.75
+      5.8
      ],
      [
       "2026-12-03",
-      11.19
+      5.61
      ],
      [
       "2026-12-04",
-      10.03
+      5.37
      ],
      [
       "2026-12-07",
-      10.01
+      5.32
      ],
      [
       "2026-12-08",
-      9.25
+      5.31
      ],
      [
       "2026-12-09",
-      8.8
+      5.33
      ],
      [
       "2026-12-10",
-      8.34
+      5.24
      ],
      [
       "2026-12-11",
-      8.51
+      5.41
      ],
      [
       "2026-12-14",
-      8.56
+      5.37
      ],
      [
       "2026-12-15",
-      9.14
+      5.27
      ],
      [
       "2026-12-16",
-      9.67
+      5.31
      ],
      [
       "2026-12-17",
-      10.4
+      5.58
      ],
      [
       "2026-12-18",
-      10.84
+      5.56
      ],
      [
       "2026-12-21",
-      9.89
+      5.81
      ],
      [
       "2026-12-22",
-      8.88
+      5.88
      ]
     ]
    },
    "ratings": {
-    "analysts": 12,
-    "consensus": "Buy",
-    "avg": 28.08,
-    "source": "https://stockanalysis.com/stocks/wyfi/forecast/",
-    "asOf": "2026-12-22T22:14+00:00",
-    "low": 12.0,
-    "high": 40.0,
+    "analysts": 42,
+    "consensus": "Hold",
+    "avg": 6.88,
+    "source": "https://stockanalysis.com/stocks/snap/forecast/",
+    "asOf": "2026-12-22T23:21+00:00",
+    "low": 4.5,
+    "high": 15.0,
     "sb": 8,
     "b": 2,
-    "h": 1,
-    "s": 0,
-    "ss": 0,
+    "h": 28,
+    "s": 2,
+    "ss": 1,
     "mixMonth": "Nov '26"
    }
   },
