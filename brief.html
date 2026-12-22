@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Morning Brief</title>
 <meta name="description" content="A three-minute morning brief: markets, the economy, retirement, benefits and policy, with talking points for client conversations.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222b">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
@@ -105,6 +105,12 @@
 .coach .tag{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}.coach p{font-size:15px;line-height:1.5}
 .coach details{margin-top:8px}.coach summary{cursor:pointer;color:var(--chart);font-weight:600;font-size:14.5px}
 #notice{background:none;border:0;max-width:1240px;margin:14px auto 0;padding:0 var(--g)}#notice p{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"+";font:600 24px/1 "Red Hat Display",system-ui;color:var(--link);width:24px;text-align:center}.fold[open]>summary::after{content:"–"}
+.fold>summary .sechead{margin:0;padding:0;border:0;flex:1;display:block;min-width:0}.fold>summary .sechead>p{display:none}.fold>summary h2{font-size:19px}
+.fold>summary:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}.foldn{font-size:13.5px;color:var(--faint);white-space:nowrap}.foldbody{padding:18px 0 28px}.foldbody .filters{margin-bottom:14px}
+.block:has(>.fold){margin-top:0}.foldbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:52px 0 10px}.foldbar h2{font-size:22px}.foldbar p{color:var(--dim);font-size:14.5px}
+.whyfold{margin-top:10px}.whyfold>summary{cursor:pointer;color:var(--link);font-weight:600;font-size:14.5px;margin-bottom:8px}.talk{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -151,8 +157,8 @@
   </section>
 
   <section class="block" id="talk" aria-labelledby="talkH">
-   <div class="sechead"><div><p class="eyebrow">For client conversations</p><h2 id="talkH">Talking points for today</h2></div><p>Copy any point to your notes before a meeting.</p></div>
-   <div class="talk"><div class="feature" id="feature"></div><div class="points" id="points"></div></div>
+   <div class="sechead"><div><p class="eyebrow">For client conversations</p><h2 id="talkH">Today’s talking point</h2></div><p>One thing worth raising on every call.</p></div>
+   <div class="talk"><div class="feature" id="feature"></div></div>
   </section>
 
   <section class="block" id="asksSec" aria-labelledby="asksH">
@@ -206,7 +212,7 @@
   </section>
   <section class="block" id="departments" aria-labelledby="deptH">
    <div class="sechead"><div><p class="eyebrow">Go deeper</p><h2 id="deptH">Departments</h2></div><p>Each department opens in the same style as this brief.</p></div>
-   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, retirement income and housing desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="deptlink" href="planning.html" style="--c:#22d3ee"><strong>Planning Ideas →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains, from AI to healthcare</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
+   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, retirement income and housing desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="deptlink" href="planning.html" style="--c:#22d3ee"><strong>Planning Ideas →</strong><span>Strategy finder and planning calculators</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains, from AI to healthcare</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
   </section>
  </div>
 </main>
@@ -217,7 +223,7 @@
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/meridian.js?v=20261222a"></script>
+<script src="assets/meridian.js?v=20261222b"></script>
 <script>
 (()=>{
 'use strict';
@@ -365,21 +371,21 @@ function render(B){
  const chips=$('chips');chips.replaceChildren();
  if(sp)chips.append(el('span',{class:'chip',style:`--c:${sp.d>0?'#4f9bff':sp.d<0?'#f0645a':'#f5c76b'}`},el('i'),`${sp.label} ${sp.change||''}`.trim()));
  if(moodTxt)chips.append(el('span',{class:'chip',style:`--c:${moodTxt[1]}`},el('i'),`${moodTxt[0]} (VIX ${vixV.toFixed(1)})`));
- chips.append(el('span',{class:'chip',id:'readTime'},el('i'),'≈ 3 min read'));
+ chips.append(el('span',{class:'chip',id:'readTime'},el('i'),'2 min read'));
  if(localStorage.getItem('merlinBriefRead')===todayNY)chips.append(el('span',{class:'chip',style:'--c:#2dd4bf'},el('i'),'Read today ✓'));
  setRibbon(null);
 
  // so what? good or bad today
  {const X=window.MERIDIAN,body=$('sowhatBody');body.replaceChildren();
   if(X?.meaning&&M){const bp=X.bigPicture(series),cards=[];
-   if(bp)body.append(el('div',{class:'panel bigpic'},el('span',{class:'tag',text:bp.tag}),el('h3',{text:bp.title+'. What does that mean?'}),el('p',{text:bp.text}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),bp.say),el('p',{class:'more'},'More on the ',el('a',{href:'economy.html#meaning',text:'Economy page'}),' · new to this? ',el('a',{href:'learn.html#cheat',text:'Good-or-bad cheat sheet'}))));
+   if(bp)body.append(el('div',{class:'panel bigpic'},el('span',{class:'tag',text:bp.tag}),el('h3',{text:bp.title}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),bp.say),el('details',{class:'whyfold'},el('summary',{text:'What does that mean?'}),el('p',{text:bp.text})),el('p',{class:'more'},'More on the ',el('a',{href:'economy.html#meaning',text:'Economy page'}),' · new to this? ',el('a',{href:'learn.html#cheat',text:'Good-or-bad cheat sheet'}))));
    const card=(label,value,box)=>box?el('div',{class:'panel mcard'},el('span',{class:'k',text:label}),el('b',{class:'num',text:value}),box):null;
    if(sp){const box=tickMeaning(sp);cards.push(card(sp.label,`${sp.value} ${sp.change||''}`.trim(),box))}
    const pce=series('PCEPILFE');if(pce)cards.push(card(pce.label,fmtVal(pce,pce.obs.at(-1)[1]),X.meaningBox(pce)));
    const jobs=X.changeSeries(series('PAYEMS'),'PAYEMS_CH');if(jobs){const v=jobs.obs.at(-1)[1];cards.push(card('Jobs added last month',signed(v,0,'k'),X.meaningBox(jobs)))}
    const mort=series('MORTGAGE30US');if(mort)cards.push(card(mort.label,fmtVal(mort,mort.obs.at(-1)[1]),X.meaningBox(mort)));
    const mat=series('WPUSI012011');if(mat)cards.push(card(mat.label+', vs a year ago',fmtVal(mat,mat.obs.at(-1)[1]),X.meaningBox(mat)));
-   const ok=cards.filter(Boolean);if(ok.length)body.append(el('div',{class:'meangrid'},ok));
+   const ok=cards.filter(Boolean);if(ok.length)body.append(el('details',{class:'whyfold'},el('summary',{text:`${ok.length} numbers behind this`}),el('div',{class:'meangrid'},ok)));
    if(body.children.length)$('sowhat').hidden=false}}
 
  // 30-second version
@@ -401,11 +407,11 @@ function render(B){
  // talking points
  const feat=$('feature');feat.replaceChildren();
  if(B?.talk?.q){feat.append(el('p',{class:'eyebrow',text:'Worth raising today'}),el('blockquote',{text:B.talk.q}),el('p',{class:'why',text:B.talk.why||''}),el('div',{class:'row'},copyBtn(`${B.talk.q}\n\nWhy: ${B.talk.why||''}`)))}else feat.hidden=true;
- const pts=$('points');pts.replaceChildren();
- (leads.length?leads:stories).filter(s=>s.why).slice(0,3).forEach(s=>{const[dn,dc]=DEPTS[s.dept]||DEPTS.markets;pts.append(el('article',{class:'point',style:`--dc:${dc}`},el('p',{class:'lbl',text:'If a client asks · '+dn}),el('h3',{text:s.title}),el('p',{text:s.why}),el('div',{class:'row'},copyBtn(`${s.title}: ${s.why} (Source: ${s.source||''}, ${s.date||''})`),el('span',{class:'src',text:`${s.source||''} · ${s.date?fmtDay(s.date,{month:'short',day:'numeric'}):''}`}))))});
- if(!feat.children.length&&!pts.children.length)$('talk').hidden=true;
+ if(!feat.children.length)$('talk').hidden=true;
 
- // stories + filters
+ // stories + filters: leave out any already covered by a client headline below
+ const keyw=t=>new Set(String(t).toLowerCase().match(/[a-z0-9$%.]{4,}/g)||[]),heads=(ADV?.date===B?.date?ADV?.headlines||[]:[]).map(h=>keyw(h.title)),dup=t=>{const k=keyw(t);return heads.some(h=>{const n=[...k].filter(w=>h.has(w)).length;return n>=3&&n/Math.min(k.size,h.size)>=.5})};
+ {const keep=stories.filter(s=>!dup(s.title));stories.length=0;stories.push(...keep)}
  const counts={};stories.forEach(s=>counts[s.dept]=(counts[s.dept]||0)+1);
  const filters=$('filters');filters.replaceChildren();let current='all';
  const mk=(key,label,col,n)=>{const b=el('button',{type:'button','aria-pressed':String(key==='all'),style:col?`--dc:${col}`:''},label,el('span',{text:String(n)}));b.onclick=()=>{current=key;[...filters.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawStories()};return b};
@@ -462,9 +468,6 @@ function render(B){
  $('foot').textContent=parts.join(' ');
  const src=new Set(stories.map(s=>s.source).filter(Boolean));$('sources').textContent=(src.size?'Story sources: '+[...src].join(', ')+'. ':'')+(M?'Market and economic series: '+X0.SOURCES+'.':'');
 
- // reading time from the core sections
- const words=['quick','talk','plainSec'].map(id=>$(id).innerText).join(' ').split(/\s+/).length+(leads.length?120:0);
- $('readTime').lastChild.textContent='≈ '+Math.max(2,Math.round(words/220))+' min read';
  $('app').setAttribute('aria-busy','false');
 }
 
@@ -525,6 +528,22 @@ function tickMeaning(t){const X=window.MERIDIAN;if(!X?.MEAN)return null;const id
  let d=Number(t.d)||0;if(!d){const c=String(t.change||'').trim();d=/^[+▲]/.test(c)?1:/^[−\-▼]/.test(c)?-1:0}
  const[tone,why]=d>0?m[0]:d<0?m[1]:['n','Little changed from the prior session.'],[label,icon]=X.TONE[tone];
  return el('div',{class:'meaning t-'+tone},el('span',{class:'verdict',text:icon+' '+label}),el('p',{text:why}),m[2]?el('p',{class:'who'},el('b',{text:'For your clients: '}),m[2]):null)}
+/* ---------- the two-minute version comes first; everything else is folded until opened ---------- */
+const SHORT=['quick','markets','sowhat','talk','weekSec'],MORE=[['plainSec','#plain > *','answers'],['asksSec','#asks > *','headlines'],['storiesSec','#stories > *','stories'],['moves'],['numbers','#stats > *','readings'],['newSec','#news > *','updates'],['learnSec'],['trainSec']];
+function shorten(){
+ const wrap=document.querySelector('#app .wrap'),X=window.MERIDIAN,open=X.store.get('briefOpen',[]);
+ SHORT.slice().reverse().forEach(id=>wrap.prepend($(id)));
+ const folds=[];
+ MORE.forEach(([id,sel,word])=>{const s=$(id);if(s.hidden)return;const head=s.querySelector('.sechead'),n=sel?document.querySelectorAll(sel).length:0;
+  const d=el('details',{class:'fold'}),sum=el('summary',{},head||el('div',{class:'sechead'},el('div',{},el('p',{class:'eyebrow',text:'Learn'}),el('h2',{text:'Concept of the day'}))));
+  if(n)sum.append(el('span',{class:'foldn',text:`${n} ${word}`}));
+  const flt=sum.querySelector('.filters'),body=el('div',{class:'foldbody'});if(flt)body.append(flt);
+  body.append(...s.childNodes);d.append(sum,body);s.append(d);d.open=open.includes(id);folds.push([id,d]);
+  d.addEventListener('toggle',()=>{const o=new Set(X.store.get('briefOpen',[]));d.open?o.add(id):o.delete(id);X.store.set('briefOpen',[...o])})});
+ const all=el('button',{class:'ghost',type:'button',text:'Open everything'});all.onclick=()=>{const on=folds.some(([,d])=>!d.open);folds.forEach(([,d])=>d.open=on);all.textContent=on?'Close everything':'Open everything'};
+ $(SHORT.at(-1)).after(el('div',{class:'foldbar'},el('div',{},el('h2',{text:'That’s the two-minute version'}),el('p',{text:'Open any part below for more. The page remembers what you keep open.'})),all));
+ const jump=()=>{const f=folds.find(([id])=>'#'+id===location.hash);if(f){f[1].open=true;$(f[0]).scrollIntoView()}};addEventListener('hashchange',jump);jump();
+ const words=SHORT.map(id=>$(id).hidden?'':$(id).innerText).join(' ').split(/\s+/).length;$('readTime').lastChild.textContent=Math.max(1,Math.round(words/220))+' min read'}
 function copyBtn(text){const b=el('button',{class:'copy',type:'button',text:'Copy'});b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1800)};return b}
 
 /* ---------- detail chart with crosshair ---------- */
@@ -569,7 +588,7 @@ if(localStorage.getItem('merlinBriefRead')===todayNY){$('readBtn').textContent='
 /* ---------- load ---------- */
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 heroArt();
-Promise.all([get('data/brief.json'),get('data/markets.json'),get('data/advisor.json'),get('data/research.json')]).then(([B,mk,AD,RS])=>{M=mk&&Array.isArray(mk.series)?mk:null;ADV=AD&&typeof AD==='object'?AD:null;RES=RS;if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B);try{renderAdvisor()}catch(e){console.error(e)}});
+Promise.all([get('data/brief.json'),get('data/markets.json'),get('data/advisor.json'),get('data/research.json')]).then(([B,mk,AD,RS])=>{M=mk&&Array.isArray(mk.series)?mk:null;ADV=AD&&typeof AD==='object'?AD:null;RES=RS;if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B);try{renderAdvisor()}catch(e){console.error(e)}shorten()});
 })();
 </script>
 <script>window.MERIDIAN&&MERIDIAN.nav('brief')</script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Hot stocks</title>
 <meta name="description" content="The stocks people are talking about now and the IPOs coming next, with what analysts think and why.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -101,7 +101,7 @@ dialog.pane[open]{animation:slidein .22s ease-out}
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261222a"></script>
+<script src="assets/meridian.js?v=20261222b"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -112,7 +112,7 @@ const B=await fetch('data/buzz.json',{cache:'no-store'}).then(r=>r.ok?r.json():n
 if(!D||!Array.isArray(D.stocks)){app.append(el('div',{class:'wrap block'},el('p',{class:'notice',text:'The hot stocks list could not load. Refresh in a moment.'})));app.setAttribute('aria-busy','false');return}
 /* Prices and analyst targets come from the automatic feed (data/buzz.json); the write-ups are dated on their own. */
 const nyDay=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
-D.stocks.forEach(s=>{const d=B?.detail?.[s.ticker],q=d?.quote,r=d?.ratings;s.written=D.asOf;
+D.stocks.forEach(s=>{const d=B?.detail?.[s.ticker],q=d?.quote,r=d?.ratings;s.written=s.written||D.asOf;
  if(q?.price&&nyDay(q.asOf)>=s.priceDate){s.price=q.price;s.priceDate=nyDay(q.asOf);s.quote=q}
  if(r?.avg&&r.sb!=null&&nyDay(r.asOf)>=(s.street?.asOf||'')){s.street={...r,asOf:nyDay(r.asOf)};delete s.stale}});
 const pxDay=D.stocks.filter(s=>s.quote).map(s=>s.priceDate).sort()[0];

@@ -26,16 +26,19 @@ const {spawn,execFileSync}=require('node:child_process');
   await brief.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
   assert(await brief.locator('#tiles .tile').count()>0,'brief shows market tiles');
   assert(await brief.locator('#stories .story').count()>0,'brief shows stories');
+  assert(await brief.locator('.fold').count()>=6,'brief folds everything past the short version');
+  await brief.locator('.foldbar button').click();
+  assert(await brief.locator('#stories .story').first().isVisible(),'open everything shows the stories');
   const charted=brief.locator('#tiles .tile:has(svg)');
   if(await charted.count()){await charted.first().click();await brief.locator('#detail').waitFor({state:'visible'})}
-  for(const pg of ['index.html','brief.html','signals.html','tools.html','markets.html','hot-stocks.html','economy.html','politics.html','financial-policy.html','planning.html','industry.html','resource-atlas.html','learn.html']){
+  for(const pg of ['index.html','brief.html','prep.html','signals.html','tools.html','markets.html','hot-stocks.html','economy.html','politics.html','financial-policy.html','planning.html','industry.html','resource-atlas.html','learn.html']){
    for(const vp of [{width:1440,height:900},{width:390,height:844}]){
     const p=await browser.newPage({viewport:vp});p.on('pageerror',e=>errors.push(pg+': '+e.message));
     await p.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
     await p.goto('http://127.0.0.1:8765/'+pg,{waitUntil:'domcontentloaded'});
     await p.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
     assert(await p.locator('.side nav [aria-current=page]').count()===1,pg+' marks its nav link');
-    assert(await p.locator('#app section.block').count()>=2,pg+' renders its sections');
+    assert(await p.locator('#app section.block').count()>=(pg==='prep.html'?1:2),pg+' renders its sections');
     assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' has no sideways scroll at '+vp.width+'px');
     await p.close()}}
   assert.equal(execFileSync('git',['ls-files','assets/models.js']).toString().trim(),'','the private model library is not committed');
@@ -46,7 +49,21 @@ const {spawn,execFileSync}=require('node:child_process');
   assert(await pl.locator('#finder .card').count()>=5,'planning lists strategies without the model library');
   for(const b of await pl.locator('.crit .pill').all()){await b.click();assert(await pl.locator('#finder .card').count()>=1,'every offered pick matches a strategy');await b.click()}
   assert.equal(await pl.locator('#models').count(),0,'no model library section without its file');
+  for(const k of ['roth','rmd','ss','rsu','backdoor']){await pl.locator(`#calculators button[data-k=${k}]`).click();
+   assert(await pl.locator(`#calc-${k} .dstats b`).count()>=3,k+' calculator shows results');
+   const t=await pl.locator('#calc-'+k).innerText();assert(!/NaN|undefined|Infinity/.test(t),k+' calculator has clean numbers');
+   for(const i of await pl.locator(`#calc-${k} input`).all())await i.fill('0');
+   assert(!/NaN|undefined|Infinity/.test(await pl.locator('#calc-'+k).innerText()),k+' calculator handles zeros')}
   await pl.close();
+  const pr=await browser.newPage({viewport:{width:1440,height:900}});pr.on('pageerror',e=>errors.push('prep: '+e.message));
+  await pr.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+  await pr.goto('http://127.0.0.1:8765/prep.html',{waitUntil:'domcontentloaded'});
+  await pr.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+  await pr.emulateMedia({media:'print'});
+  for(const k of await pr.locator('#ptype option').evaluateAll(o=>o.map(x=>x.value))){await pr.locator('#ptype').evaluate((s,v)=>{s.value=v;s.dispatchEvent(new Event('change'))},k);
+   assert.equal(await pr.locator('.pts li:visible').count(),3,k+' prints three talking points');
+   const pdf=(await pr.pdf({format:'Letter',preferCSSPageSize:true})).toString('latin1');assert.equal((pdf.match(/\/Type\s*\/Page\b(?!s)/g)||[]).length,1,k+' prints on one page')}
+  await pr.close();
   const lp=await browser.newPage({viewport:{width:1440,height:900}});lp.on('pageerror',e=>errors.push('learn: '+e.message));
   await lp.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
   await lp.goto('http://127.0.0.1:8765/learn.html#l-duration',{waitUntil:'domcontentloaded'});
