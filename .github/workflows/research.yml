@@ -2,12 +2,12 @@ name: MERIDIAN public research
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 12-22 * * 1-5'
+    - cron: '7,22,37,52 12-23 * * 1-5'
     - cron: '17 11,21 * * 0,6'
 permissions:
   contents: write
 concurrency:
-  group: meridian-research
+  group: meridian-research-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   collect:
@@ -23,6 +23,9 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         continue-on-error: true
+      - name: Fill in the latest closing prices and sector funds
+        run: python scripts/closes.py
+        continue-on-error: true
       - name: Collect social chatter (Reddit via ApeWisdom, StockTwits trending)
         run: python scripts/buzz.py
         continue-on-error: true
@@ -32,7 +35,9 @@ jobs:
           python -c "import json; json.load(open('/tmp/brief.json'))"
           cp /tmp/brief.json data/brief.json
         continue-on-error: true
-      - run: |
+      - name: Save the new data (a run on another branch is only a test)
+        if: github.ref == 'refs/heads/main'
+        run: |
           git config user.name "MERIDIAN research bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/

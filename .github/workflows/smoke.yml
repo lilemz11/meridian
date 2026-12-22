@@ -20,6 +20,7 @@ on:
       - hot-stocks.html
       - data/hotstocks.json
       - data/brief.json
+      - scripts/**
       - tests/**
       - .github/workflows/smoke.yml
 permissions:
@@ -33,6 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: python3 tests/closes_test.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/smoke.cjs
