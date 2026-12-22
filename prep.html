@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN | Meeting prep</title>
+<meta name="description" content="A one-page meeting prep sheet for each client type: today's numbers, talking points and questions to ask.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222b">
+<style>
+.pbar{display:flex;gap:12px 20px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin:22px 0}
+.pbar label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+.pbar select{min-height:44px;min-width:min(340px,82vw);padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
+.pbar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 34px;max-width:860px}
+.sheet header{display:flex;justify-content:space-between;gap:16px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sheet h2{font-size:25px}.sheet header p{font-size:13.5px;color:var(--dim);text-align:right}
+.sheet h3{font-size:16px;margin:20px 0 8px}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pn div{border-top:1px solid var(--line2);padding-top:6px;display:grid;gap:1px;align-content:start}.pn span{font-size:12.5px;color:var(--dim)}.pn b{font:650 19px/1.2 "Red Hat Display",system-ui}.pn small{font-size:12px;color:var(--faint)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pts label{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;line-height:1.45;cursor:pointer}.pts input{width:17px;height:17px;margin-top:3px;accent-color:var(--accent)}
+.pts li.off label{color:var(--faint)}
+.two2{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}.qs{margin:0;padding-left:20px;display:grid;gap:7px;font-size:15px;line-height:1.4}
+.lim{width:100%;border-collapse:collapse;font-size:14px}.lim td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}.lim td:last-child{text-align:right;font-weight:600;padding-left:12px}.lim.when td:last-child{white-space:nowrap}
+.lines i{display:block;height:30px;border-bottom:1px solid var(--line2)}
+.sheet .fine{font-size:12px;color:var(--faint);margin-top:16px}
+@media(max-width:700px){.sheet{padding:20px 18px}.two2{grid-template-columns:1fr;gap:0}.sheet header{display:block}.sheet header p{text-align:left;margin-top:6px}}
+@media print{
+ @page{size:letter;margin:.5in}
+ :root{color-scheme:light}
+ html,body{background:#fff!important}
+ .side,.topbar,.scrim,.mhero,.pbar,.mfoot,.noprint,.pts li.off,.pts input{display:none!important}
+ .shell{margin:0!important;padding:0!important}.wrap{padding:0!important;max-width:none!important}.block{margin:0!important}
+ .sheet{border:0;padding:0;max-width:none;color:#111;background:#fff}.sheet *{color:#111!important}
+ .sheet h3{margin:13px 0 6px}.pts label{grid-template-columns:1fr;font-size:13px;gap:0}.pts li{border-left:3px solid #999;padding-left:9px}.qs,.lim{font-size:12.5px}.pn b{font-size:16px}.two2{grid-template-columns:1.25fr 1fr;gap:26px}.lines i{height:24px;border-color:#aaa}.lim td{padding:4px 0}
+}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/meridian.js?v=20261222b"></script>
+<script>
+(async()=>{
+const M=MERIDIAN,{el,$}=M;
+M.nav('prep');
+await M.load();
+const app=$('app');
+
+/* questions to ask, and the 2027 figures most likely to come up (IRS, SSA and CMS; update every year) */
+const L={k401:['401(k) contribution','$25,500'],catch:['401(k) catch-up, 50+','$8,500 ($11,750 at 60–63)'],ira:['IRA contribution','$7,500 (+$1,100 at 50+)'],rothS:['Roth IRA limit, single','$158,000–$173,000'],rothJ:['Roth IRA limit, joint','$250,000–$260,000'],hsa:['HSA, self / family','$4,500 / $9,000'],partB:['Medicare Part B','$209.40 a month'],irmaa:['Medicare surcharge starts above','$112,000 single, $224,000 joint'],cola:['Social Security raise','3.6%'],test:['Earnings test before full retirement age','$25,560'],std:['Standard deduction','$16,600 single, $33,200 joint'],gift:['Yearly gift exclusion','$20,000 per person'],estate:['Estate and gift exemption','$15.48 million per person'],simple:['SIMPLE IRA contribution','$17,500 (+$4,000 at 50+)'],wage:['Social Security wage limit','$192,300'],ctc:['Child tax credit','$2,300']};
+const Q={
+ retire:[['What does a good month in retirement cost you, and what would you add if you could?','How would you feel if your accounts fell 20% in your first year of retirement?','Which income is guaranteed, and which depends on markets?','Have you decided when each of you will claim Social Security, and why then?','If one of you died first, what would change for the other?'],['cola','partB','irmaa','test','catch']],
+ giving:[['Which causes matter most to you, and why?','Do you give in cash, or have you thought about giving shares that have grown?','Would you like your giving to continue after you are gone?','Are your children involved in your giving?','Has your giving changed how you file, or do you take the standard deduction?'],['std','estate','gift']],
+ kids:[['What would you like money to make possible in the next five years?','How many months could you cover if your pay stopped?','Are you getting the full match at work?','Which debts do you have, and what rates are you paying?','Who taught you about money, and what stuck?'],['k401','ira','rothS','hsa']],
+ family:[['Who would raise your children, and is that in writing?','Could your family stay in the home on one income?','How are you weighing a bigger home against childcare and saving?','Would grandparents like to help with education?','What is the one money task you keep putting off?'],['ctc','gift','k401','hsa']],
+ heirs:[['What did your parents hope this money would do?','Do you know where the key documents are and who to call?','Is any of this in an inherited IRA, and when did you inherit it?','What would you like to do before making any big decisions?','Who else in the family should be part of this conversation?'],['estate','gift','std']],
+ henry:[['If your income doubled again, what would you change first?','How much of your net worth is tied to your employer?','What do you expect at tax time, a refund or a bill?','Are you planning a home, a move or a family in the next three years?','What would let you choose to work less one day?'],['k401','rothS','rothJ','ira','hsa']],
+ owners:[['What would happen to the business if you could not work for six months?','How much of your retirement depends on selling the business?','Do you have a retirement plan at the company, and who does it cover?','How do you decide what to pay yourself?','Who are the two people the business cannot lose?'],['k401','simple','wage','hsa']],
+ sandwich:[['Who is counting on you right now, and for what?','Do your parents have powers of attorney and a health-care directive?','What have you promised your children for college?','When did you last raise your own retirement saving?','What would help most this month: time, money or a plan?'],['k401','catch','gift','ctc']],
+ transition:[['What feels most urgent to you right now?','Which bills or decisions have a date attached?','Is there anything you want to leave alone for the next six months?','Who do you trust to be in the room for big decisions?','Which accounts and policies still carry the old names or beneficiaries?'],['std','partB','cola','ira']]};
+
+app.append(M.heroMarkup({eyebrow:'Meeting prep',title:'One page before every meeting',lede:'Pick a client type for today’s numbers, talking points and questions to ask. Tick the points you want, then print.',chips:[M.closeDay()&&M.chip('Not live: closing prices from '+M.fmtDay(M.closeDay(),{weekday:'short',month:'short',day:'numeric'})),M.chip('For your prep, not a client handout')].filter(Boolean)}));
+const W=el('div',{class:'wrap'});app.append(W);
+const pick=el('select',{id:'ptype'},M.CLIENT_CATS.map(([k,l])=>el('optgroup',{label:l},M.CLIENTS.filter(c=>c.cat===k).map(c=>el('option',{value:c.key,text:c.name}))))),sheet=el('article',{class:'sheet'}),copied=el('button',{class:'ghost',type:'button',text:'Copy as text'});
+const print=el('button',{class:'cta',type:'button',text:'Print this page',onclick:()=>window.print()});
+const today=M.fmtDay(M.todayNY,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+let text=()=>'';
+const draw=()=>{const c=M.CLIENTS.find(x=>x.key===pick.value),{series,pts}=M.markets?M.clientRead(c):{series:[],pts:[]},[qs,lim]=Q[c.key],on=pts.map((_,i)=>i<3);
+ const nums=series.map(s=>{const x=M.latest(s);return[s.label,M.fmtVal(s,x.v),M.dateLabel(s)]});
+ const dates=(M.brief?.calendar||[]).filter(x=>x.date>=M.todayNY).sort((a,b)=>a.date<b.date?-1:1).slice(0,3);
+ sheet.replaceChildren(el('header',{},el('h2',{text:c.name}),el('p',{},today,el('br'),M.closeDay()?'Closing prices from '+M.fmtDay(M.closeDay(),{month:'short',day:'numeric'})+', not live':'Market data unavailable')),
+  nums.length?el('h3',{text:'Numbers to know'}):null,el('div',{class:'pn'},nums.map(([a,b,d])=>el('div',{},el('span',{text:a}),el('b',{class:'num',text:b}),el('small',{text:d})))),
+  el('h3',{},'Talking points',el('span',{class:'note noprint',text:'  Only ticked points print.'})),
+  el('ul',{class:'pts'},pts.map((t,i)=>{const li=el('li',{class:on[i]?null:'off'}),cb=el('input',{type:'checkbox',checked:on[i],onchange:e=>{on[i]=e.target.checked;li.classList.toggle('off',!on[i])}});li.append(el('label',{},cb,el('span',{text:t})));return li})),
+  el('div',{class:'two2'},el('div',{},el('h3',{text:'Questions to ask'}),el('ol',{class:'qs'},qs.map(q=>el('li',{text:q})))),
+   el('div',{},el('h3',{text:'2027 figures'}),el('table',{class:'lim'},el('tbody',{},lim.map(k=>el('tr',{},el('td',{text:L[k][0]}),el('td',{text:L[k][1]}))))),
+    dates.length?el('h3',{text:'Dates coming up'}):null,dates.length?el('table',{class:'lim when'},el('tbody',{},dates.map(d=>el('tr',{},el('td',{text:d.what}),el('td',{text:M.fmtDay(d.date,{month:'short',day:'numeric'})}))))):null)),
+  el('h3',{text:'Notes and follow-ups'}),el('div',{class:'lines','aria-hidden':'true'},el('i'),el('i'),el('i'),el('i')),
+  el('p',{class:'fine',text:'For the advisor’s own preparation. Not advice, and not for distribution to clients. Confirm figures at the source.'}));
+ text=()=>[c.name,today,'',...nums.map(n=>`${n[0]}: ${n[1]} (${n[2]})`),'','Talking points',...pts.filter((_,i)=>on[i]).map(t=>'- '+t),'','Questions to ask',...qs.map(q=>'- '+q),'','2027 figures',...lim.map(k=>`- ${L[k][0]}: ${L[k][1]}`)].join('\n')};
+copied.onclick=async()=>{try{await navigator.clipboard.writeText(text());copied.textContent='Copied ✓'}catch{copied.textContent='Copy failed'}setTimeout(()=>copied.textContent='Copy as text',1800)};
+const fromHash=()=>{const k=location.hash.slice(1);if(Q[k])pick.value=k};fromHash();
+pick.onchange=()=>{history.replaceState(null,'','#'+pick.value);draw()};addEventListener('hashchange',()=>{fromHash();draw()});
+draw();
+W.append(el('section',{class:'block',id:'sheet','aria-label':'Prep sheet'},el('div',{class:'pbar'},el('label',{for:'ptype'},'Who are you meeting?',pick),el('div',{class:'acts'},copied,print)),sheet,
+ el('p',{class:'note noprint',style:'margin-top:12px'},'If printing does not open in the Claude version, use the live site or “Copy as text”. Leave client names off this page and write them on the printout. Need figures for one client? ',el('a',{href:'planning.html#calculators',text:'Open the calculators →'}))));
+M.footer([`Data: ${M.SOURCES}. 2027 figures: IRS, SSA and CMS.`]);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

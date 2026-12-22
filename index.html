@@ -6,7 +6,7 @@
 <title>MERIDIAN | Today</title>
 <meta name="claude:search" content="A personal markets and economy dashboard. The Today page ranks what needs attention, shows key market numbers with charts, the calendar, what changed since the last visit and the morning brief, with pages for markets, economy, industry, policy, research tools, planning ideas and lessons. Clean white panels with a dark blue sidebar.">
 <meta name="description" content="Today at a glance: key numbers, what needs your attention, what is coming up and what changed since your last visit.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .today-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -43,7 +43,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261222a"></script>
+<script src="assets/meridian.js?v=20261222b"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -75,15 +75,22 @@ const brief=M.brief,briefCur=brief?.date===M.todayNY,lead=brief?.stories?.find(x
 const rel=(M.research?.items||[]).map(r=>({...r,t:Date.parse(r.published||r.collected)})).filter(r=>r.t).sort((a,b)=>b.t-a.t);
 const ADV=/advis|retire|401|fiduciar|erisa|broker|custod|marketing rule|investor|annuit|health|benefit|small business/i;
 const items=[];
+const WHO={rates:'Retirees living on bonds and cash, and anyone borrowing',inflation:'Retirees on fixed incomes',markets:'Everyone invested',labor:'Young professionals and late-career workers',consumer:'Families and young professionals',credit:'Clients holding bond funds for income',trades:'Home buyers and owners'};
 const byG={};moves.filter(m=>Math.abs(m.z)>=2).forEach(m=>(byG[m.s.group]=byG[m.s.group]||[]).push(m));
 Object.entries(byG).forEach(([g,ms])=>{const[dep,gl,href]=GROUP[g]||['economy',g,'economy.html'],top=ms[0],z=Math.abs(top.z),verb=top.L.ch.d>0?'rose':top.L.ch.d<0?'fell':'held';
- items.push({dep,href,score:Math.min(96,46+z*12+(ms.length-1)*4),tag:`${DEPT[dep][0]} · ${gl}`,title:`${top.s.label} ${verb} ${top.L.ch.t.replace(/^\+/,'')}${ms.length>1?` (+${ms.length-1} more)`:''}`,
+ /* how much each kind of number matters to her book (retirees and pre-retirees first, then young high earners) */
+ const w=({rates:1,inflation:1,markets:1,labor:.85,consumer:.75,credit:.75,growth:.7,liquidity:.6,global:.5,trades:/^(CSUSHPINSA|MORTGAGE30US)$/.test(top.s.id)?.85:.4})[g]??.7;
+ /* monthly and quarterly figures stay up for weeks, so they never outrank today's deadlines */
+ const cap=/^[mq]$/.test(top.s.freq)?68:90;
+ items.push({dep,href,who:WHO[g],score:Math.min(cap,(46+z*12+(ms.length-1)*4)*w),tag:`${DEPT[dep][0]} · ${gl}`,title:`${top.s.label} ${verb} ${top.L.ch.t.replace(/^\+/,'')}${ms.length>1?` (+${ms.length-1} more)`:''}`,
   why:`${(x=>x?x.label+': '+x.why+' ':'')(M.meaning(top.s))}${z.toFixed(1)}× its typical ${FREQ[top.s.freq]||''} move, ${M.dateLabel(top.s)}.${ms.length>1?' Also unusual: '+ms.slice(1,3).map(m=>m.s.label).join(', ')+'.':''}`})});
 if(talk)items.push({dep:'brief',href:'brief.html#talk',score:briefCur?74:38,tag:'Morning brief · Talking point',title:'A client conversation is ready',why:talk.why||talk.q});
 if(lead)items.push({dep:'brief',href:'brief.html#storiesSec',score:briefCur?60:30,tag:'Morning brief · Lead story',title:lead.title,why:lead.why||lead.short||''});
 const dayDiff=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(M.todayNY+'T12:00:00'))/864e5);
 const calDept=w=>/hous|build|homebuild|construct|lennar|mortgage/i.test(w)?'economy':/gdp|pce|inflation|cpi|jobs|claims|payroll|retail|durable/i.test(w)?'economy':'markets';
-(brief?.calendar||[]).forEach(c=>{const k=dayDiff(c.date);if(k<0||k>1)return;const dep=calDept(c.what);items.push({dep,href:DEPT[dep][1],score:k===0?64:48,tag:`${k===0?'Today':'Tomorrow'} · Calendar`,title:c.what,why:c.note||'On the calendar.'})});
+/* client deadlines show up to 10 days ahead and rank above economic reports */
+const DEADLINE=/last day|deadline|due by|enroll|contribution|rmd|required minimum|withdrawal|medicare|social security|roth|\bira\b|401|tax/i;
+(brief?.calendar||[]).forEach(c=>{const k=dayDiff(c.date),dl=DEADLINE.test(c.what);if(k<0||k>(dl?10:1))return;const dep=dl?'fp':calDept(c.what);items.push({dep,href:dl?'brief.html#weekSec':DEPT[dep][1],who:dl?'Any client this deadline applies to':null,score:dl?86-k*1.2:k===0?56:44,tag:`${k===0?'Today':k===1?'Tomorrow':'In '+k+' days'} · ${dl?'Client deadline':'Calendar'}`,title:c.what,why:c.note||'On the calendar.'})});
 const vix=S('VIXCLS'),vx=vix?M.latest(vix).v:null;
 if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`, with the VIX at ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
 else if(reg)items.push({dep:'markets',href:'markets.html#regime',score:22,tag:'Markets · Regime',title:`Markets read ${reg.lean}`,why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals.`});
@@ -128,7 +135,7 @@ if(M.markets){M.derive('PAYEMS','PAYEMS_CH','Jobs added');
  art.ribbon(tiles[0],null,M.hint())}
 
 /* attention + calendar + since last visit */
-const queue=el('ol',{class:'queue'},top.map((it,i)=>el('li',{},el('a',{class:'att',href:it.href,style:`--c:${DEPT[it.dep][2]}`},el('span',{class:'rank',text:String(i+1)}),el('span',{class:'tag',text:it.tag}),el('b',{text:it.title}),el('p',{text:it.why}),el('span',{class:'meter'},el('span',{},el('i',{style:`width:${Math.round(it.score)}%`})),'Priority '+Math.round(it.score))))));
+const queue=el('ol',{class:'queue'},top.map((it,i)=>el('li',{},el('a',{class:'att',href:it.href,style:`--c:${DEPT[it.dep][2]}`},el('span',{class:'rank',text:String(i+1)}),el('span',{class:'tag',text:it.tag}),el('b',{text:it.title}),el('p',{text:it.why}),it.who?el('p',{class:'who',text:'Matters to: '+it.who}):null,el('span',{class:'meter'},el('span',{},el('i',{style:`width:${Math.round(it.score)}%`})),'Priority '+Math.round(it.score))))));
 const cal=(brief?.calendar||[]).filter(c=>dayDiff(c.date)>=0).slice(0,6);
 const calList=el('ul',{class:'list'},cal.length?cal.map(c=>{const k=dayDiff(c.date);return el('li',{},el('span',{class:'d'+(k===0?' now':''),text:k===0?'Today':k===1?'Tomorrow':M.fmtDay(c.date,{weekday:'short',month:'short',day:'numeric'})}),el('div',{},el('span',{text:c.what}),c.note?el('small',{text:c.note}):null))}):[el('li',{},el('span',{class:'d',text:'—'}),el('span',{text:'No dated events in the latest brief.'}))]);
 const feed=[];
@@ -140,7 +147,7 @@ const feedList=el('ul',{class:'list feed'},feed.length?feed.map(f=>el('li',{},el
 const speak=M.voice.ok?el('button',{type:'button',class:'ghost',text:'▶ Read this out loud'}):null;
 if(speak)speak.onclick=()=>{if(M.voice.speaking()){M.voice.stop();return}const txt=[hero.querySelector('h1').textContent,hero.querySelector('.lede').textContent,...top.slice(0,5).map((it,i)=>`${['First','Second','Third','Fourth','Fifth'][i]}: ${it.title.replace(/[.!?]$/,'')}. ${/[.!?]$/.test(it.why)?it.why:it.why+'.'}`)].join(' ');M.voice.speak(txt,{onstart:()=>speak.textContent='■ Stop',onend:()=>speak.textContent='▶ Read this out loud'})};
 W.append(M.section('attention','Priorities','What needs your attention',el('div',{class:'actions'},speak),
- el('div',{class:'today-grid'},el('div',{},queue,el('p',{class:'note',style:'margin-top:10px',text:'Ranked from unusual data moves (against each series’ own history), the calendar, the brief’s talking point, new SEC and DOL rules, and your tracked bills and watchlist.'})),
+ el('div',{class:'today-grid'},el('div',{},queue,el('p',{class:'note',style:'margin-top:10px',text:'Ranked by what matters to your clients: deadlines first, then the brief’s talking point, unusual moves in rates, inflation and markets, and new SEC and DOL rules. Construction and trade data rank lower.'})),
   el('div',{class:'side-col'},el('div',{class:'panel'},el('h3',{style:'margin-bottom:12px',text:'Coming up'}),calList),
    el('div',{class:'panel'},el('h3',{text:'Since your last visit'}),el('p',{class:'note',text:base?`Since ${when(base.t)}.`:'First visit on this device, so this shows the last 24 hours.'}),feedList)))));
 
@@ -153,7 +160,7 @@ if(brief?.stories?.length){const leads=(brief.stories.filter(s=>s.lead).length?b
   el('div',{class:'quick'},leads.map(s=>{const d=M.DEPTS[s.dept]||M.DEPTS.markets;return el('a',{href:'brief.html#storiesSec',style:`--dc:${d[1]}`},el('span',{class:'dept',text:d[0]}),el('h3',{text:s.title}),el('p',{text:s.short||s.why||''}))}))))}
 
 /* every page, with a live reading */
-const live={brief:brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P 500 '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Unemployment '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:'20 supply chains, from AI to healthcare',politics:pol.length+' policy stories in the brief',fp:advRel.length+' recent SEC/DOL items',innovation:'Strategy finder and tax-drag calculator',learn:acad+' of 12 weeks complete',tools:watch.length?watch.length+' on your watchlist':'Watchlist, portfolio, screener'};
+const live={brief:brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P 500 '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Unemployment '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:'20 supply chains, from AI to healthcare',politics:pol.length+' policy stories in the brief',fp:advRel.length+' recent SEC/DOL items',innovation:'Strategy finder and planning calculators',learn:acad+' of 12 weeks complete',tools:watch.length?watch.length+' on your watchlist':'Watchlist, portfolio, screener'};
 const DESC={brief:'Stories, talking points and the week ahead',markets:'Regime, rates, credit and sectors',economy:'Jobs, inflation, housing, retirement income and the Fed',industry:'Where companies make their money, stage by stage',politics:'What is proposed versus what is law',fp:'Rules for retirement and benefits',innovation:'Ideas matched to a client situation',learn:'Full lessons, practice quiz and a 12-week plan',tools:'Watchlist, portfolio, disclosures, research links'};
 W.append(M.section('pages','Explore','Go deeper','',el('div',{class:'pages'},Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length;return el('a',{href:h,style:`--c:${c}`},el('b',{text:l}),el('span',{text:DESC[k]}),el('em',{text:(live[k]||'')+(n?` · ${n} priorit${n>1?'ies':'y'}`:'')}))}))));
 

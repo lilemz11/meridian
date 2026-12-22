@@ -33,9 +33,9 @@ M.DEPTS={markets:['Markets','#5b3fd1'],trades:['Housing & construction','#b4530a
 
 /* ---------- navigation ---------- */
 /* Sidebar groups, in the order a day's work runs: what happened -> what it means -> what to do. */
-const ICON={hot:'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 1.5 2.5 3 2.5-1-2.5-1-5 0-7.5z',today:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',brief:'M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5',signals:'M3 12h4l3-7 4 14 3-7h4',markets:'M4 19V9M10 19V5M16 19v-7M22 19H2',toolkit:'M14 6l4 4-8 8H6v-4zM13 7l4 4',economy:'M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8',industry:'M3 20V10l6 4V10l6 4V6h6v14z',atlas:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',politics:'M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z',financialPolicy:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',tools:'M4 6h16M4 12h10M4 18h7M18 15l3 3-3 3',innovation:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z',learn:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5'};
+const ICON={prep:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6M4 7v14h3',hot:'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 1.5 2.5 3 2.5-1-2.5-1-5 0-7.5z',today:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',brief:'M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5',signals:'M3 12h4l3-7 4 14 3-7h4',markets:'M4 19V9M10 19V5M16 19v-7M22 19H2',toolkit:'M14 6l4 4-8 8H6v-4zM13 7l4 4',economy:'M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8',industry:'M3 20V10l6 4V10l6 4V6h6v14z',atlas:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',politics:'M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z',financialPolicy:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',tools:'M4 6h16M4 12h10M4 18h7M18 15l3 3-3 3',innovation:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z',learn:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5'};
 M.GROUPS=[
- ['daily','Daily',[['index.html','Today','today'],['brief.html','Morning brief','brief'],['signals.html','Data explorer','signals']]],
+ ['daily','Daily',[['index.html','Today','today'],['brief.html','Morning brief','brief'],['prep.html','Meeting prep','prep'],['signals.html','Data explorer','signals']]],
  ['analysis','Analysis',[['markets.html','Markets','markets'],['hot-stocks.html','Hot stocks','hot'],['economy.html','Economy','economy'],['industry.html','Industry','industry'],['resource-atlas.html','Resource atlas','atlas']]],
  ['policy','Policy',[['politics.html','Politics','politics'],['financial-policy.html','Financial policy','financialPolicy']]],
  ['act','Tools & learning',[['tools.html','Research tools','tools'],['planning.html','Planning ideas','innovation'],['learn.html','Learn','learn']]]];
@@ -837,14 +837,17 @@ M.CLIENTS=[
    'Social Security: survivor benefits can start as early as 60, and a divorced spouse married 10 years or more may claim on an ex’s record.',
    'Retitle accounts and update every beneficiary designation. Splitting a 401(k) in a divorce needs a QDRO to avoid taxes and penalties.',
    v.MORTGAGE30US&&`Mortgage rates are about ${v.MORTGAGE30US}. Keeping the house often means refinancing it into one name at today’s rate, so run that payment first.`]}];
+/* one client type's current readings: the series it follows and its talking points */
+M.clientRead=(c,dd=M.drawdown())=>{const v={},r={},series=c.ids.map(alts=>alts.map(M.S).find(x=>x?.obs?.length)).filter(Boolean);
+ series.forEach(s=>{const L=M.latest(s);v[s.id]=M.fmtVal(s,L.v);r[s.id]=L.v});return{series,pts:c.talk(v,dd,r).filter(Boolean)}};
 M.clientLens=()=>{const dd=M.drawdown(),KEY='meridian.lens';let pick='all';try{pick=localStorage.getItem(KEY)||'all'}catch{}
  if(pick!=='all'&&!M.CLIENT_CATS.some(c=>c[0]===pick))pick='all';
- const cards=M.CLIENTS.map(c=>{const v={},r={},stats=[];
-  c.ids.forEach(alts=>{const s=alts.map(M.S).find(x=>x?.obs?.length);if(!s)return;const L=M.latest(s);v[s.id]=M.fmtVal(s,L.v);r[s.id]=L.v;
+ const cards=M.CLIENTS.map(c=>{const{series,pts}=M.clientRead(c,dd),stats=[];
+  series.forEach(s=>{const L=M.latest(s);
    stats.push(el('a',{class:'lens-stat',href:PAGE_OF_GROUP[s.group]||'economy.html',title:M.INFO?.[s.id]||s.label},el('span',{text:s.label}),el('b',{text:M.fmtVal(s,L.v)}),el('small',{text:[L.ch.t,M.dateLabel(s)].filter(Boolean).join(' · ')})))});
-  const pts=c.talk(v,dd,r).filter(Boolean),cat=M.CLIENT_CATS.find(x=>x[0]===c.cat);
+  const cat=M.CLIENT_CATS.find(x=>x[0]===c.cat);
   const card=el('article',{class:'panel lens-card',style:`--c:${c.color}`,'data-cat':c.cat},el('p',{class:'tag',style:'color:var(--c)',text:cat[1]}),el('h3',{text:c.name}),el('p',{class:'note',text:c.who}),
-   el('div',{class:'lens-stats'},stats),el('h4',{text:'Conversation starters'}),el('ul',{class:'lens-talk'},pts.map(t=>el('li',{text:t}))));
+   el('div',{class:'lens-stats'},stats),el('h4',{text:'Conversation starters'}),el('ul',{class:'lens-talk'},pts.map(t=>el('li',{text:t}))),el('p',{},el('a',{class:'linkpill',href:'prep.html#'+c.key,text:'Make a prep sheet →'})));
   return card});
  const grid=el('div',{class:'lens'},cards);
  const tabs=[['all','All groups'],...M.CLIENT_CATS].map(([k,label])=>{const n=k==='all'?M.CLIENTS.length:M.CLIENTS.filter(c=>c.cat===k).length;

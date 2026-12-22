@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Signals</title>
 <meta name="description" content="MERIDIAN Signals: unusual-move radar, a wall of official data, station status, today's brief and every department in one place.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -65,7 +65,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261222a"></script>
+<script src="assets/meridian.js?v=20261222b"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -101,7 +101,7 @@ if(reg||M.brief){const cards=[];
  if(reg){const t=reg.tally,n=reg.rules.length||1;cards.push(el('a',{class:'stat',href:'markets.html#regime'},el('span',{class:'k',text:'Market regime'}),el('span',{class:'v',text:'Leans '+reg.lean}),
   el('div',{class:'tallybar',role:'img','aria-label':`${t.supportive} supportive, ${t.neutral} neutral, ${t.caution} caution`},el('i',{style:`flex:${t.supportive};background:var(--up)`}),el('i',{style:`flex:${t.neutral};background:var(--warn)`}),el('i',{style:`flex:${t.caution};background:var(--down)`})),
   el('p',{text:`${t.supportive} supportive · ${t.neutral} neutral · ${t.caution} caution, across ${n} transparent rules.`})))}
- if(M.brief)cards.push(el('a',{class:'stat',href:'brief.html'},el('span',{class:'k',text:'Morning brief'}),el('span',{class:'v',text:briefCur?'Ready · 3 min':'From '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})}),el('p',{text:lead?.title||''})));
+ if(M.brief)cards.push(el('a',{class:'stat',href:'brief.html'},el('span',{class:'k',text:'Morning brief'}),el('span',{class:'v',text:briefCur?'Ready · 2 min':'From '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})}),el('p',{text:lead?.title||''})));
  cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Session'}),el('span',{class:'v',text:mkt.open?'Market open':'Market closed'}),el('p',{text:msTxt+'. Exchange holidays and early closes included.'})));
  if(M.markets){const age=Math.round((Date.now()-new Date(M.markets.generated))/36e5);cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Data feeds'}),el('span',{class:'v',text:`${series.length} series`}),el('p',{text:`FRED collected ${age<1?'within the hour':age+' h ago'}. ${M.research?M.research.items.length+' official releases archived.':''}${M.markets.errors?.length?' '+M.markets.errors.length+' series not refreshed.':''}`})))}
  W.append(M.section('station','Station status','Where things stand','',el('div',{class:'statgrid'},cards)))}

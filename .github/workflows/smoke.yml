@@ -14,6 +14,7 @@ on:
       - industry.html
       - resource-atlas.html
       - learn.html
+      - prep.html
       - tools.html
       - assets/**
       - index.html
@@ -35,6 +36,8 @@ jobs:
         with:
           node-version: '22'
       - run: python3 tests/closes_test.py
+      - run: node tests/calc_test.cjs
+      - run: python3 scripts/check_brief.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/smoke.cjs

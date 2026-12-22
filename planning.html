@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Planning ideas</title>
 <meta name="description" content="Planning strategies matched to client criteria.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
@@ -72,7 +72,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261222a"></script>
+<script src="assets/meridian.js?v=20261222b"></script>
+<script src="assets/calc.js?v=20261222b"></script>
 <script src="assets/models.js"></script>
 <script>
 (async()=>{
@@ -161,7 +162,7 @@ const art=M.hero(hero);
 {const sp=M.S('SP500');if(sp)art.ribbon({label:sp.label,series:sp,obs:M.win(sp)},'SP500','')}
 
 const W=el('div',{class:'wrap'});app.append(W);
-W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#finder','Strategy finder'],...(LIB?[['#models','Model library']]:[]),['#drag','Tax drag'],['#tools','Research tools']].map(([h,t])=>el('a',{href:h,text:t}))));
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#finder','Strategy finder'],...(LIB?[['#models','Model library']]:[]),['#calculators','Calculators'],['#drag','Tax drag'],['#tools','Research tools']].map(([h,t])=>el('a',{href:h,text:t}))));
 
 /* ---------- finder ---------- */
 let pick=new Set(M.store.get('finderPick',[]).filter(k=>PICKS.some(([,l])=>l.some(([o])=>o===k))));
@@ -218,6 +219,9 @@ W.append(M.section('models','Model library',LIB.names,LIB.note,
  libFilter,el('div',{style:'margin-top:12px'},libBody),
  el('p',{class:'note',style:'margin-top:12px'},LIB.sources)));
 drawLib()}
+
+/* planning calculators (assets/calc.js) */
+if(M.calculators)W.append(M.section('calculators','Planning calculators','Run the numbers before the meeting','Pick a question and enter rounded figures.',M.calculators()));
 
 /* tax drag illustration */
 const amt=el('input',{type:'range',min:25000,max:1000000,step:25000,value:250000,id:'amt'}),ret=el('input',{type:'range',min:3,max:10,step:.5,value:7,id:'ret'}),drag=el('input',{type:'range',min:.25,max:2.5,step:.25,value:1,id:'drag'}),yrs=el('input',{type:'range',min:10,max:40,step:5,value:30,id:'yrs'});

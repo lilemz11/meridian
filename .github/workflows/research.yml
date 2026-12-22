@@ -29,12 +29,6 @@ jobs:
       - name: Collect social chatter (Reddit via ApeWisdom, StockTwits trending)
         run: python scripts/buzz.py
         continue-on-error: true
-      - name: Pull the latest morning brief (written by hand in the original dashboard)
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/joshfouraker-lab/Market-Intelligence-/main/data/brief.json -o /tmp/brief.json
-          python -c "import json; json.load(open('/tmp/brief.json'))"
-          cp /tmp/brief.json data/brief.json
-        continue-on-error: true
       - name: Save the new data (a run on another branch is only a test)
         if: github.ref == 'refs/heads/main'
         run: |
