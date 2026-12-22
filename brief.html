@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Morning Brief</title>
 <meta name="description" content="A three-minute morning brief: markets, the economy, retirement, benefits and policy, with talking points for client conversations.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
@@ -217,7 +217,7 @@
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script>
 (()=>{
 'use strict';
@@ -350,9 +350,11 @@ function render(B){
  // ticks: curated when current, else official series
  let ticks=[];
  const useCurated=B?.ticks?.length&&(!stale||!M);
- if(useCurated)ticks=B.ticks.map(k=>{const s=seriesFor(k.n);return{key:k.n,label:k.n,value:k.v,change:k.c,d:Number(k.d)||0,series:s,obs:s?window3m(s):null,ctx:s?rangeRead(s):''}});
- else if(M)ticks=['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DCOILWTICO','DFF'].map(series).filter(Boolean).map(s=>{const o=s.obs,a=o.at(-2)?.[1],b=o.at(-1)[1],ch=a!=null?fmtChange(s,a,b):{t:'',d:0};return{key:s.label,label:s.label,value:fmtVal(s,b),change:ch.t,d:/VIX|Treasury|Fed/.test(s.label)?0:ch.d,series:s,obs:window3m(s),ctx:rangeRead(s)}});
- $('asof').textContent=useCurated?(B.marketsAsOf||''):M?'Official data as of '+fmtDay(series('SP500')?.obs.at(-1)[0]||todayNY,{weekday:'short',month:'short',day:'numeric'})+' (FRED)':'';
+ const X0=window.MERIDIAN,dl=s=>X0.dateLabel(s),fromSeries=(s,label)=>{const a=s.obs.at(-2)?.[1],b=s.obs.at(-1)[1],ch=a!=null?fmtChange(s,a,b):{t:'',d:0};return{key:label,label,value:fmtVal(s,b),change:ch.t,d:['index','usd'].includes(s.unit)?ch.d:0,series:s,obs:window3m(s),ctx:[dl(s),rangeRead(s)].filter(Boolean).join(' · ')}};
+ /* one source for every page: a tile uses the data feed whenever the feed has the last session, and the brief's own figure only when it does not */
+ if(useCurated)ticks=B.ticks.map(k=>{const s=seriesFor(k.n);if(s&&s.freq==='d'&&s.id!=='DFF'&&!X0.isBehind(s))return fromSeries(s,k.n);return{key:k.n,label:k.n,value:k.v,change:k.c,d:Number(k.d)||0,series:s,obs:s?window3m(s):null,ctx:/target/i.test(k.n)?'Set by the Fed':'From the morning brief'}});
+ else if(M)ticks=['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DCOILWTICO','DFF'].map(series).filter(Boolean).map(s=>fromSeries(s,s.label));
+ $('asof').textContent=M?X0.closeNote(M):(B?.marketsAsOf||'');
  // ribbon fallback: S&P last five sessions from the brief
  Art.nodes=ticks.map(t=>({key:t.key,label:t.label,change:t.change,d:t.d,series:t.series,obs:t.obs,caption:t.series?(t.series.freq==='m'?'last two years':'last three months')+(matchMedia('(pointer:coarse)').matches?'':' · drag across to read values'):''}));
  if(B?.sp5?.length>1&&!Art.nodes[0]?.obs?.length&&Art.nodes[0]){let lvl=100;const pts=[['start',100]];for(const x of B.sp5){lvl*=1+(Number(x.v)||0)/100;pts.push([x.n,lvl])}Art.nodes[0].obs=pts;Art.nodes[0].caption='last five sessions, indexed to 100';Art.nodes[0].ptsSuffix='';}
@@ -418,11 +420,11 @@ function render(B){
  drawStories();if(!stories.length)$('storiesSec').hidden=true;
 
  // sectors (diverging bars) and five sessions (columns)
- const secs=(B?.sectors||[]).map(x=>({n:x.n,v:Number(x.v)})).filter(x=>isFinite(x.v)).sort((a,b)=>b.v-a.v);
+ const sect=X0.sectorMoves(M,B),secs=sect.items;
  const sbox=$('sectors');sbox.replaceChildren();const smax=Math.max(.01,...secs.map(x=>Math.abs(x.v)));
  secs.forEach(x=>sbox.append(el('div',{class:'brow',tabindex:'0',title:`${x.n}: ${signed(x.v)}%`},el('span',{text:x.n}),el('span',{class:'track'},el('span',{class:'fill '+(x.v<0?'neg':'pos'),style:`width:${Math.max(.6,Math.abs(x.v)/smax*50)}%`})),el('b',{class:'num',text:signed(x.v,2,'%')}))));
- $('secNote').textContent=B?.sectorNote||'';
- const five=$('five');five.replaceChildren();const fv=(B?.sp5||[]).map(x=>({n:x.n,v:Number(x.v)})).filter(x=>isFinite(x.v));const fmax=Math.max(.01,...fv.map(x=>Math.abs(x.v)));
+ $('secNote').textContent=sect.note;
+ const five=$('five');five.replaceChildren();const spo=series('SP500')?.obs?.slice(-6)||[],five5=spo.length===6&&!X0.isBehind(series('SP500'))?spo.slice(1).map((p,i)=>({n:fmtDay(p[0],{weekday:'short'})+' '+fmtDay(p[0],{month:'short',day:'numeric'}),v:(p[1]/spo[i][1]-1)*100})):B?.sp5||[];const fv=five5.map(x=>({n:x.n,v:Number(x.v)})).filter(x=>isFinite(x.v));const fmax=Math.max(.01,...fv.map(x=>Math.abs(x.v)));
  fv.forEach(x=>{const h=Math.max(1.5,Math.abs(x.v)/fmax*80)+'%',lab=el('span',{class:'lab num',text:signed(x.v,2,'%')});const[wd,...rest]=String(x.n).split(' ');
   five.append(el('div',{class:'col',tabindex:'0',title:`${x.n}: ${signed(x.v)}%`},el('div',{class:'pos',style:`--h:${x.v>=0?h:'0%'}`},x.v>=0?[lab,el('i',{style:`height:${h}`})]:null),el('div',{class:'neg',style:`--h:${x.v<0?h:'0%'}`},x.v<0?[el('i',{style:`height:${h}`}),lab]:null),el('small',{},wd,el('br'),rest.join(' '))))});
  if(!secs.length&&!fv.length)$('moves').hidden=true;
@@ -445,7 +447,7 @@ function render(B){
    const value=s.id==='PAYEMS'||s.id==='USCONS'?signed(diff,0,'k'):fmtVal(s,b[1]);const sub=s.id==='PAYEMS'||s.id==='USCONS'?'change, '+fmtDay(b[0],{month:'long',year:'numeric'}):(ch.t?ch.t+' vs prior · ':'')+fmtDay(b[0],s.freq==='m'?{month:'short',year:'numeric'}:{month:'short',day:'numeric'});
    const st=el('div',{class:'stat'},el('span',{class:'n',text:s.label+(s.stale?' (not updated)':'')}),el('span',{class:'v num',text:value}),el('span',{class:'c flat num',text:sub}));
    st.append(spark(s.obs.slice(s.freq==='m'?-25:-65),{h:30,stroke:MERIDIAN.pal().chart}));const rd=reads[s.id];if(rd)st.append(el('p',{class:'read',text:rd(b[1],diff,s)}));const X=window.MERIDIAN;if(X?.meaningBox){const ms=s.id==='PAYEMS'?X.changeSeries(s,'PAYEMS_CH'):s.id==='USCONS'?X.changeSeries(s,'USCONS_CH'):s;const mb=ms&&X.meaningBox(ms);if(mb)st.append(mb)}stats.append(st)});
-  if(stats.children.length){$('numbers').hidden=false;$('numNote').textContent='Official data via FRED, updated '+new Date(M.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}}
+  if(stats.children.length){$('numbers').hidden=false;$('numNote').textContent='Official data via FRED, last checked '+new Date(M.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}}
 
  // week ahead
  const week=$('week');week.replaceChildren();const tmr=new Date(parseDay(todayNY));tmr.setDate(tmr.getDate()+1);const tmrS=tmr.toLocaleDateString('en-CA');
@@ -456,9 +458,9 @@ function render(B){
  if(B?.learn?.t){$('learnT').textContent=B.learn.t;$('learnB').textContent=B.learn.b||''}else $('learnSec').hidden=true;
 
  // footer
- const parts=[];if(B)parts.push(`Brief for ${fmtDay(B.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${B.updated?', updated '+B.updated:''}.`);if(B?.gaps)parts.push(B.gaps);if(M?.errors?.length)parts.push('Some official series could not be refreshed: '+M.errors.join('; ')+'.');
+ const parts=[];if(B)parts.push(`Brief for ${fmtDay(B.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${B.updated?', updated '+B.updated:''}.`);{const g=String(B?.gaps||'').split(/;\s*/).filter(x=>x&&!(M?.sectors&&/sector/i.test(x))).join('; ').replace(/\.?$/,'.');if(g.length>1)parts.push(g.charAt(0).toUpperCase()+g.slice(1))}if(M?.errors?.length)parts.push('Some official series could not be refreshed: '+M.errors.join('; ')+'.');
  $('foot').textContent=parts.join(' ');
- const src=new Set(stories.map(s=>s.source).filter(Boolean));$('sources').textContent=(src.size?'Story sources: '+[...src].join(', ')+'. ':'')+(M?'Market and economic series: Federal Reserve Bank of St. Louis (FRED).':'');
+ const src=new Set(stories.map(s=>s.source).filter(Boolean));$('sources').textContent=(src.size?'Story sources: '+[...src].join(', ')+'. ':'')+(M?'Market and economic series: '+X0.SOURCES+'.':'');
 
  // reading time from the core sections
  const words=['quick','talk','plainSec'].map(id=>$(id).innerText).join(' ').split(/\s+/).length+(leads.length?120:0);

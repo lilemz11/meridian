@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Signals</title>
-<meta name="description" content="MERIDIAN Signals: unusual-move radar, a live data wall, station status, today's brief and every department in one place.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<meta name="description" content="MERIDIAN Signals: unusual-move radar, a wall of official data, station status, today's brief and every department in one place.">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -65,7 +65,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -87,7 +87,7 @@ const briefCur=M.brief?.date===M.todayNY,lead=M.brief?.stories?.find(x=>x.lead)|
 const sp=S('SP500');
 const hero=M.heroMarkup({eyebrow:'Data explorer · '+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'}),
  title:`${greet}. ${reg?`Markets read ${reg.lean}`:'Station online'}${unusual.length?`, ${unusual.length} unusual move${unusual.length>1?'s':''}`:''}.`,
- lede:[msTxt,M.markets&&`${series.length} official series on watch`,M.brief&&(briefCur?'today’s brief is ready':'the latest brief is from '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'}))].filter(Boolean).join(' · ')+'. Everything below is live from official data.',
+ lede:[msTxt,M.markets&&`${series.length} official series on watch`,M.brief&&(briefCur?'today’s brief is ready':'the latest brief is from '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'}))].filter(Boolean).join(' · ')+'. '+M.closeNote(),
  chips:[M.chip(mkt.text,mkt.open?'#4f9bff':'#f5c76b'),reg&&M.chip(`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution`)].filter(Boolean),cta:['#wall','See every series ↓']});
 app.append(hero);
 const DEPS=[['brief.html','Morning Brief','brief'],['markets.html','Markets','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','fp'],['planning.html','Innovation','innovation'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
@@ -102,7 +102,7 @@ if(reg||M.brief){const cards=[];
   el('div',{class:'tallybar',role:'img','aria-label':`${t.supportive} supportive, ${t.neutral} neutral, ${t.caution} caution`},el('i',{style:`flex:${t.supportive};background:var(--up)`}),el('i',{style:`flex:${t.neutral};background:var(--warn)`}),el('i',{style:`flex:${t.caution};background:var(--down)`})),
   el('p',{text:`${t.supportive} supportive · ${t.neutral} neutral · ${t.caution} caution, across ${n} transparent rules.`})))}
  if(M.brief)cards.push(el('a',{class:'stat',href:'brief.html'},el('span',{class:'k',text:'Morning brief'}),el('span',{class:'v',text:briefCur?'Ready · 3 min':'From '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})}),el('p',{text:lead?.title||''})));
- cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Session'}),el('span',{class:'v',text:mkt.open?'Market open':'Market closed'}),el('p',{text:msTxt+'. Exchange holidays included; early closes are not.'})));
+ cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Session'}),el('span',{class:'v',text:mkt.open?'Market open':'Market closed'}),el('p',{text:msTxt+'. Exchange holidays and early closes included.'})));
  if(M.markets){const age=Math.round((Date.now()-new Date(M.markets.generated))/36e5);cards.push(el('div',{class:'stat'},el('span',{class:'k',text:'Data feeds'}),el('span',{class:'v',text:`${series.length} series`}),el('p',{text:`FRED collected ${age<1?'within the hour':age+' h ago'}. ${M.research?M.research.items.length+' official releases archived.':''}${M.markets.errors?.length?' '+M.markets.errors.length+' series not refreshed.':''}`})))}
  W.append(M.section('station','Station status','Where things stand','',el('div',{class:'statgrid'},cards)))}
 
@@ -184,7 +184,7 @@ W.append(M.section('departments','All pages','Every page, live',el('a',{class:'l
 
 /* releases */
 const rel=el('div',{class:'releases'});W.append(M.section('releases','Incoming','Latest official releases','Fed, SEC, BEA and BLS, collected automatically.',rel));if(!M.releases(rel,{limit:6}))rel.closest('section').hidden=true;
-M.footer([M.markets?`Data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. “Unusual” compares each latest change with that series’ own recent changes; it is a statistic, not a forecast.`:'']);
+M.footer([M.markets?`Data: ${M.SOURCES}. Last checked ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. “Unusual” compares each latest change with that series’ own recent changes; it is a statistic, not a forecast.`:'']);
 app.setAttribute('aria-busy','false');
 })();
 </script>

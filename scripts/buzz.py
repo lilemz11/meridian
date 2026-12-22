@@ -183,3 +183,4 @@ if not out.get("reddit") and not out.get("stocktwits"):
 P.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 print("buzz:", len((out.get("reddit") or {}).get("items", [])), "reddit,", len((out.get("stocktwits") or {}).get("items", [])), "stocktwits,", sum("quote" in d for d in detail.values()), "prices,",
       sum(bool(d.get("ratings", {}).get("avg")) for d in detail.values()), "with ratings", out["errors"] or "")
+print("cards:", {t: (detail.get(t, {}).get("quote", {}).get("price"), detail.get(t, {}).get("ratings", {}).get("avg")) for t in cards})

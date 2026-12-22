@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Learn</title>
 <meta name="description" content="A library of full finance lessons with plain-English explanations, exam tips, CFP planning playbooks, practice questions, a dictionary and a 16-week plan.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .cotd{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
@@ -88,7 +88,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script src="assets/lessons.js?v=20261220b"></script>
 <script>
 (async()=>{
@@ -146,7 +146,7 @@ const buildBody=(l,host)=>{
 const item=(l,n)=>{const s=l.live&&M.S(l.live),L=s&&M.latest(s);const body=el('div',{class:'lbody'});
  const d=el('details',{class:'lx',id:'l-'+l.id},
   el('summary',{},el('div',{class:'lh'},el('h4',{},el('span',{text:l.t}),el('span',{class:'done',hidden:!seen()[l.id],text:'✓ reviewed'})),el('p',{text:l.s})),
-   el('div',{class:'lside'},L?el('span',{class:'lmini',title:s.label+' · '+M.dateLabel(s)},M.spark(M.win(s),{w:56,h:22}),el('span',{text:'Live '+M.fmtVal(s,L.v)})):null,XB(l.x),el('span',{class:'chev','aria-hidden':'true',text:'▾'}))),body);
+   el('div',{class:'lside'},L?el('span',{class:'lmini',title:s.label+' · '+M.dateLabel(s)},M.spark(M.win(s),{w:56,h:22}),el('span',{text:'Latest '+M.fmtVal(s,L.v)})):null,XB(l.x),el('span',{class:'chev','aria-hidden':'true',text:'▾'}))),body);
  d.addEventListener('toggle',()=>{if(d.open&&!body.childElementCount)buildBody(l,body);if(d.open)history.replaceState(null,'','#l-'+l.id)});
  return d};
 const state={cat:'all',x:'all',q:''};

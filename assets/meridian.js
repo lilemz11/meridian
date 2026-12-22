@@ -43,7 +43,6 @@ M.PAGES=M.GROUPS.flatMap(g=>g[2]);
 const icon=k=>{const s=sv('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});s.append(sv('path',{d:ICON[k]||ICON.today}));return s};
 M.nav=active=>{
  if(M._nav)return;M._nav=1;
- const ago=()=>{const g=Date.parse(M.markets?.generated||'');if(!g)return'';const m=Math.round((Date.now()-g)/6e4);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
  const st=el('div',{class:'status','aria-live':'polite'},el('b',{},el('span',{class:'dot'}),'Checking data…'),el('span',{}));
  const side=el('aside',{class:'side',id:'sidebar','aria-label':'MERIDIAN'},
   el('a',{class:'brand',href:'index.html'},'MERIDIAN',el('small',{text:'Markets & economy desk'})),st,
@@ -54,7 +53,7 @@ M.nav=active=>{
  const shell=el('div',{class:'shell'},top);
  [...document.body.children].filter(n=>n.tagName!=='SCRIPT').forEach(n=>shell.append(n));
  document.body.prepend(side,scrim,shell);
- M.load().then(()=>{const mk=M.marketStatus(),dot=st.querySelector('.dot');st.firstChild.replaceChildren(dot,mk.text.replace(' · ',', '));dot.classList.toggle('on',!!mk.open);st.lastChild.textContent=M.markets?'Data updated '+ago():'Data unavailable'});
+ M.load().then(()=>{const mk=M.marketStatus(),dot=st.querySelector('.dot');st.firstChild.replaceChildren(dot,mk.text.replace(' · ',', '));dot.classList.toggle('on',!!mk.open);const c=M.closeDay();st.lastChild.textContent=c?'Not live: closing prices from '+fmtDay(c,{weekday:'short',month:'short',day:'numeric'}):'Data unavailable'});
  M.hud();
 };
 M.footer=(notes=[])=>{(document.querySelector('.shell')||document.body).append(el('footer',{class:'mfoot'},el('div',{class:'wrap'},notes.filter(Boolean).map(t=>el('p',{text:t})),el('p',{text:'For your own research. Check figures at the source before using them with clients. This is not investment advice.'}))))};
@@ -76,7 +75,20 @@ M.prior=s=>({d:'the prior day',w:'the prior week',m:'the prior month',q:'the pri
 M.position=s=>{const w=M.win(s);if(w.length<5)return'';const v=w.map(o=>o[1]),x=v.at(-1),lo=Math.min(...v),hi=Math.max(...v),sp=M.span(s);if(hi===lo)return`Unchanged over ${sp} window`;if(x<=lo)return`Lowest in ${sp} window`;if(x>=hi)return`Highest in ${sp} window`;const p=(x-lo)/(hi-lo);return p<.2?`Near ${sp} low`:p>.8?`Near ${sp} high`:`Mid ${sp} range`};
 M.latest=s=>{const o=s?.obs;if(!o?.length)return null;const b=o.at(-1),a=o.at(-2);return{date:b[0],v:b[1],prev:a?.[1],ch:a?M.fmtChange(s,a[1],b[1]):{t:'',d:0}}};
 M.read=s=>{const L=M.latest(s);if(!L)return'';const pos=M.position(s);const move=L.ch.t?`${L.ch.d>0?'Up':L.ch.d<0?'Down':'Unchanged'} ${L.ch.t.replace(/^[+−]/,'')} from ${M.prior(s)}`:'';return[move,pos].filter(Boolean).join(' · ')};
-M.dateLabel=s=>{const L=M.latest(s);if(!L)return'';return s.freq==='m'?fmtDay(L.date,{month:'long',year:'numeric'}):s.freq==='q'?'Q'+(Math.floor(parseDay(L.date).getMonth()/3)+1)+' '+parseDay(L.date).getFullYear():fmtDay(L.date,{month:'short',day:'numeric'})};
+/* Freshness. Prices here are closes, never live quotes. lastSession is the newest trading day whose
+   close should have been collected by now (sources post through the evening, so today counts from 8 PM ET). */
+M.lastSession=(now=new Date())=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
+ const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day));if(+p.hour<20)d.setUTCDate(d.getUTCDate()-1);
+ while([0,6].includes(d.getUTCDay())||NYSE_HOLIDAYS.has(d.toISOString().slice(0,10)))d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)};
+M.isBehind=s=>s?.freq==='d'&&!!s.obs?.length&&s.obs.at(-1)[0]<M.lastSession();
+M.closeDay=(mk=M.markets)=>mk?.series?.find(s=>s.id==='SP500')?.obs?.at(-1)?.[0]||null;
+M.closeNote=(mk=M.markets)=>{const c=M.closeDay(mk);return c?`Not live. Closing prices from ${fmtDay(c,{weekday:'long',month:'short',day:'numeric'})}. “Behind” marks a number whose source has not posted that session yet.`:''};
+M.SOURCES='Federal Reserve Bank of St. Louis (FRED); closes and yields FRED has not posted yet come from Yahoo Finance and the US Treasury';
+/* Last session's move for the 11 sector funds: the automatic feed, or the brief's own list if that is newer. */
+M.sectorMoves=(mk=M.markets,br=M.brief)=>{const a=mk?.sectors,ok=x=>x.map(i=>({n:i.n,v:+i.v})).filter(i=>isFinite(i.v)).sort((x,y)=>y.v-x.v),b=ok(br?.sectors||[]);
+ if(a?.items?.length&&(!b.length||a.date>=M.lastSession()))return{items:ok(a.items),note:`${fmtDay(a.date,{weekday:'long',month:'short',day:'numeric'})} close, with dividends counted. Sector funds, from ${a.source}.`};
+ return{items:b,note:br?.sectorNote||''}};
+M.dateLabel=s=>{const L=M.latest(s);if(!L)return'';if(M.isBehind(s))return fmtDay(L.date,{month:'short',day:'numeric'})+' (behind)';return s.freq==='m'?fmtDay(L.date,{month:'long',year:'numeric'}):s.freq==='q'?'Q'+(Math.floor(parseDay(L.date).getMonth()/3)+1)+' '+parseDay(L.date).getFullYear():fmtDay(L.date,{month:'short',day:'numeric'})};
 
 /* What each series means, in plain English. */
 M.INFO={
@@ -187,18 +199,23 @@ M.meaningBox=s=>{const x=M.meaning(s);if(!x)return null;return el('div',{class:'
 M.MEAN=MEAN;M.TONE=TONE;
 M.MIX={
   'hot|steady':['Mixed, leaning cautious','The good: people are working and getting paid, so spending and company earnings hold up. The bad: prices are rising well above the Fed’s 2% goal, and a solid job market gives the Fed no reason to cut rates. Expect interest rates to stay higher for longer: mortgages, car loans and credit cards stay expensive, while cash and bonds keep paying retirees decent yields.','“The economy is still creating jobs, but inflation means rates likely stay high for a while. Let’s make sure your borrowing plans and your cash are both working for you.”'],
+  'hot|soft':['Mixed, leaning cautious','Unemployment has not jumped, so most people still have paychecks. But hiring has slowed while prices are rising well above the Fed’s 2% goal. That leaves the Fed in a bind: high inflation argues against cutting rates, and weaker hiring argues against raising them. One month of jobs data is often revised, so watch the next report before calling it a trend.','“Most people who want work still have it, but hiring has slowed and prices are still rising faster than we’d like. Let’s make sure your cash cushion and your borrowing plans hold up either way.”'],
   'hot|falling':['Running warm','Hiring is strong and prices are rising fast. That is good for paychecks and business demand, but it is exactly the mix that keeps the Fed cautious, and it could even lean toward higher rates. Borrowing stays expensive; savers earn more on cash.','“Paychecks are strong, but borrowing will stay pricey. For savers and retirees, cash and bonds are paying well; for anyone buying a home, plan around today’s rate.”'],
   'hot|rising':['The toughest mix','Prices are high while jobs are weakening, sometimes called stagflation risk. The Fed is stuck between fighting inflation and supporting jobs. Households feel squeezed and businesses face higher costs with softer demand.','“It’s a tricky stretch: costs are up while the economy cools. Let’s stress-test cash flow and make sure you have a cushion.”'],
   'above|steady':['Close to healthy','Inflation is a bit above the Fed’s goal and the job market is steady, the “soft landing” path. If it holds, the Fed can lower rates gradually, which helps borrowers and supports stocks.','“The economy is in decent shape. Rates may ease slowly, so keep investing steadily and stick with your withdrawal plan.”'],
+  'above|soft':['Losing some steam','Inflation is a bit above the Fed’s goal and hiring has slowed, even though unemployment has not jumped. If hiring stays weak, rate cuts become more likely, which helps borrowers and lowers what cash pays. Jobs figures are often revised, so one report is not a trend.','“Hiring has slowed, though most people who want work still have it. It’s a good time to check your emergency fund and near-term withdrawals.”'],
   'above|falling':['Strong, slightly warm','The economy is strong and hiring is solid, with inflation a bit above goal. Good for business demand; the Fed may wait longer before cutting rates.','“The economy is strong, but don’t count on cheaper mortgages soon. Lock in today’s bond yields where they fit your plan.”'],
   'above|rising':['Cooling','Unemployment is creeping up while inflation is only a bit above goal. That makes rate cuts more likely, good for borrowers, but watch for slower demand and layoffs.','“Things are cooling. Lower rates may help borrowers, so this is a good time to make sure your emergency fund and near-term withdrawals are covered.”'],
   'near|steady':['The ideal mix','Inflation is near the Fed’s goal and jobs are steady, often called a Goldilocks economy. This backdrop has historically been good for stocks, borrowing costs and business planning.','“The backdrop is healthy. Stick with the plan and keep contributions going.”'],
+  'near|soft':['Calm prices, slower hiring','Inflation is near the Fed’s goal, but employers are adding few jobs. That gives the Fed room to lower rates if hiring stays weak. Jobs figures are often revised, so one report is not a trend.','“Prices have settled down, but hiring has slowed. Rates could ease from here, so let’s look at where your cash is earning its keep.”'],
   'near|falling':['Very healthy','Prices are calm and hiring is strong. Watch only for the job market getting so tight that wages push inflation back up.','“Conditions are about as good as they get. A great time to fund retirement plans fully.”'],
   'near|rising':['Slowdown risk','Inflation is tamed but jobs are weakening. The Fed is likely to cut rates, which lowers borrowing costs, but slower hiring can mean layoffs and softer earnings.','“Rates are likely coming down, which helps borrowers but lowers what cash pays. Let’s lock in income where it makes sense and keep a cushion in case work slows.”']};
 /* big picture from inflation and jobs; S is a lookup (id => series) so pages with their own data can use it */
-M.bigPicture=(S=M.S)=>{const core=S('PCEPILFE'),cpi=S('CPIAUCSL'),un=S('UNRATE');const iv=(core||cpi)?.obs?.at(-1)?.[1],uN=un?.obs?.at(-1)?.[1],u3=un?.obs?.at(-4)?.[1];if(iv==null||uN==null||u3==null)return null;
- const iK=iv>=3?'hot':iv>=2.3?'above':'near',lK=uN-u3>=.3?'rising':uN-u3<=-.2?'falling':'steady',mx=M.MIX[iK+'|'+lK];
- const title=`${iK==='hot'?'Inflation is running hot':iK==='above'?'Inflation is above the Fed’s goal':'Inflation is near the Fed’s goal'} while ${lK==='rising'?'unemployment is rising':lK==='falling'?'unemployment is falling':'the job market is holding steady'}`;
+M.bigPicture=(S=M.S)=>{const core=S('PCEPILFE'),cpi=S('CPIAUCSL'),un=S('UNRATE'),pay=S('PAYEMS')?.obs;if(!pay||pay.length<4)return null;
+ const jobs=pay.at(-1)[1]-pay.at(-2)[1],avg=(pay.at(-1)[1]-pay.at(-4)[1])/3; /* thousands: last month, and the 3-month average */
+ const iv=(core||cpi)?.obs?.at(-1)?.[1],uN=un?.obs?.at(-1)?.[1],u3=un?.obs?.at(-4)?.[1];if(iv==null||uN==null||u3==null)return null;
+ const iK=iv>=3?'hot':iv>=2.3?'above':'near',lK=uN-u3>=.3?'rising':jobs<0||avg<50?'soft':uN-u3<=-.2&&avg>=100?'falling':'steady',mx=M.MIX[iK+'|'+lK];
+ const title=`${iK==='hot'?'Inflation is running hot':iK==='above'?'Inflation is above the Fed’s goal':'Inflation is near the Fed’s goal'} while ${lK==='rising'?'unemployment is rising':lK==='falling'?'unemployment is falling':lK==='soft'?(jobs<0?'the economy lost jobs last month':'hiring has slowed'):'the job market is holding steady'}`;
  return{tag:mx[0],title,text:mx[1],say:mx[2]}};
 /* monthly change series (jobs added) built from a level series */
 M.changeSeries=(s,id)=>s?.obs?.length>2?{...s,id,obs:s.obs.slice(1).map((p,i)=>[p[0],+(p[1]-s.obs[i][1]).toFixed(1)]),change:'abs',unit:'jobs'}:null;
@@ -286,7 +303,7 @@ M.chartCards=(box,ids,{height=130}={})=>{
    el('div',{class:'top'},el('span',{class:'v num',text:M.fmtVal(s,L.v)}),el('span',{class:'c num flat',text:(L.ch.t?L.ch.t+' · ':'')+M.dateLabel(s)})),
    chart,el('p',{class:'read',text:M.read(s)}),M.meaningBox(s),
    M.INFO[id]?el('details',{},el('summary',{text:'What is this?'}),el('p',{text:M.INFO[id],style:'margin-top:6px'})):null,
-   tw,el('div',{class:'src'},el('span',{text:M.span(s).replace(/^./,c=>c.toUpperCase())+' window'}),el('a',{href:fredLink(id),target:'_blank',rel:'noopener noreferrer',text:'FRED · '+id.replace(/_CH$/,'')+' ↗'})));
+   tw,el('div',{class:'src'},el('span',{text:M.span(s).replace(/^./,c=>c.toUpperCase())+' window'}),el('a',{href:fredLink(id),target:'_blank',rel:'noopener noreferrer',text:(s.via?'Latest: '+s.via+' · ':'')+'FRED · '+id.replace(/_CH$/,'')+' ↗'})));
   box.append(card);
   M.lineChart(chart,[{obs:w,label:s.label,color:'#f5c76b'}],{fmt:v=>M.fmtVal(s,v),height,zero:/T10Y|BOPGSTB|NFCI|STLFSI|_CH$/.test(id),xfmt:s.freq==='d'||s.freq==='w'?(d=>fmtDay(d,{month:'short',day:'numeric'})):(d=>fmtDay(d,{month:'short',year:'2-digit'}))});
  }
@@ -312,7 +329,7 @@ M.tiles=(box,items,{onActive}={})=>{
   b.addEventListener('pointerleave',()=>onActive?.(detail.dataset.key||null));b.onclick=()=>open(t);box.append(b)}
 };
 /* Tile items from FRED ids. dirless: ids whose rise is not "good" or "bad" (rates, VIX). */
-M.seriesTiles=ids=>ids.map(M.S).filter(Boolean).map(s=>{const L=M.latest(s);return{key:s.id,label:s.label,value:M.fmtVal(s,L.v),change:L.ch.t,d:['index','usd'].includes(s.unit)&&s.change==='pct'?L.ch.d:0,series:s,obs:M.win(s),ctx:M.position(s)}});
+M.seriesTiles=ids=>ids.map(M.S).filter(Boolean).map(s=>{const L=M.latest(s);return{key:s.id,label:s.label,value:M.fmtVal(s,L.v),change:L.ch.t,d:['index','usd'].includes(s.unit)&&s.change==='pct'?L.ch.d:0,series:s,obs:M.win(s),ctx:[M.dateLabel(s),M.position(s)].filter(Boolean).join(' · ')}});
 
 /* ---------- generative artwork for cards ---------- */
 const hash=M.hash=str=>{let h=2166136261;for(const c of String(str))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -464,6 +481,7 @@ M.studyPanel=(topics,key)=>{const done=M.store.get('studied',{});
   el('p',{class:'note',text:'Course and video links are starting points, not vetted lessons. Check current tax and regulatory rules against primary sources.'}),...rows)};
 /* ---------- holographic workstation layer ---------- */
 const NYSE_HOLIDAYS=new Set(['2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
+const NYSE_EARLY=new Set(['2026-11-27','2026-12-24','2027-11-26']); /* 1 PM ET closes */
 /* ---------- voice: pick the most natural voice the device has, speak sentence by sentence ---------- */
 M.voice=(()=>{const ok='speechSynthesis'in window;let list=[],ready=null;
  const NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|kathy|fred\b/i,ROBOTIC=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|espeak/i;
@@ -506,7 +524,7 @@ M.marketStatus=(now=new Date())=>{const p=Object.fromEntries(new Intl.DateTimeFo
  const day=`${p.year}-${p.month}-${p.day}`,mins=+p.hour*60+ +p.minute,wk=!['Sat','Sun'].includes(p.weekday);
  if(!wk||NYSE_HOLIDAYS.has(day))return{open:false,text:'NYSE CLOSED · '+(wk?'HOLIDAY':'WEEKEND')};
  const fm=m=>`${Math.floor(m/60)}H ${String(m%60).padStart(2,'0')}M`;
- if(mins<570)return{open:false,text:'PRE-MARKET · OPENS IN '+fm(570-mins)};if(mins<960)return{open:true,text:'NYSE OPEN · CLOSES IN '+fm(960-mins)};return{open:false,text:'NYSE CLOSED · AFTER HOURS'}};
+ if(mins<570)return{open:false,text:'PRE-MARKET · OPENS IN '+fm(570-mins)};const shut=NYSE_EARLY.has(day)?780:960;if(mins<shut)return{open:true,text:'NYSE OPEN · CLOSES IN '+fm(shut-mins)};return{open:false,text:'NYSE CLOSED · AFTER HOURS'}};
 const PAGE_OF_GROUP={labor:'economy.html#jobs',inflation:'economy.html#inflation',consumer:'economy.html#consumers',trades:'economy.html#construction',growth:'economy.html#growth',credit:'economy.html#credit',liquidity:'economy.html#fed',global:'economy.html#global',markets:'markets.html#pulse',rates:'markets.html#rates'};
 M.hud=()=>{
  if(M._hud)return;M._hud=1;

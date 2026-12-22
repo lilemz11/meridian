@@ -121,6 +121,8 @@ def main():
         # adjusted closes, so a dividend payment does not look like a price drop
         rows = {name: chart(sym, "adjclose") for sym, name in SECTORS}
         day = max(r[-1][0] for r in rows.values())
+        plain = chart("XLP")
+        print("staples fund, price only:", round((plain[-1][1] / plain[-2][1] - 1) * 100, 2))
         if any(r[-1][0] != day or len(r) < 2 for r in rows.values()):
             raise ValueError("funds are on different dates")
         items = [{"n": n, "v": round((r[-1][1] / r[-2][1] - 1) * 100, 2)} for n, r in rows.items()]

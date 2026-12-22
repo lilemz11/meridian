@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Hot stocks</title>
 <meta name="description" content="The stocks people are talking about now and the IPOs coming next, with what analysts think and why.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261221det">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 .hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -101,7 +101,7 @@ dialog.pane[open]{animation:slidein .22s ease-out}
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261221det"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -110,11 +110,21 @@ const app=$('app');
 const D=await fetch('data/hotstocks.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const B=await fetch('data/buzz.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 if(!D||!Array.isArray(D.stocks)){app.append(el('div',{class:'wrap block'},el('p',{class:'notice',text:'The hot stocks list could not load. Refresh in a moment.'})));app.setAttribute('aria-busy','false');return}
+/* Prices and analyst targets come from the automatic feed (data/buzz.json); the write-ups are dated on their own. */
+const nyDay=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+D.stocks.forEach(s=>{const d=B?.detail?.[s.ticker],q=d?.quote,r=d?.ratings;s.written=D.asOf;
+ if(q?.price&&nyDay(q.asOf)>=s.priceDate){s.price=q.price;s.priceDate=nyDay(q.asOf);s.quote=q}
+ if(r?.avg&&r.sb!=null&&nyDay(r.asOf)>=(s.street?.asOf||'')){s.street={...r,asOf:nyDay(r.asOf)};delete s.stale}});
+const pxDay=D.stocks.filter(s=>s.quote).map(s=>s.priceDate).sort()[0];
 const day=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?M.fmtDay(d,{month:'short',day:'numeric'}):d;
 const usd=v=>'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:v<1000?2:0,maximumFractionDigits:v<1000?2:0});
 const tgt=v=>'$'+Math.round(v).toLocaleString('en-US');
 const CLS={'Strong Buy':'sb','Buy':'b','Hold':'h','Sell':'s','Strong Sell':'s'};
 const MIX=[['sb','Strong buy','var(--up)'],['b','Buy','color-mix(in srgb,var(--up) 55%,var(--panel))'],['h','Hold','#d8a32a'],['s','Sell','color-mix(in srgb,var(--down) 60%,var(--panel))'],['ss','Strong sell','var(--down)']];
+const DET=B?.detail||{};
+const pct=(a,b)=>a!=null&&b?(a/b-1)*100:null;
+const pxLine=o=>{const q=DET[o.ticker]?.quote;if(!q?.price)return null;const ch=pct(q.price,q.prev);
+ return el('div',{class:'pxline'},`${usd(q.price)} `,ch==null?null:el('span',{class:M.dirClass(ch),text:`${ch>=0?'▲':'▼'} ${M.signed(ch,1,'%')}`}))};
 const upside=s=>s.street&&s.price?(s.street.avg/s.price-1)*100:null;
 
 const mix=(st,key=false)=>{const tot=MIX.reduce((a,[k])=>a+(st[k]||0),0);
@@ -131,7 +141,7 @@ const range=s=>{const st=s.street;if(!st?.low||!st?.high)return null;const lo=Ma
 const buys=D.stocks.filter(s=>/Buy/.test(s.street?.consensus||'')).length;
 const hero=M.heroMarkup({eyebrow:'Stocks in the conversation',title:'What clients are hearing about',
  lede:`${D.stocks.length} stocks driving the headlines, the names people are chatting about online before the news catches up, and ${D.upcoming?.length||0} IPOs on deck. Open any one for its analyst ratings, why it's rated that way, and the news still to come.`,
- chips:[M.chip(`Updated ${day(D.asOf)}`),M.chip(`${buys} of ${D.stocks.length} rated Buy on balance`,'#4f9bff'),M.chip('Not recommendations')],cta:['#now','See the list ↓']});
+ chips:[pxDay&&M.chip(`Prices from ${day(pxDay)}, not live`),M.chip(`Write-ups from ${day(D.asOf)}`),M.chip(`${buys} of ${D.stocks.length} rated Buy on balance`,'#4f9bff'),M.chip('Not recommendations')].filter(Boolean),cta:['#now','See the list ↓']});
 app.append(hero);
 M.hero(hero,{accent:'#e0115f',nodes:D.stocks.map(s=>({key:s.ticker,label:s.ticker,d:0})),mood:.6});
 
@@ -148,7 +158,7 @@ const open=(s,btn)=>{opener=btn||null;const st=s.street||{},up=upside(s);
  pane.replaceChildren(
   el('div',{class:'ph'},el('div',{},el('p',{class:'eyebrow',text:s.sector}),el('h2',{id:'paneH',text:`${s.name} (${s.ticker})`})),el('button',{class:'ghost',type:'button',text:'Close',onclick:()=>pane.close()})),
   el('div',{class:'pb'},
-   el('p',{class:'hl',text:s.headline}),
+   el('p',{class:'hl',text:s.headline}),el('p',{class:'small',text:`Write-up from ${day(s.written)}. Price ${usd(s.price)} on ${day(s.priceDate)}, not live.`}),
    sec('The rating',
     el('div',{class:'facts'},
      el('div',{class:'fact'},el('small',{text:'Street consensus'}),el('b',{text:st.consensus||'n/a'})),
@@ -174,8 +184,8 @@ const tags=[...new Set(D.stocks.flatMap(s=>s.tags))];
 const grid=el('div',{class:'hsgrid'});
 const card=s=>{const st=s.street||{};const btn=el('button',{class:'btn open',type:'button',text:'Ratings & news',onclick:e=>open(s,e.currentTarget)});
  return el('article',{class:'hs','data-tags':s.tags.join('|'),id:'card-'+s.ticker},
-  el('div',{class:'top'},el('div',{},el('div',{class:'tk',text:s.ticker}),el('div',{class:'nm',text:s.name})),el('span',{class:'cons '+(CLS[st.consensus]||'h'),text:st.consensus||'Not rated'})),
-  el('p',{class:'hl',text:s.headline}),
+  el('div',{class:'top'},el('div',{},el('div',{class:'tk',text:s.ticker}),el('div',{class:'nm',text:s.name}),pxLine(s)),el('span',{class:'cons '+(CLS[st.consensus]||'h'),text:st.consensus||'Not rated'})),
+  el('p',{class:'hl',text:s.headline}),el('p',{class:'small',text:`Written ${day(s.written)}`}),
   el('div',{},el('p',{class:'small',style:'margin-bottom:4px',text:`${st.analysts} analysts`}),mix(st)),
   range(s),
   el('div',{class:'tags'},s.tags.map(t=>el('span',{class:'tag',text:t}))),btn)};
@@ -213,8 +223,6 @@ const clientSay=o=>B?.notes?.[o.ticker]?.client||(inHead.has(o.ticker)?inHead.ge
 const all=[...bz.values()].filter(o=>o.ticker&&(o.st?.rank<=15||isRising(o)||o.rd?.rank<=10));
 all.forEach(o=>{o.early=!inHead.has(o.ticker);o.heat=heat(o)});
 const picks=all.sort((a,b)=>(b.early-a.early)||(b.heat-a.heat)).slice(0,12);
-const DET=B?.detail||{};
-const pct=(a,b)=>a!=null&&b?(a/b-1)*100:null;
 const ago=(c,n)=>c&&c.length>n?c[c.length-1-n][1]:null;
 const spark=c=>{if(!c||c.length<5)return null;const v=c.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;
  const pts=v.map((y,i)=>`${(i/(v.length-1)*300).toFixed(1)},${(66-(y-lo)/sp*60).toFixed(1)}`).join(' ');
@@ -222,8 +230,6 @@ const spark=c=>{if(!c||c.length<5)return null;const v=c.map(x=>x[1]),lo=Math.min
  svg.setAttribute('aria-label',`Price over the last ${Math.round(c.length/21)} months, from ${usd(v[0])} to ${usd(v[v.length-1])}`);
  svg.innerHTML=`<polygon class="area" points="0,70 ${pts} 300,70"></polygon><polyline points="${pts}"></polyline>`;
  return el('div',{},svg,el('div',{class:'sparkkey'},el('span',{text:day(c[0][0])}),el('span',{text:`Low ${usd(lo)} · High ${usd(hi)}`}),el('span',{text:day(c[c.length-1][0])})))};
-const pxLine=o=>{const q=DET[o.ticker]?.quote;if(!q?.price)return null;const ch=pct(q.price,q.prev);
- return el('div',{class:'pxline'},`${usd(q.price)} `,ch==null?null:el('span',{class:M.dirClass(ch),text:`${ch>=0?'▲':'▼'} ${M.signed(ch,1,'%')} today`}))};
 const priceSec=(o,sec,fact)=>{const d=DET[o.ticker],q=d?.quote,rt=d?.ratings;
  if(!q&&!rt)return sec('Price and ratings',el('p',{class:'note',text:'Price and analyst ratings for this stock arrive with the next data refresh.'}));
  const kids=[];

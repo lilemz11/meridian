@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERIDIAN | Economy</title>
 <meta name="description" content="Jobs, inflation, retirement income, early-career finances, housing, credit, the Fed and global conditions, from official data.">
-<link rel="stylesheet" href="assets/meridian.css?v=20261217perf">
+<link rel="stylesheet" href="assets/meridian.css?v=20261222a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>.bigpic{border-left:4px solid var(--accent)}.bigpic .tag{font-weight:700;font-size:12.5px;text-transform:none;color:var(--accent)}.bigpic h3{font-size:22px;margin:6px 0 8px}.bigpic p{color:var(--dim);max-width:80ch}.bigpic .say{margin-top:10px;color:var(--ink)}
 .meangrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}.mean-card{display:grid;gap:4px;align-content:start}.mean-card .k{font-size:13px;color:var(--faint)}.mean-card>b{font-size:22px}
@@ -13,7 +13,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/meridian.js?v=20261217perf"></script>
+<script src="assets/meridian.js?v=20261222a"></script>
 <script>
 (async()=>{
 const M=MERIDIAN,{el,$}=M;
@@ -26,11 +26,8 @@ M.derive('PAYEMS','PAYEMS_CH','Monthly job gains');M.derive('USCONS','USCONS_CH'
 
 /* ---------- headline from the data ---------- */
 const cpi=L('CPIAUCSL'),core=L('PCEPILFE'),un=S('UNRATE'),jobs=L('PAYEMS_CH');
-const unNow=un?.obs.at(-1)[1],un3=un?.obs.at(-4)?.[1];
-const infl=core?.v??cpi?.v;
-const inflTxt=infl==null?null:infl>=3?'Inflation is running hot':infl>=2.3?'Inflation is above the Fed’s goal':'Inflation is near the Fed’s goal';
-const labTxt=unNow==null?null:unNow-un3>=.3?'unemployment is rising':unNow-un3<=-.2?'unemployment is falling':'the job market is holding steady';
-const title=inflTxt&&labTxt?`${inflTxt} while ${labTxt}`:'The economy, from official data';
+const unNow=un?.obs.at(-1)[1];
+const big=M.bigPicture(),title=big?.title||'The economy, from official data';
 const tiles=[];
 const push=(id,over={})=>{const s=S(id);if(!s)return;const Lx=M.latest(s);tiles.push({key:id,label:s.label,value:M.fmtVal(s,Lx.v),change:Lx.ch.t,d:0,series:s,obs:M.win(s),ctx:M.dateLabel(s),...over})};
 push('UNRATE');push('PAYEMS_CH',{label:'Jobs added'});push('CPIAUCSL');push('PCEPILFE');push('GDPC1');push('ICSA');push('MORTGAGE30US');push('UMCSENT');
@@ -46,12 +43,11 @@ W.append(M.section('glance','At a glance','The headline numbers','Latest officia
 M.tiles(tbox,tiles,{onActive:showRib});
 
 /* ---------- is this good or bad? ---------- */
-{const iK=infl==null?null:infl>=3?'hot':infl>=2.3?'above':'near',lK=unNow==null?null:unNow-un3>=.3?'rising':unNow-un3<=-.2?'falling':'steady';
+{
 
- const mx=iK&&lK?M.MIX[iK+'|'+lK]:null;
- if(mx){const cards=['PCEPILFE','UNRATE','PAYEMS_CH','GDPC1','MORTGAGE30US','UMCSENT'].map(S).filter(Boolean).map(s=>{const x=M.meaning(s),L=M.latest(s);return x?el('div',{class:'panel mean-card'},el('span',{class:'k',text:s.label}),el('b',{class:'num',text:M.fmtVal(s,L.v)}),M.meaningBox(s)):null}).filter(Boolean);
+ if(big){const cards=['PCEPILFE','UNRATE','PAYEMS_CH','GDPC1','MORTGAGE30US','UMCSENT'].map(S).filter(Boolean).map(s=>{const x=M.meaning(s),L=M.latest(s);return x?el('div',{class:'panel mean-card'},el('span',{class:'k',text:s.label}),el('b',{class:'num',text:M.fmtVal(s,L.v)}),M.meaningBox(s)):null}).filter(Boolean);
   W.append(M.section('meaning','So what?','Is this good or bad?','The headline above, explained in plain English. Every chart on this page has its own verdict too.',
-   el('div',{class:'panel bigpic'},el('span',{class:'tag',text:mx[0]}),el('h3',{text:title+'. What does that mean?'}),el('p',{text:mx[1]}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),mx[2]),el('p',{class:'note'},'New to this? ',el('a',{href:'learn.html#cheat',text:'Open the good-or-bad cheat sheet →'}))),
+   el('div',{class:'panel bigpic'},el('span',{class:'tag',text:big.tag}),el('h3',{text:title+'. What does that mean?'}),el('p',{text:big.text}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),big.say),el('p',{class:'note'},'New to this? ',el('a',{href:'learn.html#cheat',text:'Open the good-or-bad cheat sheet →'}))),
    el('div',{class:'meangrid'},cards)))}}
 
 /* ---------- desks ---------- */
@@ -88,7 +84,7 @@ if(st.length){const box=el('div',{class:'cards'});W.append(M.section('stories','
 const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the BEA and the Federal Reserve','Collected automatically from official feeds.',rel));
 if(!M.releases(rel,{sources:['BEA','Federal Reserve','DOL'],limit:8}))rel.closest('section').hidden=true;
 
-M.footer([`Data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Monthly and quarterly figures are revised after release.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
+M.footer([`Data: ${M.SOURCES}. Last checked ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Monthly and quarterly figures are revised after release.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
 app.setAttribute('aria-busy','false');
 })();
 </script>
