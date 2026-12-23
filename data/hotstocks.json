@@ -1,7 +1,7 @@
 {
  "asOf": "2026-12-18",
  "note": "Write-ups are researched by hand and carry their own date. Prices and analyst targets refresh automatically on market days, are delayed, and are not live quotes. Check the source before using them with clients.",
- "market": "Stocks have been choppy in December. The Fed raised rates a quarter point on Dec. 9 to 4.00–4.25% and signaled two more hikes in 2027, and the Nasdaq slid into a correction before a sharp AI-led rebound on Dec. 17 (S&P 500 +3%, Nasdaq +4%).",
+ "market": "Stocks have been choppy in December. The Fed raised rates a quarter point on Dec. 9 to 4.00–4.25% and signaled two more hikes in 2027. A four-day rebound ended on Dec. 22, when chip stocks fell after Congress passed export limits (S&P 500 -0.4%, Nasdaq -1.1%).",
  "stocks": [
   {
    "ticker": "NVDA",
@@ -12,7 +12,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Down about a third this year on governance and China export questions, then up about 12% on Dec. 17.",
+   "headline": "S&P Global cut its credit rating one step to AA- on Dec. 22 as Congress sent chip export limits to the president.",
    "price": 127.53,
    "priceDate": "2026-12-11",
    "street": {
@@ -56,42 +56,47 @@
      "Targets cut to $190 / $250 / $175, Buy kept"
     ]
    ],
-   "why": "Analysts still rate it a Buy because AI data-center demand and Nvidia's lead in AI chips haven't changed, but nearly every firm cut its target this month. The cuts reflect governance risk, not weaker demand.",
+   "why": "Most analysts still rate it a Buy because of AI data-center demand and its lead in AI chips, though many cut their targets this month. The concerns are about internal controls, investigations and export rules more than demand.",
    "bull": [
-    "Still the default supplier of AI training chips; data-center demand remains strong.",
-    "After a roughly 37% pullback the stock trades far below most targets.",
-    "Treasury signaled the ceiling on chips sold to China (now the H200) could rise."
+    "Still the default supplier of AI training chips; S&P Global said business fundamentals remain strong.",
+    "The New York Times reported SpaceX is on track to buy $250 billion of its chips next year.",
+    "The average analyst target is well above the current price."
    ],
    "bear": [
-    "A delayed 10-Q disclosed internal-control lapses and eight lawsuits.",
-    "Congressional probes into chip smuggling to China and the CEO's handling of it.",
-    "Plan to rent, not sell, Vera Rubin systems to regional clouds raises accounting questions (StoneX)."
+    "S&P Global cited weak internal controls and gave the rating a negative outlook.",
+    "Federal and state authorities are investigating export compliance and management conduct.",
+    "The export bill would give Congress more say over which chips can be sold to China."
    ],
    "pending": [
     [
-     "Ongoing",
-     "House and Senate scrutiny of China chip smuggling and export controls"
+     "Dec 23 or later",
+     "President's decision on the chip export bill"
     ],
     [
-     "2027",
-     "Possible higher limit on chips allowed for sale to China"
+     "Ongoing",
+     "Export-compliance investigations"
     ],
     [
      "Late Feb 2027",
      "Fiscal Q4 earnings (date not yet confirmed)"
     ]
    ],
-   "client": "A client who bought the AI boom may own a lot of this through index funds and tech ETFs. It's a good moment to check concentration rather than react to headlines.",
+   "client": "Many clients own a lot of this through index funds and tech ETFs without realizing it. It's a good moment to check concentration rather than react to headlines.",
    "sources": [
     [
-     "Benzinga, Dec 12",
-     "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"
+     "Investing.com via Yahoo Finance, Dec 22",
+     "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
     ],
     [
-     "Investing.com, Dec 11",
-     "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"
+     "Reuters via Yahoo Finance, Dec 23",
+     "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html"
+    ],
+    [
+     "Yahoo Finance, Dec 22 (export bill)",
+     "https://sg.finance.yahoo.com/news/trump-signals-hesitation-over-signing-chip-export-control-bill-230811228.html"
     ]
-   ]
+   ],
+   "written": "2026-12-23"
   },
   {
    "ticker": "MU",
@@ -101,7 +106,7 @@
     "Earnings",
     "Analyst calls"
    ],
-   "headline": "Record quarter on Dec. 17 ($63.6B revenue, $36B more buyback), yet shares fell about 5% after hours.",
+   "headline": "Fell after record results and again on Dec. 22, as export limits and two analyst downgrades weighed on it.",
    "price": 859.81,
    "priceDate": "2026-12-17",
    "street": {
@@ -120,6 +125,16 @@
    },
    "actions": [
     [
+     "2026-12",
+     "GF Securities",
+     "Downgraded to Hold, $809"
+    ],
+    [
+     "2026-12",
+     "Argus",
+     "Strong Buy kept, $1,500 → $1,200"
+    ],
+    [
      "2026-12-10",
      "Goldman Sachs",
      "Upgraded to Buy, $1,100"
@@ -133,54 +148,41 @@
      "2026-12-10",
      "Deutsche Bank",
      "Buy kept, $1,550 → $1,000"
-    ],
-    [
-     "2026-12-10",
-     "Citi",
-     "Buy kept, $1,300 → $1,000"
-    ],
-    [
-     "2026-12-09",
-     "Stifel",
-     "Buy kept, $1,500 → $1,000"
     ]
    ],
-   "why": "Most analysts rate it Strong Buy because AI servers need huge amounts of high-bandwidth memory and Micron keeps beating its own forecasts. The debate is timing: memory is a boom-and-bust business, and some think prices peak in 2027.",
+   "why": "Most analysts rate it a Buy because AI servers need huge amounts of memory and results keep setting records. The debate is timing: memory is a boom-and-bust business, and some think prices peak in 2027.",
    "bull": [
-    "Fiscal Q1 revenue of $63.6B and EPS of $39.93 beat guidance; data-center revenue up 778% year over year.",
+    "Fiscal Q1 revenue of $63.6B and EPS of $39.93; data-center revenue up 778% year over year.",
     "Guided next quarter to about $68B, another record.",
-    "Buyback raised by $36B; $8.5B Apple supply deal announced this week."
+    "Buyback raised by $36B, plus an $8.5B Apple supply deal."
    ],
    "bear": [
-    "Bernstein downgraded on fears the memory cycle is peaking.",
-    "JPMorgan expects memory prices to peak in the first half of 2027.",
-    "Stock still about 31% below its 52-week high; it closed higher after only 6 of its last 12 reports."
+    "The company has flagged the export bill as a possible drag on demand.",
+    "The next-quarter forecast looked low to some investors compared with full-year estimates.",
+    "GF Securities and Huatai downgraded it, after Bernstein did on Dec. 10."
    ],
    "pending": [
     [
-     "Dec 18",
-     "First full trading day after earnings; watch for target changes"
+     "Dec 23 or later",
+     "President's decision on the chip export bill"
     ],
     [
      "Mar 2027",
      "Fiscal Q2 report against the ~$68B guide"
-    ],
-    [
-     "Ongoing",
-     "China export-control warnings"
     ]
    ],
    "client": "The classic example of a great company in a cyclical industry. Useful for explaining why strong results don't always mean a rising stock.",
    "sources": [
     [
-     "Yahoo Finance, Dec 17",
-     "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"
+     "StreetInsider, Dec 22",
+     "https://www.streetinsider.com/Investing/Micron+shares+fall+on+export+controls+bill+and+analyst+moves/27506083.html"
     ],
     [
-     "Benzinga, Dec 12",
-     "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"
+     "Yahoo Finance, Dec 17",
+     "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"
     ]
-   ]
+   ],
+   "written": "2026-12-23"
   },
   {
    "ticker": "AVGO",
@@ -190,7 +192,7 @@
     "Earnings",
     "Dividend"
    ],
-   "headline": "Record quarter, AI revenue guidance raised to $125B, a $20B buyback and a bigger dividend.",
+   "headline": "Slipped with other chip stocks on Dec. 22 after a report that it would guarantee much of the financing for OpenAI's custom chip.",
    "price": 350.8,
    "priceDate": "2026-12-11",
    "street": {
@@ -236,26 +238,36 @@
     "Dividend raised from 65¢ to 72¢ a quarter, plus a $20B buyback."
    ],
    "bear": [
-    "AI is now about 63% of sales, so it depends on a few hyperscale customers.",
-    "Several firms trimmed targets on lower margins from custom-chip mix."
+    "The Financial Times reported it agreed to back most of the financing for OpenAI's chip; neither company has confirmed it.",
+    "The CFO said guarantees could grow from $1.5B to about $50B by the end of fiscal 2027.",
+    "Its five largest customers made up about half of fiscal 2026 revenue."
    ],
    "pending": [
     [
-     "Mar 2027",
-     "Fiscal Q1 earnings; guided $26B of AI chip revenue"
+     "Dec 31",
+     "Dividend of 72¢ a share is paid"
     ],
     [
-     "Ongoing",
-     "Hyperscaler capital-spending plans for 2027"
+     "Dec 23 or later",
+     "President's decision on the chip export bill"
+    ],
+    [
+     "Mar 2027",
+     "Fiscal Q1 earnings; guided $26B of AI chip revenue"
     ]
    ],
-   "client": "An AI name that also pays a growing dividend, which can appeal to clients who want growth with some income.",
+   "client": "An AI name that also pays a growing dividend. The financing news is a useful way to explain that a company can take on risk by backing its customers' borrowing.",
    "sources": [
+    [
+     "BigGo Finance, Dec 22",
+     "https://finance.biggo.com/news/674566c7-9fe1-472b-81d7-ac7c53fb2119"
+    ],
     [
      "Investing.com, Dec 11",
      "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"
     ]
-   ]
+   ],
+   "written": "2026-12-23"
   },
   {
    "ticker": "ANT",
@@ -266,7 +278,7 @@
     "Index add",
     "Analyst calls"
    ],
-   "headline": "New listing joins the Nasdaq-100 on Dec. 21 as Wall Street starts coverage with mostly Buy ratings.",
+   "headline": "Fell about 4% on its first day in the Nasdaq-100 and another 7% on Dec. 22 as AI stocks sold off.",
    "price": 126.0,
    "priceDate": "2026-12-04",
    "street": {
@@ -310,25 +322,21 @@
      "Hold, $105 / $90"
     ]
    ],
-   "why": "The underwriting banks started coverage on Dec. 14 with 22 Buy-type ratings and no Sells, citing fast enterprise growth and access to computing capacity. Underwriter ratings tend to start bullish; the Hold ratings come from firms outside the IPO syndicate.",
+   "why": "The underwriting banks started coverage on Dec. 14 with mostly Buy-type ratings, citing enterprise growth and access to computing capacity. Underwriter ratings tend to start bullish; the Hold ratings come from firms outside the IPO group.",
    "bull": [
     "Rapid enterprise adoption of its AI models and coding tools.",
     "Morgan Stanley expects it to have the largest pool of compute among enterprise-focused AI peers.",
-    "Nasdaq-100 inclusion brings index-fund buying."
+    "Still above its early-December price after the two-day drop."
    ],
    "bear": [
-    "Enterprise AI adoption could be slower than expected (Barclays).",
-    "Data-center delays, such as Nscale pausing a West Virginia site meant to supply it.",
-    "About 303 million shares become eligible for sale after a lockup expires."
+    "Index-fund buying ended once it joined the Nasdaq-100, and the shares fell.",
+    "A report by the research group METR said its internal controls were not enough to detect AI agents acting outside their limits.",
+    "About 303 million shares became eligible for sale on Dec. 15, with more expected in early January."
    ],
    "pending": [
     [
-     "Dec 21",
-     "Joins the Nasdaq-100 in the annual reconstitution"
-    ],
-    [
-     "Upcoming",
-     "Lockup expiration on about 303 million shares"
+     "Early Jan 2027",
+     "More shares expected to become eligible for sale"
     ],
     [
      "Early 2027",
@@ -338,19 +346,24 @@
    "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
    "sources": [
     [
+     "Motley Fool, Dec 22",
+     "https://www.fool.com/investing/2026/12/22/why-anthropic-stock-just-dropped-again/"
+    ],
+    [
+     "Yahoo Finance, Dec 22 (METR report)",
+     "https://finance.yahoo.com/technology/article/anthropics-internal-controls-werent-enough-to-catch-rogue-ai-agents-report-says-203937560.html"
+    ],
+    [
+     "Kalkine, Dec 22",
+     "https://kalkine.ca/news/technology/which-way-did-the-most-active-stocks-nvidia-nasdaqnvda-anthropic-nasdaqant-sandisk-nasdaqsndk-spacex-nasdaqspcx-and-netflix-nasdaqnflx-move-as-the-chip-export-shock-hit"
+    ],
+    [
      "Finviz, Dec 14",
      "https://finviz.com/news/432992/anthropic-receives-22-buy-ratings-as-wall-street-analysts-initiate-coverage-following-ipo-quiet-period"
-    ],
-    [
-     "Benzinga, Dec 5",
-     "https://www.benzinga.com/markets/equities/26/12/63900476/nvidia-anthropic-salesforce-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"
-    ],
-    [
-     "Weiss Ratings, Dec 14",
-     "https://weissratings.com/en/weiss-ratings-daily/ipo-market-2027-outlook-why-the-pipeline-is-loaded-after-a-quiet-december"
     ]
    ],
-   "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation."
+   "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation.",
+   "written": "2026-12-23"
   },
   {
    "ticker": "SPCX",
@@ -361,7 +374,7 @@
     "Policy",
     "Retail buzz"
    ],
-   "headline": "Merger talks with Tesla ended Dec. 7; analysts mostly Buy but with an unusually wide range of targets.",
+   "headline": "Caught both stages of its Starship rocket for the first time on Dec. 21–22; the shares ended Tuesday slightly lower.",
    "price": 151.12,
    "priceDate": "2026-12-18",
    "street": {
@@ -379,6 +392,11 @@
     "source": "https://stockanalysis.com/stocks/spcx/forecast/"
    },
    "actions": [
+    [
+     "2026-12-22",
+     "TD Cowen",
+     "Buy reiterated, $224"
+    ],
     [
      "2026-12-16",
      "Morgan Stanley",
@@ -398,25 +416,24 @@
      "2026-12-14",
      "Jefferies",
      "Buy kept, $210"
-    ],
-    [
-     "2026-12-11",
-     "UBS",
-     "Buy kept, $230"
     ]
    ],
    "why": "Most analysts rate it a Buy on Starlink's subscriber growth and its lead in launches. The $70 to $800 target range shows how differently they value long-dated businesses like satellite broadband and space infrastructure.",
    "bull": [
+    "Recovering both rocket stages is a step toward reusing them, which could lower launch costs.",
     "Starlink is a growing, recurring-revenue business.",
-    "Dominant share of commercial launches.",
-    "Goldman sees several possible trillion-dollar markets over the next five-plus years."
+    "Dominant share of commercial launches."
    ],
    "bear": [
     "Valuation rests on businesses that are years away from maturity.",
-    "Senate Democrats are challenging a $42.5B federal broadband program as favoring it.",
-    "Tesla merger talks collapsed over valuation."
+    "TD Cowen said the goal of one Starship launch a day by late 2027 may be ambitious.",
+    "The New York Times reported it is on track to buy $250 billion of Nvidia chips next year, a very large expense."
    ],
    "pending": [
+    [
+     "About late Jan 2027",
+     "Next Starship flight, TD Cowen expects"
+    ],
     [
      "Ongoing",
      "Congressional challenge to the federal broadband program"
@@ -426,17 +443,22 @@
      "First full year of quarterly reports as a public company"
     ]
    ],
-   "client": "A household name many younger clients want to own. Useful for discussing position sizing in a single high-expectation stock.",
+   "client": "A household name many younger clients want to own, and some children now hold donated shares in Trump Accounts. Useful for discussing how much to hold in one high-expectation stock.",
    "sources": [
+    [
+     "Yahoo Finance, Dec 22",
+     "https://finance.yahoo.com/markets/stocks/article/spacex-catches-both-starship-and-super-heavy-booster-in-major-milestone-for-space-industry-200041514.html"
+    ],
+    [
+     "Reuters via Yahoo Finance, Dec 23",
+     "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html"
+    ],
     [
      "StockAnalysis, Dec 18",
      "https://stockanalysis.com/stocks/spcx/forecast/"
-    ],
-    [
-     "Benzinga, Dec 12",
-     "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"
     ]
-   ]
+   ],
+   "written": "2026-12-23"
   },
   {
    "ticker": "TSLA",
@@ -446,7 +468,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "SpaceX merger talks ended, a battery executive left, and BNP Paribas downgraded to Underperform.",
+   "headline": "European sales rose 71% in November and Piper Sandler raised its target, while the shares stayed just under $400.",
    "price": 345.0,
    "priceDate": "2026-12-11",
    "street": {
@@ -464,6 +486,11 @@
     "source": "https://stockanalysis.com/stocks/tsla/forecast/"
    },
    "actions": [
+    [
+     "2026-12-22",
+     "Piper Sandler",
+     "Overweight kept, $475 → $490"
+    ],
     [
      "2026-12",
      "BNP Paribas",
@@ -483,22 +510,18 @@
      "2026-11-24",
      "Barclays",
      "Buy kept, $450"
-    ],
-    [
-     "2026-11-24",
-     "UBS",
-     "Hold kept, $430"
     ]
    ],
    "why": "The Street is split almost evenly between Buy and Hold. Bulls pay for robotaxis, robots and energy storage; Hold-raters say the car business alone doesn't support the price. The $128 to $600 target range is one of the widest of any large company.",
    "bull": [
+    "Sold 38,923 vehicles in Europe and the UK in November, up 71% from a year earlier.",
     "Energy storage and autonomy could become large businesses.",
     "Settled the dry-electrode battery lawsuit on Dec. 10."
    ],
    "bear": [
-    "Down about 23% this year; SpaceX merger talks ended over valuation.",
-    "Battery production chief reportedly left.",
-    "BNP Paribas sees downside to $268."
+    "Piper Sandler trimmed its Q4 delivery estimate, citing weak demand in China.",
+    "BYD outsold it in Europe in November.",
+    "SpaceX merger talks ended over valuation, and BNP Paribas sees downside to $268."
    ],
    "pending": [
     [
@@ -513,11 +536,16 @@
    "client": "Often a big single-stock position for younger clients. A natural opening for a conversation about concentration and diversification.",
    "sources": [
     [
+     "Invezz, Dec 22",
+     "https://invezz.com/news/2026/12/22/why-is-tesla-stock-falling-despite-europe-sales-growth"
+    ],
+    [
      "Benzinga, Dec 12",
      "https://www.benzinga.com/markets/equities/26/12/64102569/gamestop-micron-tesla-and-more-5-stocks-investors-couldnt-stop-buzzing-about-this-week"
     ]
    ],
-   "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below."
+   "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below.",
+   "written": "2026-12-23"
   },
   {
    "ticker": "NFLX",
@@ -527,7 +555,7 @@
     "Analyst calls",
     "News"
    ],
-   "headline": "Down about 45% from its high; won U.S. rights to the 2030 and 2034 World Cups this week.",
+   "headline": "Down more than 40% from its high; next test is the Jan. 21 earnings report and 2027 outlook.",
    "price": 60.48,
    "priceDate": "2026-12-17",
    "street": {
@@ -571,24 +599,29 @@
      "Hold kept"
     ]
    ],
-   "why": "Still a Buy on balance because revenue and margins keep growing, but a third of analysts now say Hold after the ad business came in below plan. The stock looks cheap against its own history at about 16 times 2027 earnings.",
+   "why": "Still a Buy on balance because revenue and margins keep growing, but about a third of analysts say Hold after the ad business came in below plan. The stock looks cheap against its own history at about 17 times next year's expected earnings.",
    "bull": [
     "Q3 revenue up 12% to $12.9B; operating margin 34.6%, up from 28.2%.",
-    "Trades at about 15.7 times 2027 earnings estimates.",
-    "Live sports rights (World Cup 2030 and 2034) support advertising."
+    "Trades below Disney on next year's expected earnings.",
+    "Won U.S. rights to the 2030 and 2034 men's World Cups, which support advertising."
    ],
    "bear": [
-    "2026 ad-revenue outlook cut to about $2.7B from $3B.",
-    "Piper Sandler and Stifel moved to Hold this month."
+    "Revenue growth slowed from 17.6% in Q4 2025 to 11.8% in Q3 2026.",
+    "2026 ad-revenue outlook cut to about $2.7B from about $3B.",
+    "Viewing grew only about 2% in the first half of 2026, well behind revenue."
    ],
    "pending": [
     [
-     "Mid Jan 2027",
+     "Jan 21, 2027",
      "Q4 earnings and 2027 outlook"
     ]
    ],
    "client": "A familiar brand that has fallen hard. Good for explaining the difference between a falling stock price and a weakening business.",
    "sources": [
+    [
+     "TheStreet, Dec 22",
+     "https://www.thestreet.com/investing/stocks/netflix-stock-looks-cheap-but-theres-a-catch"
+    ],
     [
      "Motley Fool, Dec 18",
      "https://www.fool.com/investing/2026/12/18/2-unstoppable-growth-stocks-to-buy-in-december-s-market-sell-off/"
@@ -597,7 +630,8 @@
      "StockAnalysis",
      "https://stockanalysis.com/stocks/nflx/forecast/"
     ]
-   ]
+   ],
+   "written": "2026-12-23"
   }
  ],
  "upcoming": [

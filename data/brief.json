@@ -1,23 +1,28 @@
 {
  "calendar": [
   {
-   "date": "2026-12-22",
-   "note": "HealthCare.gov and Pennsylvania's Pennie",
-   "what": "Last day for January 1 health coverage"
+   "date": "2026-12-31",
+   "note": "Clients who turned 73 this year may wait until April 1, 2027 for the first one",
+   "what": "Last day for 2026 required withdrawals"
   },
   {
-   "date": "2026-12-22",
-   "note": "10:00 AM ET. A 20-year Treasury auction follows at 1:00 PM, and KB Home reports after the close",
-   "what": "Consumer confidence for December"
+   "date": "2026-12-31",
+   "note": "Start now. Stock gifts count when they reach the charity's account",
+   "what": "Last day for 2026 charitable gifts and Roth conversions"
+  },
+  {
+   "date": "2026-12-31",
+   "note": "401(k), 403(b) and governmental 457 plans",
+   "what": "Last day for 2026 paycheck contributions"
   },
   {
    "date": "2026-12-23",
    "note": "8:30 AM ET. November new home sales follow at 10:00",
-   "what": "Third-quarter GDP, PCE inflation and durable goods"
+   "what": "PCE inflation, third-quarter GDP and durable goods"
   },
   {
    "date": "2026-12-24",
-   "note": "1:00 PM ET",
+   "note": "1:00 PM ET. Bond markets close at 2:00",
    "what": "US stock markets close early"
   },
   {
@@ -26,25 +31,26 @@
    "what": "US markets closed for Christmas"
   },
   {
-   "date": "2026-12-31",
-   "note": "401(k), 403(b) and governmental 457 plans",
-   "what": "Last day for 2026 paycheck contributions"
+   "date": "2026-12-30",
+   "note": "2:00 PM ET",
+   "what": "Minutes from the Fed's December meeting"
+  },
+  {
+   "date": "2027-01-01",
+   "note": "New contribution limits and Medicare costs take effect",
+   "what": "US markets closed for New Year's Day"
   }
  ],
- "date": "2026-12-22",
- "gaps": "Sector figures for all 11 groups on Monday could not be confirmed, so the sector chart is empty today; no report of a signature on H.R. 11373 or the chip export package was found; and stories sourced to FRED carry the date the data was read, not its release date.",
+ "date": "2026-12-23",
+ "gaps": "This morning's inflation and growth reports had not been released when this was written, and no report of a signature on H.R. 11373 or the chip export bill was found.",
  "learn": {
-  "b": "The yield curve compares interest rates on short-term and long-term government debt. Longer loans usually pay more, so the curve normally slopes up. On Monday the 10-year Treasury paid 5.02% and the 2-year paid 4.86%, a gap of only 0.16 points. A small gap is called a flat curve, and when short-term rates are higher than long-term ones the curve is inverted.",
-  "t": "Concept of the day: yield curve"
+  "b": "Core inflation measures price changes without food and energy, because those prices jump around from month to month. The Fed watches it to see the underlying trend. Households still pay for food and gas, so clients may feel something different from what the core number shows. Today's report gives both versions.",
+  "t": "Concept of the day: core inflation"
  },
- "marketsAsOf": "Figures are from the last close, Monday, Dec 21. Futures in the stories are from early this morning. Fed rate set Dec 9.",
- "sectorNote": "No full set of sector figures for Monday, Dec 21 could be confirmed, so all 11 are missing. Six rose and five fell, and consumer staples lost 2.11%, per Closing Look.",
+ "marketsAsOf": "Figures are from the last close, Tuesday, Dec 22. Futures in the stories are from early this morning. Fed rate set Dec 9.",
+ "sectorNote": "",
  "sectors": [],
  "sp5": [
-  {
-   "n": "Tue Dec 15",
-   "v": -1.3
-  },
   {
    "n": "Wed Dec 16",
    "v": 1.17
@@ -60,208 +66,140 @@
   {
    "n": "Mon Dec 21",
    "v": 0.66
+  },
+  {
+   "n": "Tue Dec 22",
+   "v": -0.42
   }
  ],
  "stories": [
   {
-   "art": "market",
-   "body": "The S&P 500 gained 0.66% on Monday to close at 7,349.16. Early this morning the mood was mixed. As of 4:30 AM ET, Dow futures were up 0.22%, S&P 500 futures were down 0.21% and Nasdaq-100 futures were down 0.85%. Nvidia was down nearly 4% before the open.",
-   "date": "2026-12-22",
-   "dept": "markets",
-   "lead": true,
-   "short": "The S&P 500 closed at 7,349.16 on Monday. Early today Nasdaq-100 futures were down 0.85%, with Nvidia off nearly 4%.",
-   "source": "Yahoo Finance",
-   "title": "Stocks rise a fourth day, but tech futures slip",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-mixed-four-day-105303681.html",
-   "why": "The rebound has leaned on technology shares, so a pause there shows up quickly in broad index funds. Futures can change direction before the 9:30 AM open."
-  },
-  {
-   "art": "dome",
-   "body": "The House passed the package 331-0 on Monday, after the Senate approved it by unanimous consent on Sunday. It requires licenses for certain powerful AI chips going to countries of concern and aims to keep some chipmaking equipment out of China. It also raises civil penalties.",
-   "date": "2026-12-21",
-   "dept": "policy",
-   "lead": true,
-   "short": "The House voted 331-0. The package limits sales of advanced AI chips and some chipmaking tools.",
-   "source": "Roll Call",
-   "title": "Chip export limits are headed to the president",
-   "url": "https://www.rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature",
-   "why": "Chip companies carry a lot of weight in the major indexes, so export rules can reach ordinary index funds. The limits need the president's signature to become law."
-  },
-  {
    "art": "sail",
-   "body": "Worker contributions to a 401(k), 403(b) or governmental 457 plan for 2026 must come out of 2026 paychecks, up to $24,500 before any catch-up amount. IRA contributions can wait until April 15, 2027, up to $7,500, or $8,600 at age 50 and older. Employers have until their tax filing deadline, including extensions, to deposit matching or profit-sharing money.",
-   "date": "2026-12-21",
+   "body": "Required minimum distributions from traditional IRAs and 401(k)s are due December 31. Clients who turned 73 this year may wait until April 1, 2027 for the first one only. People who inherited an IRA must also take a yearly amount if the original owner died after their own required starting date.",
+   "date": "2026-12-17",
    "dept": "benefits",
    "lead": true,
-   "short": "Paycheck contributions for 2026 end with the year. IRA contributions can wait until April 15.",
-   "source": "Medical Economics",
-   "title": "What must be done by December 31, and what can wait",
-   "url": "https://www.medicaleconomics.com/view/year-end-tax-moves-what-to-do-by-dec-31-and-what-can-wait-until-2027",
-   "why": "The payroll deadline is the one that cannot be made up later. Self-employed people have more room, because a SEP IRA can still be opened and funded up to the business's filing deadline."
+   "short": "Most clients past their starting age must take 2026 withdrawals by December 31. Some people with inherited IRAs must too.",
+   "source": "ThinkAdvisor",
+   "title": "Required withdrawals are due in eight days",
+   "url": "https://thinkadvisor.com/tax-facts/2026/12/17/final-reminder-on-2026-rmds-december-31-is-the-deadline/",
+   "why": "Processing slows around the holidays, and a missed withdrawal can bring a tax penalty. Retirees who wait until April for the first one will owe two in 2027, which can raise that year’s taxable income."
   },
   {
-   "art": "steel",
-   "body": "The producer price index for construction materials was up 12.9% in November from a year earlier. The yearly gain was 12.0% in October and 11.0% in September. Steel mill products rose 38.9%, while lumber and wood products rose 3.3%.",
-   "date": "2026-12-22",
-   "dept": "trades",
+   "art": "shop",
+   "body": "November’s PCE price index is due at 8:30 AM ET, along with the final look at third-quarter growth, last reported at 4.3%. Economists expect inflation of 3.7% over the year, down from 3.8%. Core inflation, which leaves out food and energy, is forecast at 3.4%. This page was written before the release.",
+   "date": "2026-12-23",
+   "dept": "economy",
    "lead": true,
-   "short": "The yearly increase has widened for two straight months, and steel is the main pressure point.",
-   "source": "FRED, Bureau of Labor Statistics data",
-   "title": "Building materials cost 12.9% more than a year ago",
-   "url": "https://fred.stlouisfed.org/series/WPUSI012011",
-   "why": "The yearly increase has grown for two straight months. Jobs that use a lot of steel feel it far more than wood-framed ones, which matters most on fixed-price bids."
-  },
-  {
-   "art": "health",
-   "body": "Enrollment for HealthCare.gov plans that start January 1 closes today, December 22, one week later than first planned. People who miss it can still enroll through January 31 for coverage that starts February 1.",
-   "date": "2026-12-21",
-   "dept": "benefits",
-   "source": "HSA Talk",
-   "title": "Today is the last day for January 1 coverage",
-   "url": "https://www.hsatalk.com/hsa-news/2026/12/21/hsa-news-for-december-21-2026",
-   "why": "Missing today can mean a month without insurance for people who buy their own plans, including many who are self-employed."
-  },
-  {
-   "art": "dome",
-   "body": "The 10-year Treasury yield finished at 5.02%, up 0.04 points, and the 2-year reached 4.86%. Oil rose too, with US crude near $81.81 a barrel. Traders put the chance of a Fed rate increase in January at about 83%.",
-   "date": "2026-12-21",
-   "dept": "economy",
-   "source": "The Company Chronicle; rate odds from Investrade",
-   "title": "The 10-year yield ended Monday above 5%",
-   "url": "https://thecompanychronicle.com/story/stocks-close-sp500-fourth-gain-10-year-back-above-5-percent-december-21-2026",
-   "why": "Mortgages and long-term business loans tend to follow the 10-year yield. Higher oil can also slow progress on inflation."
-  },
-  {
-   "art": "shop",
-   "body": "Forecasters expect the Conference Board's December index to slip to 101.5 from 103.3 in November. Last month the reading on current conditions was 132.8, while the one on expectations was 83.6.",
-   "date": "2026-12-22",
-   "dept": "economy",
-   "source": "Yahoo Finance",
-   "title": "Consumer confidence is due at 10 AM",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html",
-   "why": "Consumer spending drives most of the economy. The wide gap means people felt better about today than about the months ahead."
-  },
-  {
-   "art": "trades",
-   "body": "Total US construction spending ran at a yearly rate of about $2.22 trillion in October, 1.1% below a year earlier. Residential spending was down 6.1%, while nonresidential spending was up 2.4%.",
-   "date": "2026-12-22",
-   "dept": "trades",
-   "source": "FRED, Census Bureau data",
-   "title": "Home building spending fell as other work grew",
-   "url": "https://fred.stlouisfed.org/series/TTLCONS",
-   "why": "The industry is moving at two speeds. Trades tied to new homes face a softer market than those working on commercial, industrial and public projects."
-  },
-  {
-   "art": "shop",
-   "body": "The consumer staples sector fell 2.11% on Monday, even as six of the 11 S&P 500 sectors gained. One market review put it down to profit-taking in defensive stocks. General Mills hit a new 52-week low and Conagra fell for a 13th straight day.",
-   "date": "2026-12-21",
-   "dept": "markets",
-   "source": "Closing Look; stock details from Investrade",
-   "title": "Consumer staples sank while the market rose",
-   "url": "https://closinglook.substack.com/p/indexes-rise-as-staples-slide-dec",
-   "why": "Staples are often seen as the steady part of the market. Days like this show that steady groups can still drop when investors move toward faster growers."
-  },
-  {
-   "art": "shop",
-   "body": "Trane Technologies, a large maker of heating and cooling equipment, has agreed to acquire Baltimore Aircoil. The price is $6.75 billion. Baltimore Aircoil makes cooling towers and related equipment for large buildings and industrial sites.",
-   "date": "2026-12-21",
-   "dept": "trades",
-   "source": "Investrade",
-   "title": "Trane is buying Baltimore Aircoil for $6.75 billion",
-   "url": "https://investrade.com/market-review-december-21-2026/",
-   "why": "Mergers among equipment makers can affect product lines, parts supply and pricing for mechanical contractors over time. Nothing changes for customers right away."
-  },
-  {
-   "art": "sail",
-   "body": "H.R. 11373 would make clear that SEP and SIMPLE contributions do not reduce a person's separate Roth IRA limit, reaching back to 2023. It would also lift the starter 401(k) cap from $6,000 to the IRA limit, which is $7,500 for 2027. Congress has passed it, and as of Monday it was waiting for the president's signature.",
-   "date": "2026-12-21",
-   "dept": "policy",
-   "source": "The College Investor",
-   "title": "Retirement bill would help SEP and SIMPLE savers",
-   "url": "https://thecollegeinvestor.com/95599/secure-2-0-technical-corrections-act/",
-   "why": "Small-business owners who save in both kinds of accounts would get a clear answer. Income limits for Roth IRAs would still apply."
-  },
-  {
-   "art": "trades",
-   "body": "H.R. 6685 would exempt union multi-employer retirement plans from the federal automatic enrollment requirement. The House passed it by voice vote on December 8 and the Senate by unanimous consent on December 17. It also needs the president's signature.",
-   "date": "2026-12-21",
-   "dept": "policy",
-   "source": "The College Investor",
-   "title": "Union multi-employer plans may skip auto-enrollment",
-   "url": "https://thecollegeinvestor.com/95599/secure-2-0-technical-corrections-act/",
-   "why": "These plans are common in the building trades, where workers move between employers. The exemption would spare them a rule built around single-employer payrolls."
-  },
-  {
-   "art": "health",
-   "body": "Workers with a general health FSA who move to an HSA-qualified plan in January could lose HSA eligibility for three months or even the full year. The outcome depends on how the remaining FSA balance is handled.",
-   "date": "2026-12-21",
-   "dept": "benefits",
-   "source": "HSA Talk",
-   "title": "A leftover FSA can block HSA contributions",
-   "url": "https://www.hsatalk.com/hsa-news/2026/12/21/hsa-news-for-december-21-2026",
-   "why": "This is easy to miss when switching plans at year-end. Spending the balance down, or checking the plan's carryover rules before January 1, can avoid a surprise."
+   "short": "Economists expect prices up 3.7% from a year ago and 3.4% without food and energy. The Fed’s goal is 2%.",
+   "source": "Reuters via Yahoo Finance",
+   "title": "The Fed’s preferred inflation gauge comes out at 8:30",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+   "why": "Retirees feel inflation most when their income is fixed. The report also shapes expectations for interest rates, which affect bond prices, CD rates and mortgages."
   },
   {
    "art": "market",
-   "body": "Commercial and industrial loans at US banks averaged about $3.02 trillion in November, up from $2.70 trillion a year earlier. Only 1.7% of banks, on balance, said they were tightening standards for larger business borrowers in the latest quarterly survey.",
+   "body": "Traders saw about an 83% chance that the Fed raises rates again next month, based on CME FedWatch early this morning. The Fed last raised its target on December 9, to 4% to 4.25%. The 10-year Treasury yield closed Tuesday at 5.02%, unchanged from Monday. These odds can move quickly after new data.",
+   "date": "2026-12-23",
+   "dept": "markets",
+   "lead": true,
+   "short": "Futures prices put the odds near 83% early today. The 10-year Treasury yield held at 5.02% on Tuesday.",
+   "source": "Yahoo Finance",
+   "title": "Investors largely expect a January rate increase",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
+   "why": "Higher rates help savers and people buying new bonds. They push down the value of bonds already owned and keep mortgages and card balances expensive for younger households."
+  },
+  {
+   "art": "dome",
+   "body": "For 2026, people who take the standard deduction can deduct up to $1,000 in cash gifts, or $2,000 for a couple. Itemizers can deduct only gifts above 0.5% of adjusted gross income. People 70½ and older can send up to $111,000 straight from an IRA to charity. Gifts must be completed by December 31.",
    "date": "2026-12-22",
-   "dept": "economy",
-   "source": "FRED, Federal Reserve data",
-   "title": "Business loans are up almost 12% in a year",
-   "url": "https://fred.stlouisfed.org/series/BUSLOANS",
-   "why": "Credit is still flowing even with higher rates. That supports hiring and equipment purchases, though the debt costs more to carry."
+   "dept": "policy",
+   "source": "Smith + Howard",
+   "title": "Charitable gifts follow new tax rules this year",
+   "url": "https://www.smith-howard.com/giving-before-year-end-how-the-2026-charitable-deduction-rules-change-the-math/",
+   "why": "A gift made directly from an IRA stays out of taxable income, which helps retirees who do not itemize. Stock gifts take longer to arrive, so those need to start now."
   },
   {
    "art": "sail",
-   "body": "An analysis of federal data found that 37% of households headed by someone in their 40s had no retirement account in 2025, little changed from 2022. The median balance was $100,000 among those with accounts. Across all households in that age group it was $22,000.",
-   "date": "2026-12-21",
+   "body": "January payments go out on January 13, 20 or 27, depending on the birth date. With the 3.6% raise, the average retired worker’s benefit goes from $2,095 to $2,170 a month, before Medicare premiums. Supplemental Security Income for January is paid on December 31 because of the holiday.",
+   "date": "2026-12-22",
    "dept": "benefits",
-   "source": "HSA Talk",
-   "title": "Many households in their 40s have no retirement account",
-   "url": "https://www.hsatalk.com/hsa-news/2026/12/21/hsa-news-for-december-21-2026",
-   "why": "The gap between the two medians shows how much depends on having an account at all. People in their 40s still have decades for savings to grow."
+   "source": "Yahoo News, with SSA figures",
+   "title": "The 2027 Social Security raise arrives January 13",
+   "url": "https://www.yahoo.com/news/us/articles/social-security-ssi-schedule-first-121529301.html",
+   "why": "Clients may ask why their deposit rose by less than 3.6%. The Medicare Part B premium also goes up in January and is usually taken out of the check."
+  },
+  {
+   "art": "health",
+   "body": "In 2027 the most a person pays for covered Part D drugs goes up to $2,400, from $2,100 this year. The largest deductible a plan can charge rises to $700 from $615. Lower negotiated prices also begin on 15 more drugs, including Ozempic, Trelegy Ellipta and Linzess.",
+   "date": "2026-09-03",
+   "dept": "benefits",
+   "source": "Kiplinger",
+   "title": "The Medicare drug spending cap rises to $2,400",
+   "url": "https://www.kiplinger.com/retirement/medicare/changes-coming-to-medicare-in-2027",
+   "why": "People with costly prescriptions could reach the cap early in the year. Retirees can ask their plan about spreading those costs over monthly payments."
+  },
+  {
+   "art": "market",
+   "body": "The rating went to AA- from AA on Tuesday, with a negative outlook. S&P cited weak internal controls and investigations into export compliance. The company has said the weaknesses did not cause errors in its financial statements. AA- is still a high investment-grade rating.",
+   "date": "2026-12-22",
+   "dept": "markets",
+   "source": "Investing.com via Yahoo Finance",
+   "title": "S&P Global lowers Nvidia’s credit rating one step",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html",
+   "why": "Nvidia is a large holding in many index funds, so clients may own more than they realize. A credit rating is about repaying debt and is not a rating of the stock."
+  },
+  {
+   "art": "trades",
+   "body": "The builder reported 1,827 net orders for the quarter that ended November 30, down 24% from a year earlier. A quarter of orders were canceled, up from 18%. The average selling price was $469,900. Management pointed to mortgage rates, inflation and world events.",
+   "date": "2026-12-22",
+   "dept": "trades",
+   "source": "KB Home via Yahoo Finance",
+   "title": "KB Home orders fall 24% as buyers hold back",
+   "url": "https://finance.yahoo.com/real-estate/articles/kb-home-reports-2026-fourth-211000872.html",
+   "why": "Slower demand can give young buyers more room to negotiate with builders. Pre-retirees planning to sell and downsize may need to allow more time."
   }
  ],
  "talk": {
-  "q": "Paycheck contributions to a 401(k) for 2026 have to be made by December 31, while IRA contributions for 2026 can wait until April 15, 2027.",
-  "why": "Only a paycheck or so is left this year to add to a workplace plan, up to the $24,500 limit. The IRA deadline leaves almost four more months."
+  "q": "Have all of your 2026 required withdrawals been taken, including from old workplace plans and any IRA you inherited?",
+  "why": "The deadline is December 31, with a short holiday week in between. Accounts held somewhere else and inherited IRAs are the ones most easily missed."
  },
  "ticks": [
   {
-   "c": "+0.66%",
-   "d": 1,
+   "c": "-0.42%",
+   "d": -1,
    "n": "S&P 500",
-   "v": "7,349.16"
+   "v": "7,318.07"
   },
   {
-   "c": "+0.45%",
-   "d": 1,
+   "c": "-0.04%",
+   "d": -1,
    "n": "Dow",
-   "v": "49,799.83"
+   "v": "49,781.23"
   },
   {
-   "c": "+0.52%",
-   "d": 1,
+   "c": "-1.08%",
+   "d": -1,
    "n": "Nasdaq",
-   "v": "25,017.28"
+   "v": "24,745.98"
   },
   {
-   "c": "+0.32%",
-   "d": 1,
+   "c": "-0.70%",
+   "d": -1,
    "n": "Russell 2000",
-   "v": "2,695.66"
+   "v": "2,676.87"
   },
   {
-   "c": "+0.04 points",
+   "c": "unchanged",
    "d": 0,
    "n": "10-year yield",
    "v": "5.02%"
   },
   {
-   "c": "down from 17.39",
+   "c": "up from 17.00",
    "d": 0,
    "n": "VIX",
-   "v": "17.01"
+   "v": "17.35"
   },
   {
    "c": "raised 0.25 on Dec 9",
@@ -270,5 +208,5 @@
    "v": "4–4.25%"
   }
  ],
- "updated": "6:39 AM ET"
+ "updated": "6:16 AM ET"
 }

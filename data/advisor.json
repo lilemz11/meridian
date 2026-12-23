@@ -1,94 +1,77 @@
 {
-  "date": "2026-12-22",
-  "updated": "6:14 AM ET",
-  "mood": "A calm holiday week, with interest rates back in focus",
+  "date": "2026-12-23",
+  "updated": "6:16 AM ET",
+  "mood": "A quieter day before the holiday, with inflation news due this morning",
   "plain": [
     {
       "q": "How did the market do yesterday?",
-      "a": "Stocks rose for a fourth day in a row on Monday. The S&P 500 gained about 0.7% to 7,349, and the Dow and the Nasdaq each rose about 0.5%. This morning looks quieter: before the open, Dow futures were slightly higher while technology-heavy Nasdaq futures were down about 1%."
+      "a": "Stocks slipped on Tuesday, ending four days of gains. The S&P 500 fell about 0.4% to 7,318 and the Nasdaq fell about 1.1%, while the Dow was nearly flat. The drop was mostly in technology: nine of the 11 market sectors rose. Before the open today, stock futures were little changed to slightly higher."
     },
     {
-      "q": "Why are interest rates in the news again?",
-      "a": "The 10-year Treasury yield closed at about 5.01% on Monday, back above 5% for the first time since early this month. Investors expect the Fed may keep raising rates because inflation is still above its goal. Higher yields mean better income on new bonds and cash, but they also lower the price of bonds people already own and keep borrowing costly."
+      "q": "What is today’s inflation report, and why does it matter?",
+      "a": "At 8:30 a.m. Eastern the government releases November’s PCE price index, the inflation measure the Fed follows most closely. Economists expect prices to be up about 3.7% from a year ago, compared with 3.8% in October. The Fed’s goal is 2%, so the report can affect what people expect for interest rates."
     },
     {
-      "q": "Are mortgage rates coming down?",
-      "a": "A little, but they are still high. Freddie Mac's latest weekly average for a 30-year fixed loan was 7.15% on December 17, down from 7.23% the week before but above 6.21% a year ago. If you are thinking about buying or refinancing, the best test is whether the payment fits your budget today."
+      "q": "Are interest rates still going up?",
+      "a": "The Fed raised its rate on December 9 to a range of 4% to 4.25%, and investors largely expect another increase in January, though that is not certain. The 10-year Treasury yield held at about 5.02% on Tuesday. That helps people buying new bonds or CDs, and it makes borrowing more expensive."
     },
     {
-      "q": "What happened to gold and oil?",
-      "a": "They moved in opposite directions. Gold fell about 1% on Monday to around $3,636 an ounce and touched its lowest level in nearly three weeks overnight. U.S. oil rose about 1% to near $82 a barrel because of worries about shipping in the Middle East."
+      "q": "Oil jumped. Will I pay more for gas?",
+      "a": "U.S. oil rose more than 3% on Tuesday to $84.34 a barrel after more attacks on tankers in the Middle East. The national average for regular gas was $3.35 a gallon on Tuesday, down 29 cents over the past month but about 50 cents higher than a year ago. Pump prices often follow oil, but not right away or by the same amount."
     },
     {
-      "q": "What is coming up this week?",
-      "a": "A consumer confidence report is due at 10 a.m. Eastern today, and November's PCE inflation report and a final look at third-quarter growth come out Wednesday. The stock market closes early, at 1 p.m. Eastern, on Thursday and is closed Friday for Christmas. If you need money moved before the holiday or year end, it is best to ask now."
+      "q": "Is there anything I need to do before the holidays?",
+      "a": "If you must take a required withdrawal from a retirement account for 2026, the deadline is December 31 for most people. Gifts to charity and Roth conversions that you want to count for 2026 also need to be finished by then. Stock markets close at 1 p.m. Eastern on Thursday and all day Friday, so it is best to start requests today."
     }
   ],
   "headlines": [
     {
-      "title": "Stocks rise a fourth day, then tech futures slip",
-      "source": "TipRanks",
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access",
-      "what": "The S&P 500 gained 0.7% on Monday, with the Dow and Nasdaq up 0.5% each. Early this morning Nasdaq-100 futures were down about 1% as chip companies fell, while Dow futures were little changed.",
-      "ask": "“Should I take some money off the table while the market is up?”",
-      "say": "“That’s a fair question, and the answer starts with your plan rather than the last four days. Let’s look at whether your mix has drifted from where we set it, and whether you need any of this money soon. If either is true, we can talk about rebalancing.”",
-      "avoid": "Suggesting that now is a good or bad time to get in or out of the market."
+      "title": "Technology shares end a four-day winning streak",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
+      "what": "The Nasdaq fell 1.1% and the S&P 500 fell 0.4% on Tuesday as chip companies dropped. Most other parts of the market rose, led by energy, and the Dow was nearly unchanged.",
+      "ask": "“Is the technology boom over? Should I get out?”",
+      "say": "“One day can’t tell us that, and nobody knows for sure. Yesterday most other parts of the market actually rose, which is a good reminder of why we spread money around. Let’s look at how much of your portfolio is in technology and whether that still fits your plan.”",
+      "avoid": "Calling this a buying opportunity or the start of a bigger drop."
     },
     {
-      "title": "10-year Treasury yield climbs back above 5%",
+      "title": "A new forecast sees Social Security’s fund running short by June 2032",
+      "source": "CBS News",
+      "url": "https://cbsnews.com/news/social-security-insolvency-2032-penn-wharton-forecast",
+      "what": "The Penn Wharton Budget Model moved its estimate up by eight months. It projects a 25% automatic cut at that point if Congress does nothing, while the program’s trustees projected a 22% cut in June. Benefits would not stop.",
+      "ask": "“Should I claim now, before the money runs out?”",
+      "say": "“I understand the worry. Even in these forecasts, payroll taxes keep coming in and most of the benefit would still be paid, and Congress has several ways to act before then. Claiming early can lock in a smaller check, so let’s run your plan both ways, including one with a reduced benefit.”",
+      "avoid": "Promising that Congress will fix it, or urging a client to claim early out of fear."
+    },
+    {
+      "title": "Oil jumps more than 3% as tanker attacks spread",
+      "source": "Rigzone",
+      "url": "https://www.rigzone.com/news/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article",
+      "what": "International oil settled at $93.90 a barrel and U.S. oil at $84.34 on Tuesday after more attacks on ships near the Strait of Hormuz. International oil is up about 50% this year but is below its October level.",
+      "ask": "“With everything happening overseas, should we move to cash?”",
+      "say": "“It’s natural to feel uneasy when you see this news. Your plan was built expecting that events like this would happen from time to time. Let’s make sure the money you need over the next year or two is set aside, so the rest has time to work.”",
+      "avoid": "Guessing how the conflict will turn out or where oil and gas prices go next."
+    },
+    {
+      "title": "Consumer confidence drops sharply in December",
       "source": "Quartz",
-      "url": "https://qz.com/how-the-10-year-treasury-yield-rose-from-4-15-to-back-above-5",
-      "what": "The 10-year yield, which influences mortgages and many other loans, began the year near 4.15% and is now just above 5%. Higher energy prices, inflation and expectations for more Fed increases have pushed it up.",
-      "ask": "“My bond fund is down. Aren’t bonds supposed to be safe?”",
-      "say": "“It’s frustrating to see that. When rates rise, the bonds a fund already owns lose some value, but the fund can also reinvest at higher rates over time. Let’s look at what this money is for and when you need it, and make sure the bonds you own match that timing.”",
-      "avoid": "Saying that bonds can’t lose money, or that rates have peaked."
+      "url": "https://qz.com/us-consumer-confidence-drops-december-conference-board-122226",
+      "what": "The Conference Board’s index fell to 92.2 from 102.4, well below the 102.0 economists expected. People pointed to stock market losses, higher interest rates and prices, and were less positive about finding jobs.",
+      "ask": "“Does this mean a recession is coming?”",
+      "say": "“This survey tells us how people feel, and that doesn’t always match what the economy does next. No single report can answer that question. What we can control is having an emergency fund, manageable debt and a plan that doesn’t depend on a perfect economy.”",
+      "avoid": "Predicting a recession, or saying that there won’t be one."
     },
     {
-      "title": "Congress sends AI chip export limits to the president",
-      "source": "Quartz",
-      "url": "https://qz.com/house-passes-ai-chip-export-controls-trump-122126",
-      "what": "The House voted 331-0 on Monday to tighten controls on exports of advanced AI chips, one day after the Senate passed the bill. It now goes to President Trump, and chip stocks were lower before the open.",
-      "ask": "“Will this new law hurt my technology holdings?”",
-      "say": "“It could affect some companies more than others, and it’s too early to know how much. What we can do is check how much of your money depends on a handful of technology names, including the ones inside your funds. That’s useful to know in any market.”",
-      "avoid": "Naming a chip stock to buy or sell, or speaking as if the bill is already signed."
-    },
-    {
-      "title": "SpaceX shares begin arriving in children’s Trump Accounts",
-      "source": "Kiplinger",
-      "url": "https://www.kiplinger.com/taxes/free-spacex-shares-for-trump-accounts",
-      "what": "Donated shares, generally up to two per child, began appearing Monday in accounts that parents have claimed. They generally can’t be sold for five years or until the end of the year the child turns 17, whichever comes first.",
-      "ask": "“Do my kids or grandkids get these shares, and what should we do?”",
-      "say": "“It depends on whether a parent has claimed and activated the child’s account, so the first step is to check at TrumpAccounts.gov or in the official app. The shares are a gift with rules about selling and taxes. I’m happy to talk about how this fits with the other ways you’re saving for the children.”",
-      "avoid": "Giving an opinion on the stock, or promising that a particular child will qualify."
-    },
-    {
-      "title": "Gold touches its lowest level in almost three weeks",
-      "source": "Business Recorder",
-      "url": "https://www.brecorder.com/news/40454767/gold-hits-near-three-week-low-as-us-rate-hike-bets-weigh",
-      "what": "Gold slipped to about $3,603 an ounce overnight and is down more than 16% this year. Higher interest rates and a strong dollar have made it less attractive, because gold pays no interest.",
-      "ask": "“I thought gold was a safe place. Why is it falling?”",
-      "say": "“Gold can hold up well in some difficult periods, but its price can swing a lot and it doesn’t pay income. That’s why we think about the role each holding plays rather than calling any one thing safe. Let’s review what you wanted gold to do for you.”",
-      "avoid": "Calling gold a guaranteed inflation hedge, or guessing where its price goes next."
-    },
-    {
-      "title": "Consumer confidence today, key inflation report tomorrow",
-      "source": "Fox Business",
-      "url": "https://www.foxbusiness.com/economy/week-ahead-new-inflation-data-gdp-reading-possible-santa-claus-rally",
-      "what": "The Conference Board’s December confidence index is due today, after a reading of 103.3 in November. On Wednesday, PCE inflation is forecast to ease to 3.7% from 3.8%, and third-quarter growth was last reported at 4.3%.",
-      "ask": "“If the economy is growing, why does everything still feel so expensive?”",
-      "say": "“Both can be true. The economy can grow while prices keep rising, and slower inflation means prices are going up less quickly, not coming back down. Let’s look at your actual spending and make sure your plan keeps up with it.”",
-      "avoid": "Dismissing how a client feels about prices, or predicting what the reports will show."
+      "title": "President says “We’ll see” on signing chip export limits",
+      "source": "Yahoo Finance",
+      "url": "https://sg.finance.yahoo.com/news/trump-signals-hesitation-over-signing-chip-export-control-bill-230811228.html",
+      "what": "Congress passed the bill without a single no vote, but President Trump said on Tuesday that he had just received it and was still looking at it. He told the Wall Street Journal it could push chip stocks down.",
+      "ask": "“Should we do something before he decides?”",
+      "say": "“We don’t know what he’ll decide or how the market would react, so I wouldn’t want to build a plan around a guess. What’s worth knowing is how much you hold in chip companies, including inside your funds. If it’s more than you’re comfortable with, that’s a good reason to talk whatever happens with the bill.”",
+      "avoid": "Taking a political side, or suggesting a trade based on what the president might do."
     }
   ],
   "whatsnew": [
-    {
-      "area": "Retirement",
-      "title": "Congress passes SECURE 2.0 corrections",
-      "detail": "The Senate passed H.R. 11373 on December 16, two days after the House. It fixes drafting errors in the 2022 retirement law, including language on RMD ages and Roth catch-up contributions, and adds taxpayer protections at the IRS. As of December 21 it was awaiting the president’s signature, so check its status before discussing it as law.",
-      "effective": "Awaiting signature; most retirement fixes would date back to the 2022 law",
-      "source": "Thomson Reuters",
-      "url": "https://tax.thomsonreuters.com/news/retirement-reforms-clear-congress-in-year-end-package/"
-    },
     {
       "area": "Children’s savings",
       "title": "IRS reopens comments on Trump Account rules",
@@ -98,20 +81,28 @@
       "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts"
     },
     {
+      "area": "Retirement",
+      "title": "SECURE 2.0 corrections still await a signature",
+      "detail": "H.R. 11373 has passed both chambers. It would settle the RMD starting age at 73 for people born in 1959 and 75 for those born in 1960 or later, and fix wording on 529-to-Roth rollovers. No report of a signature was found as of this morning, so check its status before discussing it as law.",
+      "effective": "Awaiting signature; most retirement fixes would date back to December 2022",
+      "source": "Quartz",
+      "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
+    },
+    {
+      "area": "Workplace plans",
+      "title": "New DOL rule on how 401(k) investments are chosen",
+      "detail": "The final rule describes the steps a plan’s fiduciary should follow when picking investment options, looking at performance, fees, liquidity, valuation, benchmarks and complexity. It does not require or favor any type of investment, including private markets. Business-owner clients who sponsor a plan may ask about it.",
+      "effective": "February 16, 2027",
+      "source": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives"
+    },
+    {
       "area": "Compliance",
       "title": "FINRA’s 2027 oversight report flags annuities and senior clients",
       "detail": "New findings include swapping one annuity living-benefit rider for another without weighing the client’s costs, age and time horizon, and taking a position of trust for an older client without the firm’s approval. The report also covers the use of AI tools. Ask compliance how your firm handles each one.",
       "effective": "Released December 7, 2026",
       "source": "WilmerHale",
       "url": "https://www.wilmerhale.com/en/insights/client-alerts/20261218-finras-2027-annual-regulatory-oversight-report-key-updates-on-ai-extended-hours-trading-and-thirdparty-risk"
-    },
-    {
-      "area": "Retirement",
-      "title": "RMDs for 2026 are due by December 31",
-      "detail": "Required minimum distributions must be taken by year end. Clients who turned 73 this year can delay their first one to April 1, but then take two in 2027. A missed RMD carries a 25% penalty, reduced to 10% if corrected within two years. Giving directly from an IRA to charity can count toward the RMD.",
-      "effective": "December 31, 2026",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/articles/new-years-rmd-checklist-avoid-costly-mistakes-dec-31-2026"
     },
     {
       "area": "Retirement",
@@ -147,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Explaining why bond prices fall when interest rates rise",
+    "focus": "Answering “Will Social Security be there for me?” calmly and accurately",
     "term": {
-      "t": "Duration",
-      "b": "Duration estimates how sensitive a bond or bond fund is to interest rates. As a rule of thumb, a fund with a duration of 5 would lose about 5% of its price if rates rose by one percentage point, and gain about 5% if they fell by the same amount. Shorter duration usually means smaller price swings."
+      "t": "Social Security trust fund",
+      "b": "This is the reserve that helps pay retirement and survivor benefits. Payroll taxes cover most of the cost each year, and the reserve fills the gap. If it runs out, benefits do not stop, but by law they could only be paid from the money coming in. The trustees’ latest report projected that would mean about 22% less."
     },
-    "drill": "In 60 seconds, explain to a retired client why the bond fund they already own can lose value while new bonds pay more. Do it without using the words duration, basis points or yield curve.",
-    "model": "“Imagine you own a bond that pays 4%, and new ones now pay 5%. Someone buying yours would want a discount, so its price drops. The bond still pays its interest, and if the issuer stays sound and you hold it to maturity, you get the full amount back. A fund doesn’t have one maturity date, but it can keep replacing older bonds with ones that pay more. What matters is that the money you need soon isn’t in something that can swing too much.”",
-    "roleplay": "A 68-year-old client calls: “I just read that rates are over 5%. Why don’t we sell my bond fund and put it all in CDs?” Practice: thank them for raising it, ask what the money is for and when they need it, explain the trade-offs (a CD offers a fixed rate and FDIC insurance up to the limits, but can carry early-withdrawal penalties and may renew at a lower rate), and offer to compare both options side by side before deciding anything.",
+    "drill": "In 60 seconds, explain what “the trust fund runs out in 2032” does and does not mean. Include the words “benefits would not stop,” and do it without predicting what Congress will do.",
+    "model": "“Think of it as a paycheck plus a savings account. Payroll taxes are the paycheck, and they keep coming in. The trust fund is the savings account, and that is what’s being used up. If it were empty and Congress did nothing, benefits would not stop, but they would be cut, by roughly a fifth to a quarter in current estimates. We can’t control what Congress does. We can test your plan with a smaller check and see whether you would still be all right.”",
+    "roleplay": "A 61-year-old client calls: “I saw that Social Security runs out in 2032. I’m filing the day I turn 62.” Practice: acknowledge the worry, explain that most of the benefit would still be payable in these forecasts, point out that claiming at 62 permanently lowers the monthly check, ask about health, work plans and a spouse’s benefit, and offer to compare claiming ages with and without a future cut before they file.",
     "read": {
-      "title": "Quartz: How the 10-year Treasury yield rose from 4.15% to back above 5%",
-      "url": "https://qz.com/how-the-10-year-treasury-yield-rose-from-4-15-to-back-above-5"
+      "title": "CBS News: Social Security’s retirement fund could run dry earlier than expected",
+      "url": "https://cbsnews.com/news/social-security-insolvency-2032-penn-wharton-forecast"
     }
   }
 }
