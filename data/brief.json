@@ -16,11 +16,6 @@
    "what": "Last day for 2026 paycheck contributions"
   },
   {
-   "date": "2026-12-23",
-   "note": "8:30 AM ET. November new home sales follow at 10:00",
-   "what": "PCE inflation, third-quarter GDP and durable goods"
-  },
-  {
    "date": "2026-12-24",
    "note": "1:00 PM ET. Bond markets close at 2:00",
    "what": "US stock markets close early"
@@ -29,6 +24,11 @@
    "date": "2026-12-25",
    "note": "",
    "what": "US markets closed for Christmas"
+  },
+  {
+   "date": "2026-12-29",
+   "note": "9:00 AM ET",
+   "what": "Case-Shiller home prices for October"
   },
   {
    "date": "2026-12-30",
@@ -41,20 +41,16 @@
    "what": "US markets closed for New Year's Day"
   }
  ],
- "date": "2026-12-23",
- "gaps": "This morning's inflation and growth reports had not been released when this was written, and no report of a signature on H.R. 11373 or the chip export bill was found.",
+ "date": "2026-12-24",
+ "gaps": "No report of a presidential signature on the retirement corrections bill (H.R. 11373) or the chip export bill was found as of this morning.",
  "learn": {
-  "b": "Core inflation measures price changes without food and energy, because those prices jump around from month to month. The Fed watches it to see the underlying trend. Households still pay for food and gas, so clients may feel something different from what the core number shows. Today's report gives both versions.",
-  "t": "Concept of the day: core inflation"
+  "b": "If you sell an investment at a loss and buy the same or a nearly identical one within 30 days before or after, the IRS does not let you use that loss right away. This is called a wash sale. Automatic dividend reinvestment can trigger one by accident, so check that setting before a year-end sale.",
+  "t": "Concept of the day: wash sale"
  },
- "marketsAsOf": "Figures are from the last close, Tuesday, Dec 22. Futures in the stories are from early this morning. Fed rate set Dec 9.",
+ "marketsAsOf": "Figures are from the last close, Wednesday, Dec 23. Futures in the stories are from early this morning. Fed rate set Dec 9.",
  "sectorNote": "",
  "sectors": [],
  "sp5": [
-  {
-   "n": "Wed Dec 16",
-   "v": 1.17
-  },
   {
    "n": "Thu Dec 17",
    "v": 3.19
@@ -70,136 +66,134 @@
   {
    "n": "Tue Dec 22",
    "v": -0.42
+  },
+  {
+   "n": "Wed Dec 23",
+   "v": 0.82
   }
  ],
  "stories": [
   {
    "art": "sail",
-   "body": "Required minimum distributions from traditional IRAs and 401(k)s are due December 31. Clients who turned 73 this year may wait until April 1, 2027 for the first one only. People who inherited an IRA must also take a yearly amount if the original owner died after their own required starting date.",
+   "body": "Required withdrawals from traditional IRAs and 401(k)s are due December 31. Clients who turned 73 this year may wait until April 1, 2027 for the first one only. Some people who inherited an IRA must also take a yearly amount. Markets close early today and stay closed tomorrow.",
    "date": "2026-12-17",
    "dept": "benefits",
    "lead": true,
-   "short": "Most clients past their starting age must take 2026 withdrawals by December 31. Some people with inherited IRAs must too.",
+   "short": "December 31 is the deadline for most required withdrawals. After today, only four business days remain to process one.",
    "source": "ThinkAdvisor",
-   "title": "Required withdrawals are due in eight days",
+   "title": "One week is left for 2026 required withdrawals",
    "url": "https://thinkadvisor.com/tax-facts/2026/12/17/final-reminder-on-2026-rmds-december-31-is-the-deadline/",
-   "why": "Processing slows around the holidays, and a missed withdrawal can bring a tax penalty. Retirees who wait until April for the first one will owe two in 2027, which can raise that year’s taxable income."
+   "why": "A missed withdrawal can bring a tax penalty. Retirees with accounts at several firms are the most likely to overlook one, so ask about every account, including inherited IRAs."
+  },
+  {
+   "art": "market",
+   "body": "The Fed raised its target on December 9 to 4% to 4.25%, its second increase this year, and its officials project two to three more next year. New York Fed President John Williams linked part of inflation to strong demand from AI spending. Governor Michelle Bowman said conditions could still change in either direction.",
+   "date": "2026-12-23",
+   "dept": "markets",
+   "lead": true,
+   "short": "Investors see another increase as likely after Wednesday’s inflation report. The 10-year Treasury yield ended the day at 5.03%.",
+   "source": "Yahoo Finance",
+   "title": "The Fed is still expected to raise rates in January",
+   "url": "https://finance.yahoo.com/economy/policy/article/pce-inflation-prices-rose-38-last-month-cementing-january-rate-hike-odds-135002930.html",
+   "why": "Savers and retirees buying new bonds or CDs earn more when rates rise. Bonds they already own can lose value, and mortgages and card balances stay expensive for younger households."
   },
   {
    "art": "shop",
-   "body": "November’s PCE price index is due at 8:30 AM ET, along with the final look at third-quarter growth, last reported at 4.3%. Economists expect inflation of 3.7% over the year, down from 3.8%. Core inflation, which leaves out food and energy, is forecast at 3.4%. This page was written before the release.",
+   "body": "First-time claims for unemployment benefits were unchanged at 181,000 for the week that ended December 19. The four-week average fell to 184,500. In a separate report, the government confirmed that the economy grew at a 4.3% annual rate in the third quarter, up from 2.2% in the second.",
    "date": "2026-12-23",
    "dept": "economy",
    "lead": true,
-   "short": "Economists expect prices up 3.7% from a year ago and 3.4% without food and energy. The Fed’s goal is 2%.",
+   "short": "First-time claims held at 181,000 last week, below the 190,000 economists expected. Employers are letting few people go.",
    "source": "Reuters via Yahoo Finance",
-   "title": "The Fed’s preferred inflation gauge comes out at 8:30",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
-   "why": "Retirees feel inflation most when their income is fixed. The report also shapes expectations for interest rates, which affect bond prices, CD rates and mortgages."
-  },
-  {
-   "art": "market",
-   "body": "Traders saw about an 83% chance that the Fed raises rates again next month, based on CME FedWatch early this morning. The Fed last raised its target on December 9, to 4% to 4.25%. The 10-year Treasury yield closed Tuesday at 5.02%, unchanged from Monday. These odds can move quickly after new data.",
-   "date": "2026-12-23",
-   "dept": "markets",
-   "lead": true,
-   "short": "Futures prices put the odds near 83% early today. The 10-year Treasury yield held at 5.02% on Tuesday.",
-   "source": "Yahoo Finance",
-   "title": "Investors largely expect a January rate increase",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
-   "why": "Higher rates help savers and people buying new bonds. They push down the value of bonds already owned and keep mortgages and card balances expensive for younger households."
+   "title": "New unemployment claims match their lowest level since 1969",
+   "url": "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-unexpectedly-151835892.html",
+   "why": "Few layoffs help pre-retirees who plan to work a few more years. Low claims do not show how hard it is to find a new job, which matters more to young professionals."
   },
   {
    "art": "dome",
-   "body": "For 2026, people who take the standard deduction can deduct up to $1,000 in cash gifts, or $2,000 for a couple. Itemizers can deduct only gifts above 0.5% of adjusted gross income. People 70½ and older can send up to $111,000 straight from an IRA to charity. Gifts must be completed by December 31.",
-   "date": "2026-12-22",
-   "dept": "policy",
-   "source": "Smith + Howard",
-   "title": "Charitable gifts follow new tax rules this year",
-   "url": "https://www.smith-howard.com/giving-before-year-end-how-the-2026-charitable-deduction-rules-change-the-math/",
-   "why": "A gift made directly from an IRA stays out of taxable income, which helps retirees who do not itemize. Stock gifts take longer to arrive, so those need to start now."
-  },
-  {
-   "art": "sail",
-   "body": "January payments go out on January 13, 20 or 27, depending on the birth date. With the 3.6% raise, the average retired worker’s benefit goes from $2,095 to $2,170 a month, before Medicare premiums. Supplemental Security Income for January is paid on December 31 because of the holiday.",
-   "date": "2026-12-22",
+   "body": "Senator Jeff Merkley’s bill would phase in Social Security tax on wages above the yearly cap, which is $192,300 in 2027. It would also tax some business and investment income and set a minimum benefit for people with at least 10 years of work. It has only been introduced, so nothing has changed.",
+   "date": "2026-12-23",
    "dept": "benefits",
-   "source": "Yahoo News, with SSA figures",
-   "title": "The 2027 Social Security raise arrives January 13",
-   "url": "https://www.yahoo.com/news/us/articles/social-security-ssi-schedule-first-121529301.html",
-   "why": "Clients may ask why their deposit rose by less than 3.6%. The Medicare Part B premium also goes up in January and is usually taken out of the check."
-  },
-  {
-   "art": "health",
-   "body": "In 2027 the most a person pays for covered Part D drugs goes up to $2,400, from $2,100 this year. The largest deductible a plan can charge rises to $700 from $615. Lower negotiated prices also begin on 15 more drugs, including Ozempic, Trelegy Ellipta and Linzess.",
-   "date": "2026-09-03",
-   "dept": "benefits",
-   "source": "Kiplinger",
-   "title": "The Medicare drug spending cap rises to $2,400",
-   "url": "https://www.kiplinger.com/retirement/medicare/changes-coming-to-medicare-in-2027",
-   "why": "People with costly prescriptions could reach the cap early in the year. Retirees can ask their plan about spreading those costs over monthly payments."
+   "short": "A proposal would slowly apply the tax to wages above the yearly cap.",
+   "source": "Fast Company",
+   "title": "A Senate bill would raise Social Security taxes on high earners",
+   "url": "https://fastcompany.com/91662996/a-new-social-security-proposal-could-change-retirement-for-millions-of-americans-heres-how",
+   "why": "High-earning young professionals and business owners would pay more under this plan. Retirees may ask whether it affects them, and today the answer is that current benefits are the same."
   },
   {
    "art": "market",
-   "body": "The rating went to AA- from AA on Tuesday, with a negative outlook. S&P cited weak internal controls and investigations into export compliance. The company has said the weaknesses did not cause errors in its financial statements. AA- is still a high investment-grade rating.",
-   "date": "2026-12-22",
-   "dept": "markets",
-   "source": "Investing.com via Yahoo Finance",
-   "title": "S&P Global lowers Nvidia’s credit rating one step",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html",
-   "why": "Nvidia is a large holding in many index funds, so clients may own more than they realize. A credit rating is about repaying debt and is not a rating of the stock."
+   "body": "Investment losses can offset gains, plus up to $3,000 of other income, and unused losses carry forward. To count for 2026, the sale must happen by December 31. Buying the same or a nearly identical investment within 30 days can delay the tax benefit. This applies to taxable accounts, not IRAs or 401(k)s.",
+   "date": "2025-12-12",
+   "dept": "policy",
+   "short": "Losses can offset gains, but buying back too soon delays the benefit.",
+   "source": "Fidelity",
+   "title": "Selling at a loss before year-end has rules to know",
+   "url": "https://www.fidelity.com/learning-center/personal-finance/year-end-money-checklist",
+   "why": "This can help clients who sold something at a gain this year. The sale should still fit the overall plan, and a tax professional should confirm the details."
+  },
+  {
+   "art": "health",
+   "body": "Most federal agencies are closed today under an executive order. Some Social Security offices are expected to open from 9 a.m. to 1 p.m., so call first. All of them are closed on Christmas Day. Most banks can open today, but some branches may close early, and deposits may not process until the next business day.",
+   "date": "2026-12-23",
+   "dept": "benefits",
+   "short": "Some offices are open only from 9 a.m. to 1 p.m., and all are closed tomorrow.",
+   "source": "Quartz",
+   "title": "Check before visiting a Social Security office today",
+   "url": "https://qz.com/whats-open-and-closed-on-dec-24-and-dec-25",
+   "why": "Retirees who planned an in-person visit could make a wasted trip. Anyone moving money for a year-end deadline should allow extra time."
   },
   {
    "art": "trades",
-   "body": "The builder reported 1,827 net orders for the quarter that ended November 30, down 24% from a year earlier. A quarter of orders were canceled, up from 18%. The average selling price was $469,900. Management pointed to mortgage rates, inflation and world events.",
-   "date": "2026-12-22",
+   "body": "New homes sold at a yearly pace of 562,000 in November, the slowest since September 2022 and 25.8% below a year earlier. Economists had expected 650,000. The median price was $411,800, up 2.3%. Builders have about 10 months of homes for sale at the current pace.",
+   "date": "2026-12-23",
    "dept": "trades",
-   "source": "KB Home via Yahoo Finance",
-   "title": "KB Home orders fall 24% as buyers hold back",
-   "url": "https://finance.yahoo.com/real-estate/articles/kb-home-reports-2026-fourth-211000872.html",
-   "why": "Slower demand can give young buyers more room to negotiate with builders. Pre-retirees planning to sell and downsize may need to allow more time."
+   "short": "Sales dropped 11.1% in November as mortgage rates stayed high.",
+   "source": "Reuters via Investing.com",
+   "title": "New home sales fall to a four-year low",
+   "url": "https://www.investing.com/news/economic-indicators/us-new-home-sales-drop-to-more-than-fouryear-low-in-november-5102594",
+   "why": "More unsold homes can give young buyers room to negotiate with builders. Pre-retirees who plan to sell and downsize may face more competition from new homes."
   }
  ],
  "talk": {
-  "q": "Have all of your 2026 required withdrawals been taken, including from old workplace plans and any IRA you inherited?",
-  "why": "The deadline is December 31, with a short holiday week in between. Accounts held somewhere else and inherited IRAs are the ones most easily missed."
+  "q": "Is there anything you still want done for 2026, such as a required withdrawal, a Roth conversion, a gift or a sale at a loss?",
+  "why": "Only four business days are left after today's early close. One open question can bring up something the client assumed was already finished."
  },
  "ticks": [
   {
-   "c": "-0.42%",
-   "d": -1,
+   "c": "+0.82%",
+   "d": 1,
    "n": "S&P 500",
-   "v": "7,318.07"
+   "v": "7,378.44"
   },
   {
-   "c": "-0.04%",
-   "d": -1,
+   "c": "+0.65%",
+   "d": 1,
    "n": "Dow",
-   "v": "49,781.23"
+   "v": "50,106.46"
   },
   {
-   "c": "-1.08%",
-   "d": -1,
+   "c": "+1.14%",
+   "d": 1,
    "n": "Nasdaq",
-   "v": "24,745.98"
+   "v": "25,028.96"
   },
   {
-   "c": "-0.70%",
-   "d": -1,
+   "c": "+0.44%",
+   "d": 1,
    "n": "Russell 2000",
-   "v": "2,676.87"
+   "v": "2,688.78"
   },
   {
-   "c": "unchanged",
+   "c": "up from 5.02%",
    "d": 0,
    "n": "10-year yield",
-   "v": "5.02%"
+   "v": "5.03%"
   },
   {
-   "c": "up from 17.00",
+   "c": "down from 17.35",
    "d": 0,
    "n": "VIX",
-   "v": "17.35"
+   "v": "15.68"
   },
   {
    "c": "raised 0.25 on Dec 9",
@@ -208,5 +202,5 @@
    "v": "4–4.25%"
   }
  ],
- "updated": "6:16 AM ET"
+ "updated": "6:40 AM ET"
 }

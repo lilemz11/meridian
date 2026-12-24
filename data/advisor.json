@@ -1,77 +1,85 @@
 {
-  "date": "2026-12-23",
-  "updated": "6:16 AM ET",
-  "mood": "A quieter day before the holiday, with inflation news due this morning",
+  "date": "2026-12-24",
+  "updated": "6:40 AM ET",
+  "mood": "A short, quiet trading day, with stocks up this week and inflation still high",
   "plain": [
     {
       "q": "How did the market do yesterday?",
-      "a": "Stocks slipped on Tuesday, ending four days of gains. The S&P 500 fell about 0.4% to 7,318 and the Nasdaq fell about 1.1%, while the Dow was nearly flat. The drop was mostly in technology: nine of the 11 market sectors rose. Before the open today, stock futures were little changed to slightly higher."
+      "a": "Stocks rose on Wednesday. The S&P 500 gained about 0.8% to 7,378, the Dow gained about 0.7% to 50,106 and the Nasdaq gained about 1.1%. Large technology companies recovered after falling on Tuesday. Stock futures were slightly higher early this morning."
     },
     {
-      "q": "What is today’s inflation report, and why does it matter?",
-      "a": "At 8:30 a.m. Eastern the government releases November’s PCE price index, the inflation measure the Fed follows most closely. Economists expect prices to be up about 3.7% from a year ago, compared with 3.8% in October. The Fed’s goal is 2%, so the report can affect what people expect for interest rates."
+      "q": "Are the markets open today?",
+      "a": "Yes, but only for part of the day. Stock markets close at 1 p.m. Eastern and bond markets are expected to close at 2 p.m. Both are closed tomorrow for Christmas and are due to reopen on Monday. Most banks can open today, though some branches may close early."
     },
     {
-      "q": "Are interest rates still going up?",
-      "a": "The Fed raised its rate on December 9 to a range of 4% to 4.25%, and investors largely expect another increase in January, though that is not certain. The 10-year Treasury yield held at about 5.02% on Tuesday. That helps people buying new bonds or CDs, and it makes borrowing more expensive."
+      "q": "Is inflation getting better?",
+      "a": "Not much, according to yesterday’s report. Prices in November were 3.8% higher than a year ago, the same pace as in October. Without food and energy, the increase was 3.4%, up from October. The Fed’s goal is 2%, so inflation is still well above where it wants it to be."
     },
     {
-      "q": "Oil jumped. Will I pay more for gas?",
-      "a": "U.S. oil rose more than 3% on Tuesday to $84.34 a barrel after more attacks on tankers in the Middle East. The national average for regular gas was $3.35 a gallon on Tuesday, down 29 cents over the past month but about 50 cents higher than a year ago. Pump prices often follow oil, but not right away or by the same amount."
+      "q": "What does that mean for interest rates?",
+      "a": "The Fed raised its rate on December 9 to a range of 4% to 4.25%. After yesterday’s report, investors still largely expect another increase in January, though nothing is decided. The 10-year Treasury yield ended Wednesday at 5.03%. Higher rates help savers and people buying new bonds, and they make borrowing cost more."
     },
     {
-      "q": "Is there anything I need to do before the holidays?",
-      "a": "If you must take a required withdrawal from a retirement account for 2026, the deadline is December 31 for most people. Gifts to charity and Roth conversions that you want to count for 2026 also need to be finished by then. Stock markets close at 1 p.m. Eastern on Thursday and all day Friday, so it is best to start requests today."
+      "q": "What should I finish before the end of the year?",
+      "a": "Required withdrawals for 2026, Roth conversions and gifts to charity generally need to be done by December 31. After today, only four business days are left. If any of these apply to you, let’s start the paperwork now so there is time to fix a problem."
     }
   ],
   "headlines": [
     {
-      "title": "Technology shares end a four-day winning streak",
+      "title": "A key inflation measure is the highest since 2023",
       "source": "Yahoo Finance",
       "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
-      "what": "The Nasdaq fell 1.1% and the S&P 500 fell 0.4% on Tuesday as chip companies dropped. Most other parts of the market rose, led by energy, and the Dow was nearly unchanged.",
-      "ask": "“Is the technology boom over? Should I get out?”",
-      "say": "“One day can’t tell us that, and nobody knows for sure. Yesterday most other parts of the market actually rose, which is a good reminder of why we spread money around. Let’s look at how much of your portfolio is in technology and whether that still fits your plan.”",
-      "avoid": "Calling this a buying opportunity or the start of a bigger drop."
+      "what": "Prices without food and energy rose 3.4% in November from a year earlier, a little more than economists expected. Including food and energy, prices rose 3.8%. The Fed’s goal is 2%.",
+      "ask": "“Is my money going to keep up with rising prices?”",
+      "say": "“That’s an important question, especially when you’re living on your savings. Social Security goes up 3.6% in January, which helps with part of it. Let’s look at what you actually spend and check that your plan leaves room for higher costs over time.”",
+      "avoid": "Saying inflation has peaked, or that any one investment will protect against it."
     },
     {
-      "title": "A new forecast sees Social Security’s fund running short by June 2032",
-      "source": "CBS News",
-      "url": "https://cbsnews.com/news/social-security-insolvency-2032-penn-wharton-forecast",
-      "what": "The Penn Wharton Budget Model moved its estimate up by eight months. It projects a 25% automatic cut at that point if Congress does nothing, while the program’s trustees projected a 22% cut in June. Benefits would not stop.",
-      "ask": "“Should I claim now, before the money runs out?”",
-      "say": "“I understand the worry. Even in these forecasts, payroll taxes keep coming in and most of the benefit would still be paid, and Congress has several ways to act before then. Claiming early can lock in a smaller check, so let’s run your plan both ways, including one with a reduced benefit.”",
-      "avoid": "Promising that Congress will fix it, or urging a client to claim early out of fear."
+      "title": "The U.S. and China extend their trade truce to July 10",
+      "source": "Associated Press via KSAT",
+      "url": "https://ksat.com/business/2026/12/24/shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks",
+      "what": "The truce was due to end on January 10 and will now run for six more months. A separate bill to tighten China’s access to advanced computer chips is still waiting for the president’s decision, and China has signaled it could respond.",
+      "ask": "“Does this mean the trade fight is over?”",
+      "say": "“It gives both sides more time, and it doesn’t settle everything. We can’t know how the talks will turn out. Your investments are spread across many companies and countries so that no single agreement decides how you do.”",
+      "avoid": "Taking a political side, or predicting how markets will react to the next step."
     },
     {
-      "title": "Oil jumps more than 3% as tanker attacks spread",
-      "source": "Rigzone",
-      "url": "https://www.rigzone.com/news/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article",
-      "what": "International oil settled at $93.90 a barrel and U.S. oil at $84.34 on Tuesday after more attacks on ships near the Strait of Hormuz. International oil is up about 50% this year but is below its October level.",
-      "ask": "“With everything happening overseas, should we move to cash?”",
-      "say": "“It’s natural to feel uneasy when you see this news. Your plan was built expecting that events like this would happen from time to time. Let’s make sure the money you need over the next year or two is set aside, so the rest has time to work.”",
-      "avoid": "Guessing how the conflict will turn out or where oil and gas prices go next."
-    },
-    {
-      "title": "Consumer confidence drops sharply in December",
-      "source": "Quartz",
-      "url": "https://qz.com/us-consumer-confidence-drops-december-conference-board-122226",
-      "what": "The Conference Board’s index fell to 92.2 from 102.4, well below the 102.0 economists expected. People pointed to stock market losses, higher interest rates and prices, and were less positive about finding jobs.",
-      "ask": "“Does this mean a recession is coming?”",
-      "say": "“This survey tells us how people feel, and that doesn’t always match what the economy does next. No single report can answer that question. What we can control is having an emergency fund, manageable debt and a plan that doesn’t depend on a perfect economy.”",
-      "avoid": "Predicting a recession, or saying that there won’t be one."
-    },
-    {
-      "title": "President says “We’ll see” on signing chip export limits",
+      "title": "Medicare proposal could enroll some new members automatically",
       "source": "Yahoo Finance",
-      "url": "https://sg.finance.yahoo.com/news/trump-signals-hesitation-over-signing-chip-export-control-bill-230811228.html",
-      "what": "Congress passed the bill without a single no vote, but President Trump said on Tuesday that he had just received it and was still looking at it. He told the Wall Street Journal it could push chip stocks down.",
-      "ask": "“Should we do something before he decides?”",
-      "say": "“We don’t know what he’ll decide or how the market would react, so I wouldn’t want to build a plan around a guess. What’s worth knowing is how much you hold in chip companies, including inside your funds. If it’s more than you’re comfortable with, that’s a good reason to talk whatever happens with the bill.”",
-      "avoid": "Taking a political side, or suggesting a trade based on what the president might do."
+      "url": "https://finance.yahoo.com/economy/article/trump-administration-proposes-auto-enrolling-new-retirees-in-medicare-advantage-plans-160706663.html",
+      "what": "Under a proposed rule, people turning 65 with employer or marketplace coverage could be moved into a Medicare Advantage plan from the same insurer. They would get at least 60 days’ notice and could opt out. It could start as soon as 2028.",
+      "ask": "“Will I be put into a plan I didn’t choose?”",
+      "say": "“Nothing has changed today. This is only a proposal, and it is aimed at people who are new to Medicare. If you’re getting close to 65, let’s put your enrollment dates on the calendar and connect you with a licensed Medicare counselor to compare your choices.”",
+      "avoid": "Describing the proposal as final, or telling a client which type of Medicare coverage to pick."
+    },
+    {
+      "title": "Oil falls more than 3% as fears of new strikes on Iran ease",
+      "source": "Rigzone",
+      "url": "https://www.rigzone.com/news/oil_falls_as_trump_eases_iran_strike_fears-23-dec-2026-185394-article",
+      "what": "U.S. oil settled at $81.29 a barrel and international oil at $90.65 on Wednesday, after the president signaled no near-term plans to resume strikes on Iran. International oil had risen about 13% over the previous five days.",
+      "ask": "“Will gas finally get cheaper?”",
+      "say": "“It already has a little. AAA’s national average was $3.35 a gallon on Wednesday, down 28 cents from a month ago. Oil has been moving a lot from day to day, so I’d keep some room in the budget and not count on a certain price.”",
+      "avoid": "Predicting gas prices or what happens next in the Middle East."
+    },
+    {
+      "title": "Big technology stocks bounce back after Tuesday’s drop",
+      "source": "Motley Fool via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-231010383.html",
+      "what": "Nvidia rose 4.4% on Wednesday after falling the day before. Reports of a very large chip order and doubts that the chip export bill will be signed helped shares of technology companies recover.",
+      "ask": "“Did I miss my chance to buy?”",
+      "say": "“Swings like this can make it feel as though you have to act fast, and you don’t. You may already own these companies through your funds. Let’s check how much you have before we talk about adding any more.”",
+      "avoid": "Suggesting a specific stock, or saying that the worst is over."
     }
   ],
   "whatsnew": [
+    {
+      "area": "Tax credits",
+      "title": "IRS issues first guidance on the new scholarship donation credit",
+      "detail": "Starting in 2027, a person who gives cash to an approved scholarship group can claim a federal credit of up to $1,700, or up to $3,400 for a couple if each spouse gives. States decide whether to take part. A donor can give to a group in another state. Notice 2027-3 can be relied on until proposed rules come out.",
+      "effective": "Guidance issued December 23, 2026; credit begins in 2027",
+      "source": "IRS",
+      "url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-the-education-freedom-tax-credit"
+    },
     {
       "area": "Children’s savings",
       "title": "IRS reopens comments on Trump Account rules",
@@ -89,20 +97,12 @@
       "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
     },
     {
-      "area": "Workplace plans",
-      "title": "New DOL rule on how 401(k) investments are chosen",
-      "detail": "The final rule describes the steps a plan’s fiduciary should follow when picking investment options, looking at performance, fees, liquidity, valuation, benchmarks and complexity. It does not require or favor any type of investment, including private markets. Business-owner clients who sponsor a plan may ask about it.",
-      "effective": "February 16, 2027",
-      "source": "Federal Register",
-      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives"
-    },
-    {
       "area": "Compliance",
-      "title": "FINRA’s 2027 oversight report flags annuities and senior clients",
-      "detail": "New findings include swapping one annuity living-benefit rider for another without weighing the client’s costs, age and time horizon, and taking a position of trust for an older client without the firm’s approval. The report also covers the use of AI tools. Ask compliance how your firm handles each one.",
-      "effective": "Released December 7, 2026",
-      "source": "WilmerHale",
-      "url": "https://www.wilmerhale.com/en/insights/client-alerts/20261218-finras-2027-annual-regulatory-oversight-report-key-updates-on-ai-extended-hours-trading-and-thirdparty-risk"
+      "title": "FINRA will allow some projections in client communications",
+      "detail": "An amended Rule 2210 lets broker-dealers show projected performance or targeted returns if they meet conditions, such as written procedures and clear explanations of assumptions and risks. FINRA said projections generally should not go to a mass retail audience. Do not use any until compliance tells you how your firm will apply the rule.",
+      "effective": "February 1, 2027",
+      "source": "Cleary Gottlieb",
+      "url": "https://www.clearygottlieb.com/news-and-insights/publication-listing/finra-relaxes-rules-on-performance-projections-and-targeted-returns-in-broker-dealer-marketing"
     },
     {
       "area": "Retirement",
@@ -138,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Answering “Will Social Security be there for me?” calmly and accurately",
+    "focus": "Explaining why a raise can still feel like falling behind",
     "term": {
-      "t": "Social Security trust fund",
-      "b": "This is the reserve that helps pay retirement and survivor benefits. Payroll taxes cover most of the cost each year, and the reserve fills the gap. If it runs out, benefits do not stop, but by law they could only be paid from the money coming in. The trustees’ latest report projected that would mean about 22% less."
+      "t": "Purchasing power",
+      "b": "This is how much your money can actually buy. When prices rise faster than income, purchasing power falls even though the dollar amount is the same or higher. At 3.8% inflation, something that cost $100 a year ago costs about $103.80 today. It matters most to retirees whose pension or withdrawals stay fixed."
     },
-    "drill": "In 60 seconds, explain what “the trust fund runs out in 2032” does and does not mean. Include the words “benefits would not stop,” and do it without predicting what Congress will do.",
-    "model": "“Think of it as a paycheck plus a savings account. Payroll taxes are the paycheck, and they keep coming in. The trust fund is the savings account, and that is what’s being used up. If it were empty and Congress did nothing, benefits would not stop, but they would be cut, by roughly a fifth to a quarter in current estimates. We can’t control what Congress does. We can test your plan with a smaller check and see whether you would still be all right.”",
-    "roleplay": "A 61-year-old client calls: “I saw that Social Security runs out in 2032. I’m filing the day I turn 62.” Practice: acknowledge the worry, explain that most of the benefit would still be payable in these forecasts, point out that claiming at 62 permanently lowers the monthly check, ask about health, work plans and a spouse’s benefit, and offer to compare claiming ages with and without a future cut before they file.",
+    "drill": "In 60 seconds, explain purchasing power to a retiree using one everyday example, such as groceries or a utility bill. Use the 3.8% figure once, and do not predict where inflation goes next.",
+    "model": "“Think about a cart of groceries that cost $100 last year. If prices went up 3.8%, that same cart is about $104 now. If your income stayed the same, you’d have to leave something on the shelf. That is what we mean by losing purchasing power. Your own costs may rise faster or slower than the average, so let’s start with what you really spend and see which parts of your income go up over time and which don’t.”",
+    "roleplay": "A 72-year-old client says: “Social Security is giving me 3.6%, but everything costs more and Medicare is going up too. Why do I bother?” Practice: acknowledge the frustration, explain that the Medicare Part B premium usually comes out of the check, ask which bills have gone up the most, separate income that adjusts for inflation from income that does not, and offer a spending review in January.",
     "read": {
-      "title": "CBS News: Social Security’s retirement fund could run dry earlier than expected",
-      "url": "https://cbsnews.com/news/social-security-insolvency-2032-penn-wharton-forecast"
+      "title": "BEA: Personal Income and Outlays, November 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
     }
   }
 }
