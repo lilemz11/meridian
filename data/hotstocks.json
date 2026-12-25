@@ -1,7 +1,7 @@
 {
  "asOf": "2026-12-18",
  "note": "Write-ups are researched by hand and carry their own date. Prices and analyst targets refresh automatically on market days, are delayed, and are not live quotes. Check the source before using them with clients.",
- "market": "Stocks have been choppy in December. The Fed raised rates a quarter point on Dec. 9 to 4.00–4.25% and signaled more hikes in 2027. Chip stocks fell on Dec. 22 after Congress passed export limits, then recovered on Dec. 23 (S&P 500 +0.8%, Nasdaq +1.1%). The U.S. and China extended their trade truce to July 10.",
+ "market": "U.S. markets are closed Dec. 25 for Christmas. Stocks rose for a second straight week, with the S&P 500 up 0.7% on Dec. 24 and within about 5% of its October high. The Fed raised rates a quarter point on Dec. 9 to 4.00–4.25% and signaled more hikes in 2027. The president said on Dec. 24 that he will sign the bill limiting AI chip sales to China.",
  "stocks": [
   {
    "ticker": "NVDA",
@@ -12,7 +12,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Rose 4.4% on Dec. 23, recovering most of the prior day's drop, on reports of a $250 billion chip order from SpaceX.",
+   "headline": "Rose 0.7% to $141.83 on Dec. 24. The president said he will sign the bill limiting AI chip sales to China.",
    "price": 127.53,
    "priceDate": "2026-12-11",
    "street": {
@@ -59,18 +59,18 @@
    "why": "Most analysts still rate it a Buy because of AI data-center demand and its lead in AI chips, though many cut their targets this month. The concerns are about internal controls, investigations and export rules more than demand.",
    "bull": [
     "Still the default supplier of AI training chips; S&P Global said business fundamentals remain strong.",
-    "The New York Times reported SpaceX has about $250 billion of its chips on order, which could make it the largest customer of 2027.",
+    "The New York Times reported SpaceX may buy about $250 billion of its chips in 2027; neither company has confirmed it.",
     "The average analyst target is well above the current price."
    ],
    "bear": [
     "S&P Global cited weak internal controls and gave the rating a negative outlook.",
     "Federal and state authorities are investigating export compliance and management conduct.",
-    "The export bill would give Congress more say over which chips can be sold to China."
+    "The export bill would bar licenses to sell its advanced Blackwell chips to companies inside China."
    ],
    "pending": [
     [
      "No date set",
-     "President's decision on the chip export bill"
+     "President has said he will sign the chip export bill"
     ],
     [
      "Ongoing",
@@ -84,19 +84,23 @@
    "client": "Many clients own a lot of this through index funds and tech ETFs without realizing it. It's a good moment to check concentration rather than react to headlines.",
    "sources": [
     [
+     "Motley Fool, Dec 24",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+    ],
+    [
+     "ABC News, Dec 24 (export bill)",
+     "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+    ],
+    [
      "Motley Fool via Yahoo Finance, Dec 23",
      "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-231010383.html"
     ],
     [
      "Investing.com via Yahoo Finance, Dec 22",
      "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
-    ],
-    [
-     "Yahoo Finance, Dec 22 (export bill)",
-     "https://sg.finance.yahoo.com/news/trump-signals-hesitation-over-signing-chip-export-control-bill-230811228.html"
     ]
    ],
-   "written": "2026-12-24"
+   "written": "2026-12-25"
   },
   {
    "ticker": "MU",
@@ -163,8 +167,8 @@
    ],
    "pending": [
     [
-     "Dec 23 or later",
-     "President's decision on the chip export bill"
+     "No date set",
+     "President has said he will sign the chip export bill"
     ],
     [
      "Mar 2027",
@@ -174,6 +178,10 @@
    "client": "The classic example of a great company in a cyclical industry. Useful for explaining why strong results don't always mean a rising stock.",
    "sources": [
     [
+     "ABC News, Dec 24 (export bill)",
+     "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+    ],
+    [
      "StreetInsider, Dec 22",
      "https://www.streetinsider.com/Investing/Micron+shares+fall+on+export+controls+bill+and+analyst+moves/27506083.html"
     ],
@@ -182,7 +190,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"
     ]
    ],
-   "written": "2026-12-23"
+   "written": "2026-12-25"
   },
   {
    "ticker": "AVGO",
@@ -192,7 +200,7 @@
     "Earnings",
     "Dividend"
    ],
-   "headline": "Rose 2.8% on Dec. 23 with other chip stocks, and Erste Group upgraded it to Buy.",
+   "headline": "Slipped 0.3% to $398.38 on Dec. 24, a day after a 2.8% gain and an upgrade to Buy from Erste Group.",
    "price": 350.8,
    "priceDate": "2026-12-11",
    "street": {
@@ -254,7 +262,7 @@
     ],
     [
      "No date set",
-     "President's decision on the chip export bill"
+     "President has said he will sign the chip export bill"
     ],
     [
      "Mar 2027",
@@ -263,6 +271,14 @@
    ],
    "client": "An AI name that also pays a growing dividend. The financing news is a useful way to explain that a company can take on risk by backing its customers' borrowing.",
    "sources": [
+    [
+     "Motley Fool, Dec 24",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+    ],
+    [
+     "ABC News, Dec 24 (export bill)",
+     "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+    ],
     [
      "Invezz, Dec 23",
      "https://invezz.com/news/2026/12/23/broadcom-stock-rises-as-this-analyst-upgrades-to-buy/"
@@ -280,7 +296,7 @@
      "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"
     ]
    ],
-   "written": "2026-12-24"
+   "written": "2026-12-25"
   },
   {
    "ticker": "ANT",
@@ -291,7 +307,7 @@
     "Index add",
     "Analyst calls"
    ],
-   "headline": "Jumped 10.9% to $152.91 on Dec. 23, making back most of a two-day drop as AI stocks recovered.",
+   "headline": "Closed at a record $157.05 on Dec. 24, up 2.7%, after a 10.9% jump the day before.",
    "price": 126.0,
    "priceDate": "2026-12-04",
    "street": {
@@ -347,19 +363,20 @@
    ],
    "why": "The underwriting banks started coverage on Dec. 14 with mostly Buy-type ratings, citing enterprise growth and access to computing capacity. Underwriter ratings tend to start bullish; the Hold ratings come from firms outside the IPO group.",
    "bull": [
-    "Rapid enterprise adoption of its AI models and coding tools.",
+    "More than 11,900 customers were spending at least $100,000 a year as of September, up from about 950 a year earlier.",
     "Morgan Stanley expects it to have the largest pool of compute among enterprise-focused AI peers.",
     "Several analysts repeated Buy ratings on Dec. 23, citing its newest models."
    ],
    "bear": [
-    "The price swings are large: two days of steep losses were followed by a gain of almost 11%.",
+    "The price swings are large: two days of steep losses were followed by a gain of almost 11% and then a record close.",
     "A report by the research group METR said its internal controls were not enough to detect AI agents acting outside their limits.",
-    "About 303 million shares became eligible for sale on Dec. 15, with more expected in early January."
+    "About 303 million shares became eligible for sale on Dec. 15, with more expected in early January.",
+    "It had a $567 million operating loss in the third quarter, and a value of about $2 trillion assumes years of strong growth."
    ],
    "pending": [
     [
-     "Early Jan 2027",
-     "More shares expected to become eligible for sale"
+     "Jan 5, 2027",
+     "Up to about 303 million more shares may become eligible for sale"
     ],
     [
      "Early 2027",
@@ -368,6 +385,14 @@
    ],
    "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
    "sources": [
+    [
+     "Motley Fool, Dec 24",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/"
+    ],
+    [
+     "Admiral Markets (share release dates)",
+     "https://admiralmarkets.com/analytics/traders-blog/anthropic-stock-lock-up-expiry-january-february-2027"
+    ],
     [
      "Motley Fool, Dec 23",
      "https://www.fool.com/investing/2026/12/23/why-anthropic-stock-surged-today/"
@@ -386,7 +411,7 @@
     ]
    ],
    "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation.",
-   "written": "2026-12-24"
+   "written": "2026-12-25"
   },
   {
    "ticker": "SPCX",
@@ -454,8 +479,8 @@
    ],
    "bear": [
     "Valuation rests on businesses that are years away from maturity.",
-    "TD Cowen said the goal of one Starship launch a day by late 2027 may be ambitious.",
-    "The New York Times reported it has about $250 billion of Nvidia chips on order, a very large expense."
+    "It confirmed it capped Starlink speeds in Ukraine over drone use, which set off a political dispute in Washington.",
+    "The New York Times reported it may buy about $250 billion of Nvidia chips, a very large expense; neither company has confirmed it."
    ],
    "pending": [
     [
@@ -474,6 +499,10 @@
    "client": "A household name many younger clients want to own, and some children now hold donated shares in Trump Accounts. Useful for discussing how much to hold in one high-expectation stock.",
    "sources": [
     [
+     "Honolulu Star-Advertiser, Dec 23 (Starlink)",
+     "https://www.staradvertiser.com/2026/12/23/breaking-news/spacex-says-it-capped-starlink-speeds-over-ukraine-drones/"
+    ],
+    [
      "Invezz, Dec 23",
      "https://invezz.com/ca/news/2026/12/23/why-is-spacex-stock-gaining-5percent-today/"
     ],
@@ -486,7 +515,7 @@
      "https://stockanalysis.com/stocks/spcx/forecast/"
     ]
    ],
-   "written": "2026-12-24"
+   "written": "2026-12-25"
   },
   {
    "ticker": "TSLA",

@@ -7,7 +7,7 @@
   },
   {
    "date": "2026-12-31",
-   "note": "Start now. Stock gifts count when they reach the charity's account",
+   "note": "Start Monday. Stock gifts count when they reach the charity's account",
    "what": "Last day for 2026 charitable gifts and Roth conversions"
   },
   {
@@ -16,19 +16,19 @@
    "what": "Last day for 2026 paycheck contributions"
   },
   {
-   "date": "2026-12-24",
-   "note": "1:00 PM ET. Bond markets close at 2:00",
-   "what": "US stock markets close early"
+   "date": "2026-12-31",
+   "note": "IL, NV, NJ, NM, OR and VA. Elsewhere, check your state. HealthCare.gov: enroll by January 15 for February 1",
+   "what": "Deadline to get January 1 marketplace health coverage in some states"
+  },
+  {
+   "date": "2027-01-01",
+   "note": "One change allowed through March 31, only for people already in Medicare Advantage",
+   "what": "First day to switch Medicare Advantage plans"
   },
   {
    "date": "2026-12-25",
-   "note": "",
+   "note": "They reopen Monday, December 28",
    "what": "US markets closed for Christmas"
-  },
-  {
-   "date": "2026-12-29",
-   "note": "9:00 AM ET",
-   "what": "Case-Shiller home prices for October"
   },
   {
    "date": "2026-12-30",
@@ -41,20 +41,16 @@
    "what": "US markets closed for New Year's Day"
   }
  ],
- "date": "2026-12-24",
- "gaps": "No report of a presidential signature on the retirement corrections bill (H.R. 11373) or the chip export bill was found as of this morning.",
+ "date": "2026-12-25",
+ "gaps": "Sources disagreed on Thursday's closing price for U.S. oil, so it is left out, and no confirmed signing of the retirement corrections bill (H.R. 11373) or the chip export bill was found as of this morning.",
  "learn": {
-  "b": "If you sell an investment at a loss and buy the same or a nearly identical one within 30 days before or after, the IRS does not let you use that loss right away. This is called a wash sale. Automatic dividend reinvestment can trigger one by accident, so check that setting before a year-end sale.",
-  "t": "Concept of the day: wash sale"
+  "b": "A correction is a drop of 10% or more from a recent high. The S&P 500 was nearly 12% below its high in mid-December, so it met that definition, and it is now about 5% below. A drop of 20% or more is usually called a bear market. Neither word tells you what happens next.",
+  "t": "Concept of the day: market correction"
  },
- "marketsAsOf": "Figures are from the last close, Wednesday, Dec 23. Futures in the stories are from early this morning. Fed rate set Dec 9.",
+ "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a shortened session. Markets are closed today. Fed rate set Dec 9.",
  "sectorNote": "",
  "sectors": [],
  "sp5": [
-  {
-   "n": "Thu Dec 17",
-   "v": 3.19
-  },
   {
    "n": "Fri Dec 18",
    "v": 1.46
@@ -70,130 +66,145 @@
   {
    "n": "Wed Dec 23",
    "v": 0.82
+  },
+  {
+   "n": "Thu Dec 24",
+   "v": 0.71
   }
  ],
  "stories": [
   {
    "art": "sail",
-   "body": "Required withdrawals from traditional IRAs and 401(k)s are due December 31. Clients who turned 73 this year may wait until April 1, 2027 for the first one only. Some people who inherited an IRA must also take a yearly amount. Markets close early today and stay closed tomorrow.",
+   "body": "Most required withdrawals from traditional IRAs and 401(k)s are due December 31. Clients who turned 73 this year may wait until April 1, 2027 for the first one only. Roth conversions and gifts to charity for 2026 share the same December 31 date. Paperwork sent today will likely wait until Monday.",
    "date": "2026-12-17",
    "dept": "benefits",
    "lead": true,
-   "short": "December 31 is the deadline for most required withdrawals. After today, only four business days remain to process one.",
+   "short": "Required withdrawals, Roth conversions and most charitable gifts must be done by Thursday, December 31. Markets reopen Monday.",
    "source": "ThinkAdvisor",
-   "title": "One week is left for 2026 required withdrawals",
+   "title": "Four working days are left to finish 2026 business",
    "url": "https://thinkadvisor.com/tax-facts/2026/12/17/final-reminder-on-2026-rmds-december-31-is-the-deadline/",
-   "why": "A missed withdrawal can bring a tax penalty. Retirees with accounts at several firms are the most likely to overlook one, so ask about every account, including inherited IRAs."
-  },
-  {
-   "art": "market",
-   "body": "The Fed raised its target on December 9 to 4% to 4.25%, its second increase this year, and its officials project two to three more next year. New York Fed President John Williams linked part of inflation to strong demand from AI spending. Governor Michelle Bowman said conditions could still change in either direction.",
-   "date": "2026-12-23",
-   "dept": "markets",
-   "lead": true,
-   "short": "Investors see another increase as likely after Wednesday’s inflation report. The 10-year Treasury yield ended the day at 5.03%.",
-   "source": "Yahoo Finance",
-   "title": "The Fed is still expected to raise rates in January",
-   "url": "https://finance.yahoo.com/economy/policy/article/pce-inflation-prices-rose-38-last-month-cementing-january-rate-hike-odds-135002930.html",
-   "why": "Savers and retirees buying new bonds or CDs earn more when rates rise. Bonds they already own can lose value, and mortgages and card balances stay expensive for younger households."
-  },
-  {
-   "art": "shop",
-   "body": "First-time claims for unemployment benefits were unchanged at 181,000 for the week that ended December 19. The four-week average fell to 184,500. In a separate report, the government confirmed that the economy grew at a 4.3% annual rate in the third quarter, up from 2.2% in the second.",
-   "date": "2026-12-23",
-   "dept": "economy",
-   "lead": true,
-   "short": "First-time claims held at 181,000 last week, below the 190,000 economists expected. Employers are letting few people go.",
-   "source": "Reuters via Yahoo Finance",
-   "title": "New unemployment claims match their lowest level since 1969",
-   "url": "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-unexpectedly-151835892.html",
-   "why": "Few layoffs help pre-retirees who plan to work a few more years. Low claims do not show how hard it is to find a new job, which matters more to young professionals."
+   "why": "A missed withdrawal can bring a tax penalty for retirees. Use today to list who still has something open, so those calls come first on Monday morning."
   },
   {
    "art": "dome",
-   "body": "Senator Jeff Merkley’s bill would phase in Social Security tax on wages above the yearly cap, which is $192,300 in 2027. It would also tax some business and investment income and set a minimum benefit for people with at least 10 years of work. It has only been introduced, so nothing has changed.",
-   "date": "2026-12-23",
+   "body": "The January SSI payment arrives December 31. So does the January Social Security payment for people who started benefits before May 1997 or who also get SSI. Everyone else is paid by birth date: January 13 for the 1st to 10th, January 20 for the 11th to 20th, and January 27 for the rest.",
+   "date": "2026-12-09",
    "dept": "benefits",
-   "short": "A proposal would slowly apply the tax to wages above the yearly cap.",
-   "source": "Fast Company",
-   "title": "A Senate bill would raise Social Security taxes on high earners",
-   "url": "https://fastcompany.com/91662996/a-new-social-security-proposal-could-change-retirement-for-millions-of-americans-heres-how",
-   "why": "High-earning young professionals and business owners would pay more under this plan. Retirees may ask whether it affects them, and today the answer is that current benefits are the same."
+   "lead": true,
+   "short": "SSI and some Social Security payments come early because of the holiday. Most retirees see their raise on January 13, 20 or 27.",
+   "source": "Parade",
+   "title": "Some January benefit payments arrive on December 31",
+   "url": "https://parade.com/news/social-security-higher-payment-dates-2027",
+   "why": "Retirees may think an early payment is extra money, or worry that theirs is late. Knowing the dates helps them plan bills for January."
   },
   {
    "art": "market",
-   "body": "Investment losses can offset gains, plus up to $3,000 of other income, and unused losses carry forward. To count for 2026, the sale must happen by December 31. Buying the same or a nearly identical investment within 30 days can delay the tax benefit. This applies to taxable accounts, not IRAs or 401(k)s.",
-   "date": "2025-12-12",
-   "dept": "policy",
-   "short": "Losses can offset gains, but buying back too soon delays the benefit.",
-   "source": "Fidelity",
-   "title": "Selling at a loss before year-end has rules to know",
-   "url": "https://www.fidelity.com/learning-center/personal-finance/year-end-money-checklist",
-   "why": "This can help clients who sold something at a gain this year. The sale should still fit the overall plan, and a tax professional should confirm the details."
+   "body": "The estimate comes from trading in Fed rate futures and rose from 83% after Wednesday’s inflation report. The Fed raised its rate to a range of 4% to 4.25% on December 9. Notes from that meeting, called minutes, are due Wednesday at 2 p.m. Eastern. The odds can change quickly.",
+   "date": "2026-12-24",
+   "dept": "markets",
+   "lead": true,
+   "short": "The Fed meets January 26 and 27. Notes from its December meeting come out Wednesday and may show how officials are leaning.",
+   "source": "Kitco",
+   "title": "Investors see an 85% chance of a January rate increase",
+   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
+   "why": "Another increase would help savers and make borrowing cost more. Bonds that retirees already own can lose value when rates rise, so expect questions about bond funds."
   },
   {
    "art": "health",
-   "body": "Most federal agencies are closed today under an executive order. Some Social Security offices are expected to open from 9 a.m. to 1 p.m., so call first. All of them are closed on Christmas Day. Most banks can open today, but some branches may close early, and deposits may not process until the next business day.",
-   "date": "2026-12-23",
+   "body": "Illinois moved its deadline after a possible cyberattack took nine state insurance marketplaces offline this month. The other five already had a December 31 date. In most other states, a plan chosen now starts February 1. Open enrollment ends January 15 in most states.",
+   "date": "2026-12-24",
    "dept": "benefits",
-   "short": "Some offices are open only from 9 a.m. to 1 p.m., and all are closed tomorrow.",
-   "source": "Quartz",
-   "title": "Check before visiting a Social Security office today",
-   "url": "https://qz.com/whats-open-and-closed-on-dec-24-and-dec-25",
-   "why": "Retirees who planned an in-person visit could make a wasted trip. Anyone moving money for a year-end deadline should allow extra time."
+   "short": "Illinois, Nevada, New Jersey, New Mexico, Oregon and Virginia accept sign-ups through December 31.",
+   "source": "Insurance Business",
+   "title": "Some states still offer January 1 health coverage",
+   "url": "https://www.insurancebusinessmag.com/us/news/benefits/nine-state-aca-marketplaces-went-down-during-open-enrollment--here-are-the-new-deadlines-601143.aspx",
+   "why": "This matters most to people who retired before 65 and buy their own coverage. Young professionals between jobs or working for themselves may need it too."
   },
   {
-   "art": "trades",
-   "body": "New homes sold at a yearly pace of 562,000 in November, the slowest since September 2022 and 25.8% below a year earlier. Economists had expected 650,000. The median price was $411,800, up 2.3%. Builders have about 10 months of homes for sale at the current pace.",
-   "date": "2026-12-23",
-   "dept": "trades",
-   "short": "Sales dropped 11.1% in November as mortgage rates stayed high.",
-   "source": "Reuters via Investing.com",
-   "title": "New home sales fall to a four-year low",
-   "url": "https://www.investing.com/news/economic-indicators/us-new-home-sales-drop-to-more-than-fouryear-low-in-november-5102594",
-   "why": "More unsold homes can give young buyers room to negotiate with builders. Pre-retirees who plan to sell and downsize may face more competition from new homes."
+   "art": "dome",
+   "body": "The Education Department offers the lower rate to borrowers with eligible federal Direct Loans who are already on automatic payments or who enroll by December 31. Parents who borrowed can qualify too. Borrowers sign up through their loan servicer and must stay enrolled to keep the discount.",
+   "date": "2026-12-24",
+   "dept": "policy",
+   "short": "Signing up for automatic payments lowers the rate by one percentage point through June 2028.",
+   "source": "Benzinga",
+   "title": "Student loan borrowers have until December 31 for a 1% rate cut",
+   "url": "https://www.benzinga.com/news/financing/26/12/64332125/millions-of-student-loan-borrowers-have-just-days-left-to-claim-1-interest-rate-discount-heres-how-to-lock-it-in-before-dec-31",
+   "why": "Young professionals with federal loans can save money with a few minutes of work. Pre-retirees who borrowed for a child’s college should check their own loans too."
+  },
+  {
+   "art": "shop",
+   "body": "The Employee Benefit Research Institute also found that 43% had a large surprise expense since retiring. Everyday costs, home or car repairs and health care were the most common causes. Half had faced at least one scam attempt in the past two years, and 16% of those people lost money.",
+   "date": "2026-12-07",
+   "dept": "economy",
+   "short": "In a survey of retirees ages 62 to 75, 52% had that much saved, down from 59% in 2024.",
+   "source": "InvestmentNews",
+   "title": "Only about half of retirees could cover three months of bills",
+   "url": "https://www.investmentnews.com/retirement-planning/retirees-facing-mounting-financial-pressures-as-emergency-savings-drop-and-fraud-risks-rise-ebri-finds/269334",
+   "why": "A cash reserve can keep a retiree from selling investments at a bad time. Asking about it is also an easy way to bring up scams."
+  },
+  {
+   "art": "market",
+   "body": "NerdWallet’s December 24 list shows top rates of 4.60% for six months, 4.85% for one year and 5.10% for five years. The highest rates often come from online banks. CDs usually charge a penalty for taking money out early, and rates can change at any time.",
+   "date": "2026-12-24",
+   "dept": "markets",
+   "short": "The national average savings rate is 0.43%, while some one-year CDs pay 4.85%.",
+   "source": "NerdWallet",
+   "title": "Top CD rates are near 5%, but the average saver earns far less",
+   "url": "https://www.nerdwallet.com/best/banking/cd-rates?trk=CDRU",
+   "why": "Retirees with a lot of cash in an ordinary savings account may be missing income. Money needed soon should still be easy to reach."
+  },
+  {
+   "art": "shop",
+   "body": "The National Association of Realtors says first-time buyers made up 22% of purchases in 2026, up from a record low of 21% last year. One in four used a family gift or loan, and one in ten used an inheritance. Other researchers put the typical age lower, at 32 to 35.",
+   "date": "2026-12-22",
+   "dept": "economy",
+   "short": "The median age matched last year’s record. In 1981 it was 29.",
+   "source": "WKMG ClickOrlando",
+   "title": "The typical first-time home buyer is still 40 years old",
+   "url": "https://www.clickorlando.com/news/local/2026/12/22/buying-your-first-home-at-40-the-american-dream-is-taking-longer-to-achieve/",
+   "why": "Young professionals may feel behind when they are not. Retirees who want to help a child or grandchild should first check what they can afford to give."
   }
  ],
  "talk": {
-  "q": "Is there anything you still want done for 2026, such as a required withdrawal, a Roth conversion, a gift or a sale at a loss?",
-  "why": "Only four business days are left after today's early close. One open question can bring up something the client assumed was already finished."
+  "q": "If a large bill came up tomorrow, which account would you use to pay it?",
+  "why": "Only about half of retirees in a recent survey could cover three months of expenses from savings. The answer shows whether a client has enough cash set aside before the new year."
  },
  "ticks": [
   {
-   "c": "+0.82%",
+   "c": "+0.71%",
    "d": 1,
    "n": "S&P 500",
-   "v": "7,378.44"
+   "v": "7,430.93"
   },
   {
-   "c": "+0.65%",
+   "c": "+0.86%",
    "d": 1,
    "n": "Dow",
-   "v": "50,106.46"
+   "v": "50,539.15"
   },
   {
-   "c": "+1.14%",
+   "c": "+0.63%",
    "d": 1,
    "n": "Nasdaq",
-   "v": "25,028.96"
+   "v": "25,187.15"
   },
   {
-   "c": "+0.44%",
+   "c": "+0.47%",
    "d": 1,
    "n": "Russell 2000",
-   "v": "2,688.78"
+   "v": "2,701.40"
   },
   {
-   "c": "up from 5.02%",
+   "c": "up from 5.03%",
    "d": 0,
    "n": "10-year yield",
-   "v": "5.03%"
+   "v": "5.04%"
   },
   {
-   "c": "down from 17.35",
+   "c": "down from 15.68",
    "d": 0,
    "n": "VIX",
-   "v": "15.68"
+   "v": "14.82"
   },
   {
    "c": "raised 0.25 on Dec 9",
@@ -202,5 +213,5 @@
    "v": "4–4.25%"
   }
  ],
- "updated": "6:17 AM ET"
+ "updated": "6:16 AM ET"
 }

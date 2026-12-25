@@ -1,77 +1,85 @@
 {
-  "date": "2026-12-24",
-  "updated": "6:17 AM ET",
-  "mood": "A short, quiet trading day, with stocks up this week and inflation still high",
+  "date": "2026-12-25",
+  "updated": "6:16 AM ET",
+  "mood": "Markets are closed for Christmas after a second straight winning week for stocks",
   "plain": [
     {
-      "q": "How did the market do yesterday?",
-      "a": "Stocks rose on Wednesday. The S&P 500 gained about 0.8% to 7,378, the Dow gained about 0.7% to 50,106 and the Nasdaq gained about 1.1%. Large technology companies recovered after falling on Tuesday. Stock futures were slightly higher early this morning."
-    },
-    {
       "q": "Are the markets open today?",
-      "a": "Yes, but only for part of the day. Stock markets close at 1 p.m. Eastern and bond markets are expected to close at 2 p.m. Both are closed tomorrow for Christmas and are due to reopen on Monday. Most banks can open today, though some branches may close early."
+      "a": "No. U.S. stock and bond markets are closed for Christmas and reopen on Monday. Trades and transfers requested today will wait until then. If something has to be finished by December 31, the working days left are Monday through Thursday of next week."
     },
     {
-      "q": "Is inflation getting better?",
-      "a": "Not much, according to yesterday’s report. Prices in November were 3.8% higher than a year ago, the same pace as in October. Without food and energy, the increase was 3.4%, up from October. The Fed’s goal is 2%, so inflation is still well above where it wants it to be."
+      "q": "How did stocks do this week?",
+      "a": "They rose for a second week in a row. The S&P 500 gained about 0.7% on Thursday to 7,431 and about 1.8% for the week. The Dow ended at 50,539 and the Nasdaq at 25,187. The S&P 500 is up about 8.6% this year, and it is still about 5% below its high from October."
     },
     {
-      "q": "What does that mean for interest rates?",
-      "a": "The Fed raised its rate on December 9 to a range of 4% to 4.25%. After yesterday’s report, investors still largely expect another increase in January, though nothing is decided. The 10-year Treasury yield ended Wednesday at 5.03%. Higher rates help savers and people buying new bonds, and they make borrowing cost more."
+      "q": "Is it safe to say the December drop is over?",
+      "a": "No one can know that. In mid-December the S&P 500 was nearly 12% below its high, and it has made back more than half of that. Quick moves in both directions are normal. What matters more is whether the money you need soon is kept out of the stock market."
     },
     {
-      "q": "What should I finish before the end of the year?",
-      "a": "Required withdrawals for 2026, Roth conversions and gifts to charity generally need to be done by December 31. After today, only four business days are left. If any of these apply to you, let’s start the paperwork now so there is time to fix a problem."
+      "q": "What are interest rates doing?",
+      "a": "They are still high. The 10-year Treasury yield ended Thursday at 5.04%, and the average 30-year mortgage rate rose to 7.21% this week. The Fed’s rate is 4% to 4.25%, and investors largely expect another increase in January, though nothing is decided. Higher rates help savers and make borrowing cost more."
+    },
+    {
+      "q": "What will change for me in January?",
+      "a": "Social Security payments go up 3.6%, and the standard Medicare Part B premium rises to $209.40 a month. Limits on 401(k) contributions go up too. If your income or spending is changing in the new year, it’s a good time to update your plan."
     }
   ],
   "headlines": [
     {
-      "title": "A key inflation measure is the highest since 2023",
-      "source": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
-      "what": "Prices without food and energy rose 3.4% in November from a year earlier, a little more than economists expected. Including food and energy, prices rose 3.8%. The Fed’s goal is 2%.",
-      "ask": "“Is my money going to keep up with rising prices?”",
-      "say": "“That’s an important question, especially when you’re living on your savings. Social Security goes up 3.6% in January, which helps with part of it. Let’s look at what you actually spend and check that your plan leaves room for higher costs over time.”",
-      "avoid": "Saying inflation has peaked, or that any one investment will protect against it."
+      "title": "Stocks finish a second straight winning week",
+      "source": "Associated Press via Click2Houston",
+      "url": "https://www.click2houston.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/",
+      "what": "The S&P 500 rose 0.7% in a shortened session on Thursday and is now within 5% of its record high. It had been nearly 12% below that high the week before.",
+      "ask": "“I got nervous and sold some. Should I get back in now?”",
+      "say": "“A lot of people felt nervous this month, so you’re not alone. Let’s not decide based on one good week. Let’s look at when you’ll need this money and how much movement you’re comfortable with, and then choose a plan you can stick with.”",
+      "avoid": "Telling the client they made a mistake, or that stocks will reach a new high soon."
     },
     {
-      "title": "The U.S. and China extend their trade truce to July 10",
-      "source": "Associated Press via KSAT",
-      "url": "https://ksat.com/business/2026/12/24/shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks",
-      "what": "The truce was due to end on January 10 and will now run for six more months. A separate bill to tighten China’s access to advanced computer chips is still waiting for the president’s decision, and China has signaled it could respond.",
-      "ask": "“Does this mean the trade fight is over?”",
-      "say": "“It gives both sides more time, and it doesn’t settle everything. We can’t know how the talks will turn out. Your investments are spread across many companies and countries so that no single agreement decides how you do.”",
-      "avoid": "Taking a political side, or predicting how markets will react to the next step."
+      "title": "The president says he will sign limits on AI chip sales to China",
+      "source": "ABC News",
+      "url": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009",
+      "what": "Congress passed the bill without opposition. It would bar sales of the most advanced AI chips to companies inside China. The president had warned that it could push technology stocks down, and no signing was confirmed as of early this morning.",
+      "ask": "“Will this hurt my technology funds?”",
+      "say": "“It could affect some chip companies, and it’s hard to know how much. A diversified fund owns many businesses, so one law usually isn’t the whole story. Let’s check how much of your money is in technology and whether that still feels right.”",
+      "avoid": "Predicting how chip stocks will react, or sharing a political opinion."
     },
     {
-      "title": "Medicare proposal could enroll some new members automatically",
-      "source": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/economy/article/trump-administration-proposes-auto-enrolling-new-retirees-in-medicare-advantage-plans-160706663.html",
-      "what": "Under a proposed rule, people turning 65 with employer or marketplace coverage could be moved into a Medicare Advantage plan from the same insurer. They would get at least 60 days’ notice and could opt out. It could start as soon as 2028.",
-      "ask": "“Will I be put into a plan I didn’t choose?”",
-      "say": "“Nothing has changed today. This is only a proposal, and it is aimed at people who are new to Medicare. If you’re getting close to 65, let’s put your enrollment dates on the calendar and connect you with a licensed Medicare counselor to compare your choices.”",
-      "avoid": "Describing the proposal as final, or telling a client which type of Medicare coverage to pick."
+      "title": "A larger Social Security check, with a larger Medicare premium",
+      "source": "AOL",
+      "url": "https://www.aol.com/articles/seniors-face-5-changes-social-194529000.html",
+      "what": "The average retirement benefit goes up about $75 a month in 2027, to $2,170. The standard Medicare Part B premium goes up $6.50 a month, to $209.40, and the yearly Part B deductible rises to $292.",
+      "ask": "“How much of the raise will I really keep?”",
+      "say": "“For someone with the average benefit and the standard premium, it works out to about $68 more a month before taxes. Yours may be different, especially if you pay a higher premium because of your income. Your benefit notice shows the exact amount, so let’s look at it together.”",
+      "avoid": "Quoting an exact payment without seeing the client’s own notice."
     },
     {
-      "title": "Oil falls more than 3% as fears of new strikes on Iran ease",
-      "source": "Rigzone",
-      "url": "https://www.rigzone.com/news/oil_falls_as_trump_eases_iran_strike_fears-23-dec-2026-185394-article",
-      "what": "U.S. oil settled at $81.29 a barrel and international oil at $90.65 on Wednesday, after the president signaled no near-term plans to resume strikes on Iran. International oil had risen about 13% over the previous five days.",
-      "ask": "“Will gas finally get cheaper?”",
-      "say": "“It already has a little. AAA’s national average was $3.35 a gallon on Wednesday, down 28 cents from a month ago. Oil has been moving a lot from day to day, so I’d keep some room in the budget and not count on a certain price.”",
-      "avoid": "Predicting gas prices or what happens next in the Middle East."
+      "title": "Holiday shoppers spent 5.7% more than last year",
+      "source": "Mastercard",
+      "url": "https://www.mastercard.com/us/en/news-and-trends/press/2026/december/holiday-retail-2026-spending-pulse.html",
+      "what": "The early estimate covers November 1 through December 20 and leaves out cars and gas. It is not adjusted for inflation, so part of the increase comes from higher prices.",
+      "ask": "“If everyone is spending, is the economy really that bad?”",
+      "say": "“People are still spending, and that supports the economy. Some of that increase is just higher prices, though. What matters most is your own budget. If the holidays cost more than you planned, we can work that into January.”",
+      "avoid": "Using one spending report to say the economy is safe or in trouble."
     },
     {
-      "title": "Big technology stocks bounce back after Tuesday’s drop",
-      "source": "Motley Fool via Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-231010383.html",
-      "what": "Nvidia rose 4.4% on Wednesday after falling the day before. Reports of a very large chip order and doubts that the chip export bill will be signed helped shares of technology companies recover.",
-      "ask": "“Did I miss my chance to buy?”",
-      "say": "“Swings like this can make it feel as though you have to act fast, and you don’t. You may already own these companies through your funds. Let’s check how much you have before we talk about adding any more.”",
-      "avoid": "Suggesting a specific stock, or saying that the worst is over."
+      "title": "Mortgage rates climb to 7.21%",
+      "source": "Freddie Mac",
+      "url": "https://www.globenewswire.com/news-release/2026/12/24/3427322/0/en/mortgage-rates-average-7-21.html",
+      "what": "The average 30-year mortgage rate rose from 7.15% a week ago. It was 6.18% at this time last year. The average 15-year rate is 6.59%.",
+      "ask": "“Should my kids wait for lower rates before they buy a home?”",
+      "say": "“Nobody can promise that rates will be lower later. A better place to start is what payment fits their budget, how long they expect to stay and how much savings they’d have left afterward. If you’re thinking of helping, let’s make sure it doesn’t strain your own plan.”",
+      "avoid": "Predicting mortgage rates, or saying they can always refinance later."
     }
   ],
   "whatsnew": [
+    {
+      "area": "Taxes",
+      "title": "IRS expects slightly fewer refunds in 2027",
+      "detail": "The IRS projects about 113 million individual refunds, roughly 900,000 fewer than its estimate for 2026. It says paycheck withholding is catching up with recent tax law changes. It did not project refund amounts, so clients should not count on a refund the size of last season’s.",
+      "effective": "2027 filing season; reported December 24, 2026",
+      "source": "CPA Practice Advisor",
+      "url": "https://cpapracticeadvisor.com/2026/12/24/irs-projects-fewer-tax-refunds-in-2027/196746"
+    },
     {
       "area": "Tax credits",
       "title": "IRS issues first guidance on the new scholarship donation credit",
@@ -97,12 +105,20 @@
       "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
     },
     {
-      "area": "Compliance",
-      "title": "FINRA will allow some projections in client communications",
-      "detail": "An amended Rule 2210 lets broker-dealers show projected performance or targeted returns if they meet conditions, such as written procedures and clear explanations of assumptions and risks. FINRA said projections generally should not go to a mass retail audience. Do not use any until compliance tells you how your firm will apply the rule.",
-      "effective": "February 1, 2027",
-      "source": "Cleary Gottlieb",
-      "url": "https://www.clearygottlieb.com/news-and-insights/publication-listing/finra-relaxes-rules-on-performance-projections-and-targeted-returns-in-broker-dealer-marketing"
+      "area": "Social Security",
+      "title": "Claiming ages are getting new names",
+      "detail": "A law signed November 20 changes the words Social Security uses. Age 62 becomes the “minimum monthly benefit age,” full retirement age becomes the “standard monthly benefit age,” and 70 becomes the “maximum monthly benefit age.” Benefit amounts and claiming rules stay the same. Clients may see old and new terms side by side for a while.",
+      "effective": "Agency materials must be updated by November 20, 2027",
+      "source": "Government Executive",
+      "url": "https://www.govexec.com/pay-benefits/2026/12/social-security-changes-retirement-plans/417706/"
+    },
+    {
+      "area": "Workplace plans",
+      "title": "New DOL rule on how 401(k) investments are chosen",
+      "detail": "The rule gives employers an optional process for choosing plan investments, based on performance, fees, liquidity, valuation, benchmarks and complexity. Following it helps show they acted with care. It does not require any plan to add private investments or digital assets. Clients who see new choices should look at costs and how easily they can get money out.",
+      "effective": "February 16, 2027",
+      "source": "Eversheds Sutherland",
+      "url": "https://www.eversheds-sutherland.com/en/united-states/insights/dol-issues-final-rule-on-401k-investment-selection-and-alternative-assets"
     },
     {
       "area": "Retirement",
@@ -111,22 +127,6 @@
       "effective": "January 1, 2027",
       "source": "IRS",
       "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
-    },
-    {
-      "area": "Social Security",
-      "title": "3.6% cost-of-living raise for 2027",
-      "detail": "The largest increase in five years. The taxable wage maximum rises to $192,300, and the earnings test limit before full retirement age is $25,560.",
-      "effective": "January 2027 payments",
-      "source": "SSA",
-      "url": "https://www.ssa.gov/cola/factsheets/2027.html"
-    },
-    {
-      "area": "Medicare",
-      "title": "Part B premium rises to $209.40 a month",
-      "detail": "Up from $202.90 in 2026. The Part A hospital deductible rises to $1,776. Clients will see the premium taken out of their Social Security check, which eats part of the COLA.",
-      "effective": "January 2027",
-      "source": "Milliman summary of CMS",
-      "url": "https://www.milliman.com/en/insight/2027-health-plan-limits-aca-medicare-premiums-deductibles"
     },
     {
       "area": "Estate and gifts",
@@ -138,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Explaining why a raise can still feel like falling behind",
+    "focus": "Talking about higher CD rates without rushing the client",
     "term": {
-      "t": "Purchasing power",
-      "b": "This is how much your money can actually buy. When prices rise faster than income, purchasing power falls even though the dollar amount is the same or higher. At 3.8% inflation, something that cost $100 a year ago costs about $103.80 today. It matters most to retirees whose pension or withdrawals stay fixed."
+      "t": "CD ladder",
+      "b": "This means splitting money among several CDs that end at different times, such as one, two and three years. As each one ends, the client can spend the money or put it into a new CD. It gives regular access to cash and avoids locking everything in at one rate. Taking money out of a CD early usually costs a penalty."
     },
-    "drill": "In 60 seconds, explain purchasing power to a retiree using one everyday example, such as groceries or a utility bill. Use the 3.8% figure once, and do not predict where inflation goes next.",
-    "model": "“Think about a cart of groceries that cost $100 last year. If prices went up 3.8%, that same cart is about $104 now. If your income stayed the same, you’d have to leave something on the shelf. That is what we mean by losing purchasing power. Your own costs may rise faster or slower than the average, so let’s start with what you really spend and see which parts of your income go up over time and which don’t.”",
-    "roleplay": "A 72-year-old client says: “Social Security is giving me 3.6%, but everything costs more and Medicare is going up too. Why do I bother?” Practice: acknowledge the frustration, explain that the Medicare Part B premium usually comes out of the check, ask which bills have gone up the most, separate income that adjusts for inflation from income that does not, and offer a spending review in January.",
+    "drill": "In 60 seconds, explain a CD ladder to a retiree with $60,000 in a savings account. Use three equal parts, mention the early withdrawal penalty, and do not say where rates are going.",
+    "model": "“Let’s say you have $60,000 that you don’t need right away. You could put $20,000 in a one-year CD, $20,000 in a two-year and $20,000 in a three-year. Each year one of them ends, and you decide whether to use the money or put it into a new CD. The trade-off is that taking money out early usually costs a penalty, so we’d keep your emergency money somewhere easier to reach. Would it help to look at which bills are coming up first?”",
+    "roleplay": "A 68-year-old client says: “I saw a bank offering 5% on a CD. Why don’t I just put everything there?” Practice: agree that the rate is worth a look, ask what the money is for and when it is needed, explain the early withdrawal penalty and FDIC limits ($250,000 per depositor, per bank, for each type of account ownership), talk about rising prices over a long retirement, and offer to compare choices side by side.",
     "read": {
-      "title": "BEA: Personal Income and Outlays, November 2026",
-      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+      "title": "NerdWallet: Best CD rates of December 2026",
+      "url": "https://www.nerdwallet.com/best/banking/cd-rates?trk=CDRU"
     }
   }
 }
