@@ -7,12 +7,12 @@
   },
   {
    "date": "2026-12-31",
-   "note": "Start Monday. Stock gifts count when they reach the charity's account",
-   "what": "Last day for 2026 charitable gifts and Roth conversions"
+   "note": "Start today. IRA companies may set earlier cutoffs, and stock gifts count when they reach the charity's account",
+   "what": "Last day for 2026 Roth conversions and charitable gifts"
   },
   {
    "date": "2026-12-31",
-   "note": "401(k), 403(b) and governmental 457 plans",
+   "note": "401(k), 403(b) and governmental 457 plans. IRA contributions can wait until April 15, 2027",
    "what": "Last day for 2026 paycheck contributions"
   },
   {
@@ -26,28 +26,28 @@
    "what": "First day to switch Medicare Advantage plans"
   },
   {
-   "date": "2026-12-25",
-   "note": "They reopen Monday, December 28",
-   "what": "US markets closed for Christmas"
-  },
-  {
    "date": "2026-12-30",
    "note": "2:00 PM ET",
    "what": "Minutes from the Fed's December meeting"
   },
   {
    "date": "2027-01-01",
-   "note": "New contribution limits and Medicare costs take effect",
+   "note": "Stocks trade a full day Thursday; bond trading ends early, at 2:00 PM ET. Both reopen Monday, January 4",
    "what": "US markets closed for New Year's Day"
+  },
+  {
+   "date": "2027-01-05",
+   "note": "10:00 AM ET. The monthly jobs report follows on Friday, January 8",
+   "what": "Reports on job openings and manufacturing"
   }
  ],
- "date": "2026-12-25",
- "gaps": "Sources disagreed on Thursday's closing price for U.S. oil, so it is left out, and no confirmed signing of the retirement corrections bill (H.R. 11373) or the chip export bill was found as of this morning.",
+ "date": "2026-12-28",
+ "gaps": "Sources gave different prices for Brent, the global oil benchmark, so only U.S. oil is quoted, and no confirmed signing of the retirement corrections bill (H.R. 11373) was found as of this morning.",
  "learn": {
-  "b": "A correction is a drop of 10% or more from a recent high. The S&P 500 was nearly 12% below its high in mid-December, so it met that definition, and it is now about 5% below. A drop of 20% or more is usually called a bear market. Neither word tells you what happens next.",
-  "t": "Concept of the day: market correction"
+  "b": "Fed minutes are the written summary of what officials discussed at their last meeting. They come out about three weeks later, so they describe the past. Investors read them for hints about whether officials agree and what could change their minds. They do not announce a new decision, and markets can still move when they are released.",
+  "t": "Concept of the day: Fed minutes"
  },
- "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a shortened session. Markets are closed today. Fed rate set Dec 9.",
+ "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a shortened session. Markets were closed Friday and reopen today. Fed rate set Dec 9.",
  "sectorNote": "",
  "sectors": [],
  "sp5": [
@@ -75,99 +75,99 @@
  "stories": [
   {
    "art": "sail",
-   "body": "Most required withdrawals from traditional IRAs and 401(k)s are due December 31. Clients who turned 73 this year may wait until April 1, 2027 for the first one only. Roth conversions and gifts to charity for 2026 share the same December 31 date. Paperwork sent today will likely wait until Monday.",
-   "date": "2026-12-17",
+   "body": "People 73 and older must take this year’s withdrawal, though those who turned 73 in 2026 may wait until April 1, 2027. From age 70½, a gift sent straight from an IRA to charity can count toward it, up to $111,000. Investment losses can offset up to $3,000 of other income.",
+   "date": "2026-12-20",
    "dept": "benefits",
    "lead": true,
-   "short": "Required withdrawals, Roth conversions and most charitable gifts must be done by Thursday, December 31. Markets reopen Monday.",
-   "source": "ThinkAdvisor",
-   "title": "Four working days are left to finish 2026 business",
-   "url": "https://thinkadvisor.com/tax-facts/2026/12/17/final-reminder-on-2026-rmds-december-31-is-the-deadline/",
-   "why": "A missed withdrawal can bring a tax penalty for retirees. Use today to list who still has something open, so those calls come first on Monday morning."
-  },
-  {
-   "art": "dome",
-   "body": "The January SSI payment arrives December 31. So does the January Social Security payment for people who started benefits before May 1997 or who also get SSI. Everyone else is paid by birth date: January 13 for the 1st to 10th, January 20 for the 11th to 20th, and January 27 for the rest.",
-   "date": "2026-12-09",
-   "dept": "benefits",
-   "lead": true,
-   "short": "SSI and some Social Security payments come early because of the holiday. Most retirees see their raise on January 13, 20 or 27.",
-   "source": "Parade",
-   "title": "Some January benefit payments arrive on December 31",
-   "url": "https://parade.com/news/social-security-higher-payment-dates-2027",
-   "why": "Retirees may think an early payment is extra money, or worry that theirs is late. Knowing the dates helps them plan bills for January."
+   "short": "Required withdrawals, Roth conversions, gifts from an IRA to charity and tax-loss sales must be finished by Thursday, December 31.",
+   "source": "TheStreet via Yahoo Finance",
+   "title": "Four working days are left for 2026 tax moves",
+   "url": "https://finance.yahoo.com/economy/policy/articles/fidelitys-final-2026-warning-anyone-184700467.html",
+   "why": "A missed withdrawal can bring a 25% tax penalty, or 10% if fixed within two years. Call clients with something still open today, because transfers take time."
   },
   {
    "art": "market",
-   "body": "The estimate comes from trading in Fed rate futures and rose from 83% after Wednesday’s inflation report. The Fed raised its rate to a range of 4% to 4.25% on December 9. Notes from that meeting, called minutes, are due Wednesday at 2 p.m. Eastern. The odds can change quickly.",
-   "date": "2026-12-24",
+   "body": "The Fed raised its rate to a range of 4% to 4.25% on December 9 and suggested more increases next year. The notes, called minutes, show how officials saw the decision. The 10-year Treasury yield is close to 5%. The Fed next meets January 26 and 27.",
+   "date": "2026-12-28",
    "dept": "markets",
    "lead": true,
-   "short": "The Fed meets January 26 and 27. Notes from its December meeting come out Wednesday and may show how officials are leaning.",
-   "source": "Kitco",
-   "title": "Investors see an 85% chance of a January rate increase",
-   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
-   "why": "Another increase would help savers and make borrowing cost more. Bonds that retirees already own can lose value when rates rise, so expect questions about bond funds."
+   "short": "Notes from the December meeting come out Wednesday at 2 p.m. Eastern. Investors expect at least two more rate increases in 2027.",
+   "source": "Investing.com",
+   "title": "Wednesday’s Fed notes may hint at January",
+   "url": "https://ca.investing.com/news/economy-news/five-things-to-watch-in-markets-in-the-week-ahead-5029292",
+   "why": "Higher rates help savers and people buying new CDs or bonds. They can lower the value of bond funds retirees already own and make loans more expensive for younger clients."
   },
   {
    "art": "health",
-   "body": "Illinois moved its deadline after a possible cyberattack took nine state insurance marketplaces offline this month. The other five already had a December 31 date. In most other states, a plan chosen now starts February 1. Open enrollment ends January 15 in most states.",
-   "date": "2026-12-24",
+   "body": "The standard Part B premium is $209.40 a month in 2027. The higher amounts are based on tax returns for 2025. People whose income has dropped because of a life change, such as divorce or the death of a spouse, can ask Social Security to lower the amount.",
+   "date": "2026-11-18",
    "dept": "benefits",
-   "short": "Illinois, Nevada, New Jersey, New Mexico, Oregon and Virginia accept sign-ups through December 31.",
-   "source": "Insurance Business",
-   "title": "Some states still offer January 1 health coverage",
-   "url": "https://www.insurancebusinessmag.com/us/news/benefits/nine-state-aca-marketplaces-went-down-during-open-enrollment--here-are-the-new-deadlines-601143.aspx",
-   "why": "This matters most to people who retired before 65 and buy their own coverage. Young professionals between jobs or working for themselves may need it too."
+   "lead": true,
+   "short": "Single people with 2025 income above $112,000, and couples above $224,000, will pay $293.10 to $711.80 a month each for Part B.",
+   "source": "MOAA",
+   "title": "Higher-income retirees will pay more for Medicare in January",
+   "url": "https://www.moaa.org/content/publications-and-media/news-articles/2026-news-articles/benefits/what-youll-pay-for-medicare-part-b-in-2027/",
+   "why": "A large withdrawal, Roth conversion or property sale can raise Medicare costs two years later. Income from a conversion done this week would count toward 2028 premiums."
   },
   {
    "art": "dome",
-   "body": "The Education Department offers the lower rate to borrowers with eligible federal Direct Loans who are already on automatic payments or who enroll by December 31. Parents who borrowed can qualify too. Borrowers sign up through their loan servicer and must stay enrolled to keep the discount.",
+   "body": "The gift must be made by December 31. Donated clothing, stock and gifts to donor-advised funds do not count toward this deduction. Gifts of $250 or more generally need a written receipt from the charity. For someone in the 22% tax bracket, a $1,000 gift could save up to $220.",
    "date": "2026-12-24",
    "dept": "policy",
-   "short": "Signing up for automatic payments lowers the rate by one percentage point through June 2028.",
-   "source": "Benzinga",
-   "title": "Student loan borrowers have until December 31 for a 1% rate cut",
-   "url": "https://www.benzinga.com/news/financing/26/12/64332125/millions-of-student-loan-borrowers-have-just-days-left-to-claim-1-interest-rate-discount-heres-how-to-lock-it-in-before-dec-31",
-   "why": "Young professionals with federal loans can save money with a few minutes of work. Pre-retirees who borrowed for a child’s college should check their own loans too."
+   "short": "For 2026, people who take the standard deduction can deduct up to $1,000 in cash gifts, or $2,000 for couples.",
+   "source": "Fortune",
+   "title": "Cash gifts to charity can now lower taxes without itemizing",
+   "url": "https://fortune.com/2026/12/24/year-end-money-moves-credit-card-rate-401k-fsa-charity/",
+   "why": "Many retirees no longer itemize and assume their giving does not help at tax time. Young professionals who take the standard deduction can use this too."
   },
   {
    "art": "shop",
-   "body": "The Employee Benefit Research Institute also found that 43% had a large surprise expense since retiring. Everyday costs, home or car repairs and health care were the most common causes. Half had faced at least one scam attempt in the past two years, and 16% of those people lost money.",
-   "date": "2026-12-07",
-   "dept": "economy",
-   "short": "In a survey of retirees ages 62 to 75, 52% had that much saved, down from 59% in 2024.",
-   "source": "InvestmentNews",
-   "title": "Only about half of retirees could cover three months of bills",
-   "url": "https://www.investmentnews.com/retirement-planning/retirees-facing-mounting-financial-pressures-as-emergency-savings-drop-and-fraud-risks-rise-ebri-finds/269334",
-   "why": "A cash reserve can keep a retiree from selling investments at a bad time. Asking about it is also an easy way to bring up scams."
+   "body": "In a common version, a thief uses stolen personal details to open an account at another firm, transfers the real customer’s investments there, then sells them and sends the money out. FINRA says the full size of the problem is hard to measure. Comments are due February 10, 2027.",
+   "date": "2026-12-10",
+   "dept": "policy",
+   "short": "FINRA is asking how to stop criminals from moving a customer’s investments to an account opened in the customer’s name.",
+   "source": "FINRA",
+   "title": "Thieves are using account transfers to steal investments",
+   "url": "https://www.finra.org/rules-guidance/notices/26-26",
+   "why": "Ask clients to turn on account alerts, open every statement and call right away about a transfer they did not request. Retirees with large balances have the most to lose."
+  },
+  {
+   "art": "dome",
+   "body": "Above that amount, Social Security holds back $1 for every $2 earned. A higher limit of $67,920 applies in the year someone reaches full retirement age, and there is no limit after that. Benefits held back are credited later through a higher monthly payment.",
+   "date": "2026-10-24",
+   "dept": "benefits",
+   "short": "The 2027 limit rises to $25,560 for people who collect benefits before full retirement age.",
+   "source": "Money Digest",
+   "title": "Working retirees can earn more before Social Security is held back",
+   "url": "https://www.moneydigest.com/2294621/social-security-2027-working-retirees-earnings-limit-1080-increase/",
+   "why": "Pre-retirees planning part-time work often think this money is lost for good. Knowing the limit helps them choose when to claim and how much to work."
+  },
+  {
+   "art": "sail",
+   "body": "The Saver’s Match equals up to 50% of the first $2,000 a person puts into an IRA or workplace plan. It shrinks as income rises. Money put in for 2026 does not count. Savers will claim it on their 2027 tax return, filed in 2028.",
+   "date": "2026-12-03",
+   "dept": "benefits",
+   "short": "Lower- and middle-income workers can get up to $1,000 a year added to their retirement savings.",
+   "source": "IRS",
+   "title": "A new federal match for retirement savers starts January 1",
+   "url": "https://www.irs.gov/newsroom/irs-reminder-savers-match-begins-in-2027",
+   "why": "High earners will not qualify, but clients’ adult children who are starting out might. It is a helpful topic to raise when talking with the whole family."
   },
   {
    "art": "market",
-   "body": "NerdWallet’s December 24 list shows top rates of 4.60% for six months, 4.85% for one year and 5.10% for five years. The highest rates often come from online banks. CDs usually charge a penalty for taking money out early, and rates can change at any time.",
-   "date": "2026-12-24",
+   "body": "This year’s window runs from December 24 through January 5. Since 1950, stocks have gained in that stretch about 76% of the time, with an average gain of 1.25%. The past three years were losses, the longest such streak in that record.",
+   "date": "2026-12-21",
    "dept": "markets",
-   "short": "The national average savings rate is 0.43%, while some one-year CDs pay 4.85%.",
-   "source": "NerdWallet",
-   "title": "Top CD rates are near 5%, but the average saver earns far less",
-   "url": "https://www.nerdwallet.com/best/banking/cd-rates?trk=CDRU",
-   "why": "Retirees with a lot of cash in an ordinary savings account may be missing income. Money needed soon should still be easy to reach."
-  },
-  {
-   "art": "shop",
-   "body": "The National Association of Realtors says first-time buyers made up 22% of purchases in 2026, up from a record low of 21% last year. One in four used a family gift or loan, and one in ten used an inheritance. Other researchers put the typical age lower, at 32 to 35.",
-   "date": "2026-12-22",
-   "dept": "economy",
-   "short": "The median age matched last year’s record. In 1981 it was 29.",
-   "source": "WKMG ClickOrlando",
-   "title": "The typical first-time home buyer is still 40 years old",
-   "url": "https://www.clickorlando.com/news/local/2026/12/22/buying-your-first-home-at-40-the-american-dream-is-taking-longer-to-achieve/",
-   "why": "Young professionals may feel behind when they are not. Retirees who want to help a child or grandchild should first check what they can afford to give."
+   "short": "Stocks have often risen in the last five trading days of December and the first two of January, but not lately.",
+   "source": "Benzinga",
+   "title": "The “Santa Claus rally” has failed three years in a row",
+   "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64359718/santa-claus-rally-will-2026-break-3-year-losing-streak-historical-data-suggests-midterm-year-could-mean-yes",
+   "why": "Clients may hear this phrase on the news this week. A seven-day pattern is a fun fact, and it is no reason to change a retirement plan."
   }
  ],
  "talk": {
-  "q": "If a large bill came up tomorrow, which account would you use to pay it?",
-  "why": "Only about half of retirees in a recent survey could cover three months of expenses from savings. The answer shows whether a client has enough cash set aside before the new year."
+  "q": "Is there anything you meant to finish this year that we haven't done yet?",
+  "why": "Only four working days are left for required withdrawals, Roth conversions and gifts. A simple open question brings up forgotten items, such as an inherited IRA or a donation, while there is still time."
  },
  "ticks": [
   {
@@ -213,5 +213,5 @@
    "v": "4–4.25%"
   }
  ],
- "updated": "6:16 AM ET"
+ "updated": "6:17 AM ET"
 }

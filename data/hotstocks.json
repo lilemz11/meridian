@@ -1,7 +1,7 @@
 {
- "asOf": "2026-12-18",
+ "asOf": "2026-12-28",
  "note": "Write-ups are researched by hand and carry their own date. Prices and analyst targets refresh automatically on market days, are delayed, and are not live quotes. Check the source before using them with clients.",
- "market": "U.S. markets are closed Dec. 25 for Christmas. Stocks rose for a second straight week, with the S&P 500 up 0.7% on Dec. 24 and within about 5% of its October high. The Fed raised rates a quarter point on Dec. 9 to 4.00–4.25% and signaled more hikes in 2027. The president said on Dec. 24 that he will sign the bill limiting AI chip sales to China.",
+ "market": "Stock futures slipped early on Dec. 28 after U.S. strikes on Cuba, with S&P 500 futures down about 0.6%. The S&P 500 closed at 7,431 on Dec. 24, within about 5% of its October high. The president said on Dec. 27 that he will let limits on AI chip sales to China become law without signing them. Fed minutes are due Dec. 30, and markets are closed Jan. 1.",
  "stocks": [
   {
    "ticker": "NVDA",
@@ -12,7 +12,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Rose 0.7% to $141.83 on Dec. 24. The president said he will sign the bill limiting AI chip sales to China.",
+   "headline": "Closed at $141.83 on Dec. 24. The president now says AI chip limits on China will become law without his signature.",
    "price": 127.53,
    "priceDate": "2026-12-11",
    "street": {
@@ -65,12 +65,12 @@
    "bear": [
     "S&P Global cited weak internal controls and gave the rating a negative outlook.",
     "Federal and state authorities are investigating export compliance and management conduct.",
-    "The export bill would bar licenses to sell its advanced Blackwell chips to companies inside China."
+    "The export law would bar licenses for its advanced Blackwell chips to companies in China. Its older H200 chips could still be sold with notice to Congress."
    ],
    "pending": [
     [
-     "No date set",
-     "President has said he will sign the chip export bill"
+     "About Jan 1, 2027",
+     "Chip export limits expected to become law without a signature"
     ],
     [
      "Ongoing",
@@ -84,12 +84,16 @@
    "client": "Many clients own a lot of this through index funds and tech ETFs without realizing it. It's a good moment to check concentration rather than react to headlines.",
    "sources": [
     [
-     "Motley Fool, Dec 24",
-     "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+     "ABC News, Dec 27 (export bill)",
+     "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
     ],
     [
-     "ABC News, Dec 24 (export bill)",
-     "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+     "StockAnalysis, Dec 27 (bill timing)",
+     "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/"
+    ],
+    [
+     "Motley Fool, Dec 24",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
     ],
     [
      "Motley Fool via Yahoo Finance, Dec 23",
@@ -100,7 +104,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
     ]
    ],
-   "written": "2026-12-25"
+   "written": "2026-12-28"
   },
   {
    "ticker": "MU",
@@ -110,7 +114,7 @@
     "Earnings",
     "Analyst calls"
    ],
-   "headline": "Fell after record results and again on Dec. 22, as export limits and two analyst downgrades weighed on it.",
+   "headline": "Closed at $760.19 on Dec. 24, about 39% below its 52-week high, as export limits and downgrades outweighed record results.",
    "price": 859.81,
    "priceDate": "2026-12-17",
    "street": {
@@ -157,7 +161,7 @@
    "why": "Most analysts rate it a Buy because AI servers need huge amounts of memory and results keep setting records. The debate is timing: memory is a boom-and-bust business, and some think prices peak in 2027.",
    "bull": [
     "Fiscal Q1 revenue of $63.6B and EPS of $39.93; data-center revenue up 778% year over year.",
-    "Guided next quarter to about $68B, another record.",
+    "Guided next quarter to about $68B, another record, and says supply should stay tight through 2028.",
     "Buyback raised by $36B, plus an $8.5B Apple supply deal."
    ],
    "bear": [
@@ -167,8 +171,8 @@
    ],
    "pending": [
     [
-     "No date set",
-     "President has said he will sign the chip export bill"
+     "About Jan 1, 2027",
+     "Chip export limits expected to become law without a signature"
     ],
     [
      "Mar 2027",
@@ -178,8 +182,16 @@
    "client": "The classic example of a great company in a cyclical industry. Useful for explaining why strong results don't always mean a rising stock.",
    "sources": [
     [
-     "ABC News, Dec 24 (export bill)",
-     "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+     "ABC News, Dec 27 (export bill)",
+     "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+    ],
+    [
+     "StockAnalysis, Dec 27 (bill timing)",
+     "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/"
+    ],
+    [
+     "Motley Fool, Dec 27",
+     "https://www.fool.com/investing/2026/12/27/why-micron-stock-could-soar-in-2027/"
     ],
     [
      "StreetInsider, Dec 22",
@@ -190,7 +202,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"
     ]
    ],
-   "written": "2026-12-25"
+   "written": "2026-12-28"
   },
   {
    "ticker": "AVGO",
@@ -200,7 +212,7 @@
     "Earnings",
     "Dividend"
    ],
-   "headline": "Slipped 0.3% to $398.38 on Dec. 24, a day after a 2.8% gain and an upgrade to Buy from Erste Group.",
+   "headline": "Closed at $398.38 on Dec. 24, up more than 13% for the quarter, after a rebound that followed its Dec. 9 earnings.",
    "price": 350.8,
    "priceDate": "2026-12-11",
    "street": {
@@ -253,7 +265,9 @@
    "bear": [
     "The Financial Times reported it agreed to back most of the financing for OpenAI's chip; neither company has confirmed it.",
     "The CFO said guarantees could grow from $1.5B to about $50B by the end of fiscal 2027.",
-    "Its five largest customers made up about half of fiscal 2026 revenue."
+    "Its five largest customers made up about half of fiscal 2026 revenue.",
+    "It expects adjusted gross margin to slip from 73% to about 71% as AI chip sales grow.",
+    "Filings show the CEO sold about $17.2M of stock on Dec. 21 and 23. No reason was given."
    ],
    "pending": [
     [
@@ -261,8 +275,8 @@
      "Dividend of 72¢ a share is paid"
     ],
     [
-     "No date set",
-     "President has said he will sign the chip export bill"
+     "About Jan 1, 2027",
+     "Chip export limits expected to become law without a signature"
     ],
     [
      "Mar 2027",
@@ -272,20 +286,24 @@
    "client": "An AI name that also pays a growing dividend. The financing news is a useful way to explain that a company can take on risk by backing its customers' borrowing.",
    "sources": [
     [
+     "Motley Fool, Dec 28",
+     "https://www.fool.com/investing/2026/12/28/broadcom-stock-is-headed-for-another-winning-fourth-quarter-history-says-what-tends-to-happen-after-new-year-s/"
+    ],
+    [
+     "24/7 Wall St., Dec 24 (CEO sales)",
+     "https://247wallst.com/investing/2026/12/24/broadcom-ceo-hock-tan-sells-17-million-of-avgo-stock-near-400/"
+    ],
+    [
+     "ABC News, Dec 27 (export bill)",
+     "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+    ],
+    [
      "Motley Fool, Dec 24",
      "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
     ],
     [
-     "ABC News, Dec 24 (export bill)",
-     "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
-    ],
-    [
      "Invezz, Dec 23",
      "https://invezz.com/news/2026/12/23/broadcom-stock-rises-as-this-analyst-upgrades-to-buy/"
-    ],
-    [
-     "Associated Press via KSAT, Dec 24",
-     "https://ksat.com/business/2026/12/24/shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks"
     ],
     [
      "BigGo Finance, Dec 22",
@@ -296,7 +314,7 @@
      "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"
     ]
    ],
-   "written": "2026-12-25"
+   "written": "2026-12-28"
   },
   {
    "ticker": "ANT",
@@ -307,7 +325,7 @@
     "Index add",
     "Analyst calls"
    ],
-   "headline": "Closed at a record $157.05 on Dec. 24, up 2.7%, after a 10.9% jump the day before.",
+   "headline": "Closed at a record $157.05 on Dec. 24. Up to 303 million more shares can be sold starting Jan. 5.",
    "price": 126.0,
    "priceDate": "2026-12-04",
    "street": {
@@ -370,17 +388,21 @@
    "bear": [
     "The price swings are large: two days of steep losses were followed by a gain of almost 11% and then a record close.",
     "A report by the research group METR said its internal controls were not enough to detect AI agents acting outside their limits.",
-    "About 303 million shares became eligible for sale on Dec. 15, with more expected in early January.",
-    "It had a $567 million operating loss in the third quarter, and a value of about $2 trillion assumes years of strong growth."
+    "About 303 million shares became eligible for sale on Dec. 15. Up to 303 million more follow on Jan. 5, and larger releases come later in 2027.",
+    "It had a $567 million operating loss in the third quarter, and a value above $2 trillion is about 61 times its past year of revenue."
    ],
    "pending": [
     [
      "Jan 5, 2027",
-     "Up to about 303 million more shares may become eligible for sale"
+     "Up to 303 million more shares become eligible for sale"
+    ],
+    [
+     "Jan 19 and Feb 2, 2027",
+     "Up to 354 million more shares each day"
     ],
     [
      "Early 2027",
-     "First earnings report as a public company"
+     "First earnings report as a public company; up to 1.7 billion shares become eligible soon after"
     ]
    ],
    "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
@@ -390,8 +412,12 @@
      "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/"
     ],
     [
-     "Admiral Markets (share release dates)",
-     "https://admiralmarkets.com/analytics/traders-blog/anthropic-stock-lock-up-expiry-january-february-2027"
+     "The Inference (share release dates)",
+     "https://theinference.org/article/47-billion-of-anthropic-stock-goes-free-on-january-5"
+    ],
+    [
+     "FinanceFeeds, Dec 27",
+     "https://financefeeds.com/anthropic-ant-stock-157-sunday-worth-more-than-meta-on-15-percent-of-sales-bull-165-bear-138/"
     ],
     [
      "Motley Fool, Dec 23",
@@ -411,7 +437,7 @@
     ]
    ],
    "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation.",
-   "written": "2026-12-25"
+   "written": "2026-12-28"
   },
   {
    "ticker": "SPCX",
@@ -422,7 +448,7 @@
     "Policy",
     "Retail buzz"
    ],
-   "headline": "Rose about 3% on Dec. 23 after the Starship rocket catch and a report of a $250 billion Nvidia chip order.",
+   "headline": "Closed at $155.15 on Dec. 24. Elon Musk said children who claim Trump Accounts late will also get two shares.",
    "price": 151.12,
    "priceDate": "2026-12-18",
    "street": {
@@ -473,16 +499,20 @@
    ],
    "why": "Most analysts rate it a Buy on Starlink's subscriber growth and its lead in launches. The $70 to $800 target range shows how differently they value long-dated businesses like satellite broadband and space infrastructure.",
    "bull": [
+    "Third-quarter revenue rose 161% to $14.6B, with a $4.4B profit compared with a loss a year earlier.",
     "Recovering both rocket stages is a step toward reusing them, which could lower launch costs.",
-    "Starlink is a growing, recurring-revenue business.",
-    "Dominant share of commercial launches."
+    "Starlink is a growing, recurring-revenue business; its segment's revenue rose about 70%."
    ],
    "bear": [
-    "Valuation rests on businesses that are years away from maturity.",
+    "At about $2.1 trillion, its value rests on businesses that are years away from maturity.",
     "It confirmed it capped Starlink speeds in Ukraine over drone use, which set off a political dispute in Washington.",
     "The New York Times reported it may buy about $250 billion of Nvidia chips, a very large expense; neither company has confirmed it."
    ],
    "pending": [
+    [
+     "No date set",
+     "Second transfer of donated shares to Trump Accounts"
+    ],
     [
      "About late Jan 2027",
      "Next Starship flight, TD Cowen expects"
@@ -498,6 +528,14 @@
    ],
    "client": "A household name many younger clients want to own, and some children now hold donated shares in Trump Accounts. Useful for discussing how much to hold in one high-expectation stock.",
    "sources": [
+    [
+     "Motley Fool, Dec 27",
+     "https://www.fool.com/investing/2026/12/27/fantastic-news-for-spacex-stock-investors/"
+    ],
+    [
+     "The College Investor, Dec 27 (donated shares)",
+     "https://thecollegeinvestor.com/96998/spacex-shares-late-trump-account-claims/"
+    ],
     [
      "Honolulu Star-Advertiser, Dec 23 (Starlink)",
      "https://www.staradvertiser.com/2026/12/23/breaking-news/spacex-says-it-capped-starlink-speeds-over-ukraine-drones/"
@@ -515,7 +553,7 @@
      "https://stockanalysis.com/stocks/spcx/forecast/"
     ]
    ],
-   "written": "2026-12-25"
+   "written": "2026-12-28"
   },
   {
    "ticker": "TSLA",
@@ -525,7 +563,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Delivered its first Cybercab to a private owner on Dec. 23 while regulators question how the car was certified.",
+   "headline": "Closed at $393.52 on Dec. 24. Analysts expect about 479,600 fourth-quarter deliveries when it reports in early January.",
    "price": 345.0,
    "priceDate": "2026-12-11",
    "street": {
@@ -572,18 +610,19 @@
    "why": "The Street is split almost evenly between Buy and Hold. Bulls pay for robotaxis, robots and energy storage; Hold-raters say the car business alone doesn't support the price. The $128 to $600 target range is one of the widest of any large company.",
    "bull": [
     "Sold 38,923 vehicles in Europe and the UK in November, up 71% from a year earlier.",
+    "The analysts’ forecast would put 2026 deliveries at about 1.8 million, up roughly 10% from 2025.",
     "JPMorgan expects customer-owned Cybercabs to add cars to the robotaxi network from the second quarter of 2027.",
     "Settled the dry-electrode battery lawsuit on Dec. 10."
    ],
    "bear": [
-    "Piper Sandler trimmed its Q4 delivery estimate, citing weak demand in China.",
+    "It needs about 483,900 deliveries this quarter to match its 2023 record, slightly more than analysts expect.",
     "Federal safety regulators ordered it to explain how a car with no steering wheel or pedals meets safety standards.",
     "SpaceX merger talks ended over valuation, and BNP Paribas sees downside to $268."
    ],
    "pending": [
     [
-     "Early Jan 2027",
-     "Q4 deliveries report"
+     "About Jan 2 to 4, 2027",
+     "Q4 deliveries report (date not yet confirmed)"
     ],
     [
      "Late Jan 2027",
@@ -596,6 +635,14 @@
    ],
    "client": "Often a big single-stock position for younger clients. A natural opening for a conversation about concentration and diversification.",
    "sources": [
+    [
+     "Motley Fool, Dec 24",
+     "https://www.fool.com/investing/2026/12/24/wall-street-expects-tesla-to-deliver-about-479-600-vehicles-in-q4-this-is-the-number-that-would-make-2026-a-record-year/"
+    ],
+    [
+     "Admiral Markets, Dec 23 (report date)",
+     "https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries"
+    ],
     [
      "Yahoo Finance, Dec 23",
      "https://finance.yahoo.com/markets/article/tesla-delivers-first-cybercab-to-private-individual-180521479.html"
@@ -610,7 +657,7 @@
     ]
    ],
    "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below.",
-   "written": "2026-12-24"
+   "written": "2026-12-28"
   },
   {
    "ticker": "NFLX",
@@ -620,7 +667,7 @@
     "Analyst calls",
     "News"
    ],
-   "headline": "Down more than 40% from its high; next test is the Jan. 21 earnings report and 2027 outlook.",
+   "headline": "Closed at $65.59 on Dec. 24, down about 30% this year. The next test is the Jan. 21 earnings report and 2027 outlook.",
    "price": 60.48,
    "priceDate": "2026-12-17",
    "street": {
@@ -664,10 +711,10 @@
      "Hold kept"
     ]
    ],
-   "why": "Still a Buy on balance because revenue and margins keep growing, but about a third of analysts say Hold after the ad business came in below plan. The stock looks cheap against its own history at about 17 times next year's expected earnings.",
+   "why": "Still a Buy on balance because revenue and margins keep growing, but about a third of analysts say Hold after the ad business came in below plan. The stock is priced much lower against its earnings than it was a year ago.",
    "bull": [
     "Q3 revenue up 12% to $12.9B; operating margin 34.6%, up from 28.2%.",
-    "Trades below Disney on next year's expected earnings.",
+    "Even after the cut, its 2026 ad-revenue outlook is well above the more than $1.5B it earned in 2025.",
     "Won U.S. rights to the 2030 and 2034 men's World Cups, which support advertising."
    ],
    "bear": [
@@ -677,12 +724,24 @@
    ],
    "pending": [
     [
+     "Jan 9, 2027",
+     "Streams an NFL Week 18 game"
+    ],
+    [
      "Jan 21, 2027",
      "Q4 earnings and 2027 outlook"
     ]
    ],
    "client": "A familiar brand that has fallen hard. Good for explaining the difference between a falling stock price and a weakening business.",
    "sources": [
+    [
+     "TheStreet, Dec 26",
+     "https://thestreet.com/investing/netflix-subscribers-face-a-surprising-216-question"
+    ],
+    [
+     "Motley Fool, Dec 23",
+     "https://www.fool.com/investing/2026/12/23/netflix-stock-has-lost-about-a-third-of-its-value-in-2026-here-s-where-i-think-it-finishes-2027/"
+    ],
     [
      "TheStreet, Dec 22",
      "https://www.thestreet.com/investing/stocks/netflix-stock-looks-cheap-but-theres-a-catch"
@@ -696,33 +755,33 @@
      "https://stockanalysis.com/stocks/nflx/forecast/"
     ]
    ],
-   "written": "2026-12-23"
+   "written": "2026-12-28"
   }
  ],
  "upcoming": [
   {
    "name": "OpenAI",
-   "when": "Expected 2027",
-   "detail": "Valued at $1.25 trillion in its latest private round (Wall Street Journal). Most-anticipated listing; high expectations already priced in.",
-   "source": "https://www.fool.com/investing/2026/12/09/spacex-and-anthropic-opened-the-ipo-floodgates-here-are-3-tech-ipos-to-watch-next/"
+   "when": "Possibly first half of 2027",
+   "detail": "Valued at $1.25 trillion in its latest private round. The Financial Times reported that fourth-quarter results missed its own targets and that it used $13.5 billion in cash in the latest quarter. No date is set.",
+   "source": "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html"
   },
   {
    "name": "Databricks",
-   "when": "Expected 2027",
-   "detail": "Data and AI platform used by about 70% of the Fortune 500. Reportedly in talks to raise at a $232 billion valuation (Bloomberg).",
-   "source": "https://www.fool.com/investing/2026/12/09/spacex-and-anthropic-opened-the-ipo-floodgates-here-are-3-tech-ipos-to-watch-next/"
+   "when": "Possibly 2027",
+   "detail": "Data and AI platform used by more than 20,000 organizations. Raised $4 billion in December at a $236 billion valuation, up from $190 billion in August. No listing is confirmed.",
+   "source": "https://www.thestar.com.my/tech/tech-news/2026/12/16/databricks-valued-at-236-billion-in-latest-funding-round"
   },
   {
    "name": "Canva",
-   "when": "Expected 2027",
-   "detail": "Design platform with over 220 million monthly users; valued at $42 billion at the start of 2026. AI tools are both an opportunity and a threat.",
-   "source": "https://www.fool.com/investing/2026/12/09/spacex-and-anthropic-opened-the-ipo-floodgates-here-are-3-tech-ipos-to-watch-next/"
+   "when": "Working toward 2027",
+   "detail": "Design platform whose second-quarter revenue rose about 25% to $921.9 million. Two valuations were cut in August, to $34.9 billion and $31 billion. No date is set.",
+   "source": "https://admiralmarkets.com/analytics/traders-blog/biggest-expected-ipos-2027"
   },
   {
-   "name": "American Barrick Gold (AGBC)",
-   "when": "On file, ready to launch",
-   "detail": "Carve-out of Barrick's North American gold assets, including the Nevada Gold Mines joint venture. December has been the quietest IPO month since 2016.",
-   "source": "https://weissratings.com/en/weiss-ratings-daily/ipo-market-2027-outlook-why-the-pipeline-is-loaded-after-a-quiet-december"
+   "name": "American Barrick Gold (ABGC)",
+   "when": "Filed Nov. 10, no date set",
+   "detail": "Carve-out of Barrick's North American gold assets, including the Nevada Gold Mines joint venture. It could raise up to $6 billion on the New York Stock Exchange. Gold is down more than 16% this year.",
+   "source": "https://www.renaissancecapital.com/Profile/ABGC/American-Barrick-Gold/IPO"
   }
  ]
 }

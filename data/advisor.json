@@ -1,77 +1,85 @@
 {
-  "date": "2026-12-25",
-  "updated": "6:16 AM ET",
-  "mood": "Markets are closed for Christmas after a second straight winning week for stocks",
+  "date": "2026-12-28",
+  "updated": "6:17 AM ET",
+  "mood": "Stocks are set to open a little lower after U.S. strikes on Cuba, with four trading days left in 2026",
   "plain": [
     {
-      "q": "Are the markets open today?",
-      "a": "No. U.S. stock and bond markets are closed for Christmas and reopen on Monday. Trades and transfers requested today will wait until then. If something has to be finished by December 31, the working days left are Monday through Thursday of next week."
+      "q": "Should I be worried about the strikes on Cuba?",
+      "a": "It’s natural to feel uneasy. Early this morning the U.S. struck military sites in Havana, and officials told CBS News that no further strikes were planned. S&P 500 futures were down about 0.6% before the open, which is a small move. News like this can change quickly, so we watch it, but it isn’t by itself a reason to change a long-term plan."
     },
     {
-      "q": "How did stocks do this week?",
-      "a": "They rose for a second week in a row. The S&P 500 gained about 0.7% on Thursday to 7,431 and about 1.8% for the week. The Dow ended at 50,539 and the Nasdaq at 25,187. The S&P 500 is up about 8.6% this year, and it is still about 5% below its high from October."
+      "q": "How is the stock market doing this year?",
+      "a": "The S&P 500 ended Thursday at 7,431, up about 8.5% for the year with four trading days to go. It has risen for two weeks in a row and is within 5% of its record high. Earlier this month it was nearly 12% below that high, so it has been a bumpy December."
     },
     {
-      "q": "Is it safe to say the December drop is over?",
-      "a": "No one can know that. In mid-December the S&P 500 was nearly 12% below its high, and it has made back more than half of that. Quick moves in both directions are normal. What matters more is whether the money you need soon is kept out of the stock market."
+      "q": "Is there still time to do anything for 2026?",
+      "a": "Yes, but not much. Thursday, December 31 is the last day for most required withdrawals, Roth conversions, gifts to charity and selling investments at a loss for this tax year. Contributions to an IRA can wait until April 15, 2027. If something is still open, today is the day to start it."
     },
     {
-      "q": "What are interest rates doing?",
-      "a": "They are still high. The 10-year Treasury yield ended Thursday at 5.04%, and the average 30-year mortgage rate rose to 7.21% this week. The Fed’s rate is 4% to 4.25%, and investors largely expect another increase in January, though nothing is decided. Higher rates help savers and make borrowing cost more."
+      "q": "Are prices still going up?",
+      "a": "Yes. One main measure of inflation showed prices up 3.8% in November from a year earlier, a little slower than October’s 3.9%. The Fed’s goal is 2%. That is why the Fed raised its rate this month and why many investors expect another increase in January, though nothing is decided."
     },
     {
-      "q": "What will change for me in January?",
-      "a": "Social Security payments go up 3.6%, and the standard Medicare Part B premium rises to $209.40 a month. Limits on 401(k) contributions go up too. If your income or spending is changing in the new year, it’s a good time to update your plan."
+      "q": "Will gas cost more because of the news?",
+      "a": "No one can say for sure. U.S. oil was about $81 a barrel early this morning, almost unchanged after the Cuba news. Oil is still more expensive than it was before the war with Iran began in February. If gas and heating bills are squeezing your budget, let’s look at it together."
     }
   ],
   "headlines": [
     {
-      "title": "Stocks finish a second straight winning week",
-      "source": "Associated Press via Click2Houston",
-      "url": "https://www.click2houston.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/",
-      "what": "The S&P 500 rose 0.7% in a shortened session on Thursday and is now within 5% of its record high. It had been nearly 12% below that high the week before.",
-      "ask": "“I got nervous and sold some. Should I get back in now?”",
-      "say": "“A lot of people felt nervous this month, so you’re not alone. Let’s not decide based on one good week. Let’s look at when you’ll need this money and how much movement you’re comfortable with, and then choose a plan you can stick with.”",
-      "avoid": "Telling the client they made a mistake, or that stocks will reach a new high soon."
+      "title": "U.S. strikes military targets in Cuba, and stock futures slip",
+      "source": "Associated Press via ABC News",
+      "url": "https://abcnews.com/US/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204695",
+      "what": "The president said the strikes destroyed a military facility and a naval shipyard in Havana’s port. S&P 500 futures were down 0.6% and Dow futures 0.3% early today, while oil barely moved.",
+      "ask": "“Should we move to cash until this settles down?”",
+      "say": "“I understand why you’d ask. We don’t know how this will develop, and markets can move quickly on news like this. Your plan already sets aside money for the near term. Let’s check that it still covers what you need, and then decide if anything really has to change.”",
+      "avoid": "Predicting what happens next, promising that markets will recover, or sharing a political opinion."
     },
     {
-      "title": "The president says he will sign limits on AI chip sales to China",
+      "title": "Limits on AI chip sales to China will become law without a signature",
       "source": "ABC News",
-      "url": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009",
-      "what": "Congress passed the bill without opposition. It would bar sales of the most advanced AI chips to companies inside China. The president had warned that it could push technology stocks down, and no signing was confirmed as of early this morning.",
-      "ask": "“Will this hurt my technology funds?”",
-      "say": "“It could affect some chip companies, and it’s hard to know how much. A diversified fund owns many businesses, so one law usually isn’t the whole story. Let’s check how much of your money is in technology and whether that still feels right.”",
-      "avoid": "Predicting how chip stocks will react, or sharing a political opinion."
+      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+      "what": "The president changed course on Sunday and said he won’t sign the bill but will let it become law, which is expected around January 1. It blocks sales of the most advanced AI chips, including Nvidia’s Blackwell line, to companies in China.",
+      "ask": "“Is this bad for the technology stocks in my funds?”",
+      "say": "“It could reduce sales for some chip companies, and no one knows yet by how much. Your funds likely own many kinds of businesses. Let’s look at how much of your money is in technology and whether you’re comfortable with that amount.”",
+      "avoid": "Saying the news is already priced in, or that chip stocks are a bargain."
     },
     {
-      "title": "A larger Social Security check, with a larger Medicare premium",
-      "source": "AOL",
-      "url": "https://www.aol.com/articles/seniors-face-5-changes-social-194529000.html",
-      "what": "The average retirement benefit goes up about $75 a month in 2027, to $2,170. The standard Medicare Part B premium goes up $6.50 a month, to $209.40, and the yearly Part B deductible rises to $292.",
-      "ask": "“How much of the raise will I really keep?”",
-      "say": "“For someone with the average benefit and the standard premium, it works out to about $68 more a month before taxes. Yours may be different, especially if you pay a higher premium because of your income. Your benefit notice shows the exact amount, so let’s look at it together.”",
-      "avoid": "Quoting an exact payment without seeing the client’s own notice."
+      "title": "Gold falls even as the news gets worse",
+      "source": "Business Recorder",
+      "url": "https://www.brecorder.com/news/40455588/gold-drops-1-as-fed-rate-hike-bets-firm-dollar-weigh",
+      "what": "Gold slipped about 1% to near $3,604 an ounce early today and is down more than 16% this year. A stronger dollar and the chance of another Fed rate increase outweighed the Cuba news.",
+      "ask": "“Isn’t gold supposed to go up when things get scary?”",
+      "say": "“Sometimes it does, but not always, and this year is a good example. Gold doesn’t pay interest, so it can be less appealing when savings and bonds pay more. If you own some, let’s talk about what job it’s doing in your plan.”",
+      "avoid": "Calling gold, or any other investment, safe."
     },
     {
-      "title": "Holiday shoppers spent 5.7% more than last year",
-      "source": "Mastercard",
-      "url": "https://www.mastercard.com/us/en/news-and-trends/press/2026/december/holiday-retail-2026-spending-pulse.html",
-      "what": "The early estimate covers November 1 through December 20 and leaves out cars and gas. It is not adjusted for inflation, so part of the increase comes from higher prices.",
-      "ask": "“If everyone is spending, is the economy really that bad?”",
-      "say": "“People are still spending, and that supports the economy. Some of that increase is just higher prices, though. What matters most is your own budget. If the holidays cost more than you planned, we can work that into January.”",
-      "avoid": "Using one spending report to say the economy is safe or in trouble."
+      "title": "Children who join Trump Accounts late may still get SpaceX shares",
+      "source": "The College Investor",
+      "url": "https://thecollegeinvestor.com/96998/spacex-shares-late-trump-account-claims/",
+      "what": "Elon Musk said children whose accounts were claimed after the first transfer will also get two shares, but no date has been set. The two shares were worth about $310 at Thursday’s close, and withdrawals are generally taxed as income.",
+      "ask": "“Can my grandchildren still get the free shares?”",
+      "say": "“Possibly. A parent or guardian should finish claiming the account first, because the shares only go to claimed accounts. There’s no fee, so be careful with anyone who asks for a payment or a password. And it’s one company’s stock, so its value can go up or down a lot.”",
+      "avoid": "Promising that a child will qualify or when shares will arrive, or giving an opinion on the stock."
     },
     {
-      "title": "Mortgage rates climb to 7.21%",
-      "source": "Freddie Mac",
-      "url": "https://www.globenewswire.com/news-release/2026/12/24/3427322/0/en/mortgage-rates-average-7-21.html",
-      "what": "The average 30-year mortgage rate rose from 7.15% a week ago. It was 6.18% at this time last year. The average 15-year rate is 6.59%.",
-      "ask": "“Should my kids wait for lower rates before they buy a home?”",
-      "say": "“Nobody can promise that rates will be lower later. A better place to start is what payment fits their budget, how long they expect to stay and how much savings they’d have left afterward. If you’re thinking of helping, let’s make sure it doesn’t strain your own plan.”",
-      "avoid": "Predicting mortgage rates, or saying they can always refinance later."
+      "title": "Inflation eases slightly to 3.8%, still well above the Fed’s goal",
+      "source": "Bloomberg via Advisor Perspectives",
+      "url": "https://www.advisorperspectives.com/articles/2026/12/23/us-consumer-spending-picks-up-inflation-gauge-slows",
+      "what": "Prices rose 3.8% in the year through November. Without food and energy, the increase was 3.4%. Spending rose 0.3% after inflation, and people saved a slightly smaller share of their income, 4.2%.",
+      "ask": "“My raise from Social Security is 3.6%. Am I falling behind?”",
+      "say": "“It depends on what you spend money on, because your costs may rise faster or slower than the average. Let’s compare last year’s bills with this year’s. Then we can see whether your income is keeping up and adjust if it isn’t.”",
+      "avoid": "Saying inflation is beaten, or that Social Security will always keep up with it."
     }
   ],
   "whatsnew": [
+    {
+      "area": "FINRA",
+      "title": "You get a 30-day cushion if this year’s FINRA training runs late",
+      "detail": "Regulatory Element continuing education is still due December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status today.",
+      "effective": "January 1, 2027; covers 2026 training still unfinished on December 31",
+      "source": "FINRA Regulatory Notice 26-29",
+      "url": "https://www.finra.org/rules-guidance/notices/26-29"
+    },
     {
       "area": "Taxes",
       "title": "IRS expects slightly fewer refunds in 2027",
@@ -89,14 +97,6 @@
       "url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-the-education-freedom-tax-credit"
     },
     {
-      "area": "Children’s savings",
-      "title": "IRS reopens comments on Trump Account rules",
-      "detail": "The proposed rules cover how accounts are opened, automatic enrollment by the Treasury, and gifts of stock. They are not final, so details may change. Expect questions from parents and grandparents now that donated shares are arriving.",
-      "effective": "Reopened December 18, 2026; comments due January 19, 2027",
-      "source": "Federal Register",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts"
-    },
-    {
       "area": "Retirement",
       "title": "SECURE 2.0 corrections still await a signature",
       "detail": "H.R. 11373 has passed both chambers. It would settle the RMD starting age at 73 for people born in 1959 and 75 for those born in 1960 or later, and fix wording on 529-to-Roth rollovers. No report of a signature was found as of this morning, so check its status before discussing it as law.",
@@ -105,12 +105,12 @@
       "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
     },
     {
-      "area": "Social Security",
-      "title": "Claiming ages are getting new names",
-      "detail": "A law signed November 20 changes the words Social Security uses. Age 62 becomes the “minimum monthly benefit age,” full retirement age becomes the “standard monthly benefit age,” and 70 becomes the “maximum monthly benefit age.” Benefit amounts and claiming rules stay the same. Clients may see old and new terms side by side for a while.",
-      "effective": "Agency materials must be updated by November 20, 2027",
-      "source": "Government Executive",
-      "url": "https://www.govexec.com/pay-benefits/2026/12/social-security-changes-retirement-plans/417706/"
+      "area": "FINRA",
+      "title": "Rules on showing projected returns will loosen in February",
+      "detail": "Brokerage firms will be able to share projected performance and target returns with suitable audiences if they explain the assumptions and risks and have written policies. Material meant for the general public generally will not qualify. Until your firm gives you approved material, keep projections out of client conversations.",
+      "effective": "February 1, 2027",
+      "source": "Gibson Dunn",
+      "url": "https://www.gibsondunn.com/new-broker-dealer-rules-new-opportunities-and-obligations-for-investment-advisers/"
     },
     {
       "area": "Workplace plans",
@@ -138,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Talking about higher CD rates without rushing the client",
+    "focus": "Staying calm and useful when a client calls about frightening news",
     "term": {
-      "t": "CD ladder",
-      "b": "This means splitting money among several CDs that end at different times, such as one, two and three years. As each one ends, the client can spend the money or put it into a new CD. It gives regular access to cash and avoids locking everything in at one rate. Taking money out of a CD early usually costs a penalty."
+      "t": "Safe haven",
+      "b": "This is an investment that people often buy when they feel worried, such as gold, U.S. Treasury bonds or the dollar. The name can mislead, because none of them goes up every time. Today gold fell while the dollar rose. It is better to describe what an investment has done and what its risks are than to call it safe."
     },
-    "drill": "In 60 seconds, explain a CD ladder to a retiree with $60,000 in a savings account. Use three equal parts, mention the early withdrawal penalty, and do not say where rates are going.",
-    "model": "“Let’s say you have $60,000 that you don’t need right away. You could put $20,000 in a one-year CD, $20,000 in a two-year and $20,000 in a three-year. Each year one of them ends, and you decide whether to use the money or put it into a new CD. The trade-off is that taking money out early usually costs a penalty, so we’d keep your emergency money somewhere easier to reach. Would it help to look at which bills are coming up first?”",
-    "roleplay": "A 68-year-old client says: “I saw a bank offering 5% on a CD. Why don’t I just put everything there?” Practice: agree that the rate is worth a look, ask what the money is for and when it is needed, explain the early withdrawal penalty and FDIC limits ($250,000 per depositor, per bank, for each type of account ownership), talk about rising prices over a long retirement, and offer to compare choices side by side.",
+    "drill": "In 60 seconds, answer “Should I sell because of Cuba?” Name the feeling first, give one fact about today’s market, ask one question about when the money is needed, and make no prediction.",
+    "model": "“I can hear that this is worrying you, and I’m glad you called. So far the market’s reaction has been small, though that can change. Before we decide anything, tell me what you’ll need from this account in the next year or two. If that money is already set aside, today’s news may not change much for you. If it isn’t, that’s worth fixing no matter what happens in Cuba.”",
+    "roleplay": "A 71-year-old client says: “First Iran, now Cuba. I want everything out of stocks today.” Practice: listen without interrupting, repeat the worry back, ask what the money is for, go over how much is already in cash and bonds, explain that selling in a regular account may bring taxes, and offer smaller steps. If the client still wants to sell, respect the decision, follow your firm’s process and write down the conversation.",
     "read": {
-      "title": "NerdWallet: Best CD rates of December 2026",
-      "url": "https://www.nerdwallet.com/best/banking/cd-rates?trk=CDRU"
+      "title": "Investing.com: Five things to watch in markets in the week ahead",
+      "url": "https://ca.investing.com/news/economy-news/five-things-to-watch-in-markets-in-the-week-ahead-5029292"
     }
   }
 }
