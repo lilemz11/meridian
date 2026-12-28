@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T16:34:40+00:00",
+ "generated": "2026-12-28T20:11:50+00:00",
  "source": "Federal Reserve Bank of St. Louis (FRED)",
  "errors": [],
  "requested": [
@@ -12925,6 +12925,10 @@
     ],
     [
      "2026-12-24",
+     0.85
+    ],
+    [
+     "2026-12-28",
      0.85
     ]
    ]
