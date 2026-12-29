@@ -1,7 +1,7 @@
 {
  "asOf": "2026-12-28",
  "note": "Write-ups are researched by hand and carry their own date. Prices and analyst targets refresh automatically on market days, are delayed, and are not live quotes. Check the source before using them with clients.",
- "market": "Stock futures slipped early on Dec. 28 after U.S. strikes on Cuba, with S&P 500 futures down about 0.6%. The S&P 500 closed at 7,431 on Dec. 24, within about 5% of its October high. The president said on Dec. 27 that he will let limits on AI chip sales to China become law without signing them. Fed minutes are due Dec. 30, and markets are closed Jan. 1.",
+ "market": "The S&P 500 slipped 0.2% to 7,419 on Dec. 28 after U.S. strikes on Cuba. Stock futures were little changed early on Dec. 29, while the 10-year Treasury yield rose to about 5.1%. New limits on AI chip sales to China take effect Jan. 1. Fed minutes are due Dec. 30, and markets are closed Jan. 1.",
  "stocks": [
   {
    "ticker": "NVDA",
@@ -12,7 +12,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Closed at $141.83 on Dec. 24. The president now says AI chip limits on China will become law without his signature.",
+   "headline": "Closed at $141.85 on Dec. 28, almost unchanged. AI chip limits on China take effect Jan. 1, and Singapore charged a buyer of its chips.",
    "price": 127.53,
    "priceDate": "2026-12-11",
    "street": {
@@ -64,13 +64,13 @@
    ],
    "bear": [
     "S&P Global cited weak internal controls and gave the rating a negative outlook.",
-    "Federal and state authorities are investigating export compliance and management conduct.",
+    "Federal and state authorities are investigating export compliance and management conduct. Singapore separately charged Megaspeed over transfers of servers with Nvidia chips; Nvidia is not charged in that case.",
     "The export law would bar licenses for its advanced Blackwell chips to companies in China. Its older H200 chips could still be sold with notice to Congress."
    ],
    "pending": [
     [
-     "About Jan 1, 2027",
-     "Chip export limits expected to become law without a signature"
+     "Jan 1, 2027",
+     "Chip export limits take effect without a signature"
     ],
     [
      "Ongoing",
@@ -83,6 +83,14 @@
    ],
    "client": "Many clients own a lot of this through index funds and tech ETFs without realizing it. It's a good moment to check concentration rather than react to headlines.",
    "sources": [
+    [
+     "Associated Press via AOL, Dec 28",
+     "https://www.aol.com/articles/us-stocks-slip-following-us-214226000.html"
+    ],
+    [
+     "CBS News, Dec 28 (Singapore charges)",
+     "https://www.cbsnews.com/news/singapore-megapseed-nvidia-charged-ai-chips/"
+    ],
     [
      "ABC News, Dec 27 (export bill)",
      "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
@@ -104,7 +112,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
     ]
    ],
-   "written": "2026-12-28"
+   "written": "2026-12-29"
   },
   {
    "ticker": "MU",
@@ -325,7 +333,7 @@
     "Index add",
     "Analyst calls"
    ],
-   "headline": "Closed at a record $157.05 on Dec. 24. Up to 303 million more shares can be sold starting Jan. 5.",
+   "headline": "Closed at $154.16 on Dec. 28, down 1.8% from its record close. Up to 303 million more shares can be sold starting Jan. 5.",
    "price": 126.0,
    "priceDate": "2026-12-04",
    "street": {
@@ -389,7 +397,9 @@
     "The price swings are large: two days of steep losses were followed by a gain of almost 11% and then a record close.",
     "A report by the research group METR said its internal controls were not enough to detect AI agents acting outside their limits.",
     "About 303 million shares became eligible for sale on Dec. 15. Up to 303 million more follow on Jan. 5, and larger releases come later in 2027.",
-    "It had a $567 million operating loss in the third quarter, and a value above $2 trillion is about 61 times its past year of revenue."
+    "It had a $567 million operating loss in the third quarter, and a value above $2 trillion is about 61 times its past year of revenue.",
+    "Citi estimates it pays nearly three times the usual rate for computing power it rents from SpaceX, and expects its profit margin on computing to fall in 2027.",
+    "Investor Michael Burry said betting against the stock was “getting close” to making sense, though he disclosed no such position."
    ],
    "pending": [
     [
@@ -407,6 +417,14 @@
    ],
    "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
    "sources": [
+    [
+     "24/7 Wall St., Dec 28 (Citi estimate)",
+     "https://247wallst.com/investing/2026/12/28/citi-says-anthropic-pays-spacex-nearly-3-times-the-going-rate-for-compute/"
+    ],
+    [
+     "24/7 Wall St., Dec 28 (Burry)",
+     "https://247wallst.com/investing/2026/12/28/right-it-would-be-a-short-and-it-is-getting-close-says-michael-burry-about-anthropic-the-stock-has-soared-89-in-a-month/"
+    ],
     [
      "Motley Fool, Dec 24",
      "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/"
@@ -437,7 +455,7 @@
     ]
    ],
    "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation.",
-   "written": "2026-12-28"
+   "written": "2026-12-29"
   },
   {
    "ticker": "SPCX",
@@ -448,7 +466,7 @@
     "Policy",
     "Retail buzz"
    ],
-   "headline": "Closed at $155.15 on Dec. 24. Elon Musk said children who claim Trump Accounts late will also get two shares.",
+   "headline": "Closed at $154.47 on Dec. 28, down 0.4%. Citi questioned how long its high-priced computing rentals will last.",
    "price": 151.12,
    "priceDate": "2026-12-18",
    "street": {
@@ -506,7 +524,8 @@
    "bear": [
     "At about $2.1 trillion, its value rests on businesses that are years away from maturity.",
     "It confirmed it capped Starlink speeds in Ukraine over drone use, which set off a political dispute in Washington.",
-    "The New York Times reported it may buy about $250 billion of Nvidia chips, a very large expense; neither company has confirmed it."
+    "The New York Times reported it may buy about $250 billion of Nvidia chips, a very large expense; neither company has confirmed it.",
+    "One customer, reportedly Anthropic, supplied 34.5% of third-quarter revenue. Citi expects that customer to leave by the third quarter of 2027; no such decision has been announced."
    ],
    "pending": [
     [
@@ -516,6 +535,10 @@
     [
      "About late Jan 2027",
      "Next Starship flight, TD Cowen expects"
+    ],
+    [
+     "About Feb 9, 2027",
+     "Next earnings report (date not yet confirmed)"
     ],
     [
      "Ongoing",
@@ -528,6 +551,10 @@
    ],
    "client": "A household name many younger clients want to own, and some children now hold donated shares in Trump Accounts. Useful for discussing how much to hold in one high-expectation stock.",
    "sources": [
+    [
+     "24/7 Wall St., Dec 28 (Citi estimate)",
+     "https://247wallst.com/investing/2026/12/28/citi-says-anthropic-pays-spacex-nearly-3-times-the-going-rate-for-compute/"
+    ],
     [
      "Motley Fool, Dec 27",
      "https://www.fool.com/investing/2026/12/27/fantastic-news-for-spacex-stock-investors/"
@@ -553,7 +580,7 @@
      "https://stockanalysis.com/stocks/spcx/forecast/"
     ]
    ],
-   "written": "2026-12-28"
+   "written": "2026-12-29"
   },
   {
    "ticker": "TSLA",
@@ -563,7 +590,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Closed at $393.52 on Dec. 24. Analysts expect about 479,600 fourth-quarter deliveries when it reports in early January.",
+   "headline": "Closed at $385.83 on Dec. 28, down 2%. Large banks expect between about 482,500 and 510,000 fourth-quarter deliveries.",
    "price": 345.0,
    "priceDate": "2026-12-11",
    "street": {
@@ -615,7 +642,8 @@
     "Settled the dry-electrode battery lawsuit on Dec. 10."
    ],
    "bear": [
-    "It needs about 483,900 deliveries this quarter to match its 2023 record, slightly more than analysts expect.",
+    "It needs about 483,900 deliveries this quarter to match its 2023 record, slightly more than the 479,600 average forecast.",
+    "It built 464,391 vehicles in the third quarter and said battery supply limited sales.",
     "Federal safety regulators ordered it to explain how a car with no steering wheel or pedals meets safety standards.",
     "SpaceX merger talks ended over valuation, and BNP Paribas sees downside to $268."
    ],
@@ -635,6 +663,10 @@
    ],
    "client": "Often a big single-stock position for younger clients. A natural opening for a conversation about concentration and diversification.",
    "sources": [
+    [
+     "Electrek, Dec 28",
+     "https://electrek.co/2026/12/28/tesla-q4-2026-deliveries-483900-record/?extended-comments=1"
+    ],
     [
      "Motley Fool, Dec 24",
      "https://www.fool.com/investing/2026/12/24/wall-street-expects-tesla-to-deliver-about-479-600-vehicles-in-q4-this-is-the-number-that-would-make-2026-a-record-year/"
@@ -657,7 +689,7 @@
     ]
    ],
    "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below.",
-   "written": "2026-12-28"
+   "written": "2026-12-29"
   },
   {
    "ticker": "NFLX",
@@ -667,7 +699,7 @@
     "Analyst calls",
     "News"
    ],
-   "headline": "Closed at $65.59 on Dec. 24, down about 30% this year. The next test is the Jan. 21 earnings report and 2027 outlook.",
+   "headline": "Closed at $64.60 on Dec. 28, down 1.5%. Investor Michael Burry warned it could overpay for a big purchase. Earnings are due Jan. 21.",
    "price": 60.48,
    "priceDate": "2026-12-17",
    "street": {
@@ -720,7 +752,8 @@
    "bear": [
     "Revenue growth slowed from 17.6% in Q4 2025 to 11.8% in Q3 2026.",
     "2026 ad-revenue outlook cut to about $2.7B from about $3B.",
-    "Viewing grew only about 2% in the first half of 2026, well behind revenue."
+    "Viewing grew only about 2% in the first half of 2026, well behind revenue.",
+    "Burry said easy subscriber growth is over and named NBCUniversal as a possible target. Its owner, Comcast, says it is not for sale."
    ],
    "pending": [
     [
@@ -734,6 +767,10 @@
    ],
    "client": "A familiar brand that has fallen hard. Good for explaining the difference between a falling stock price and a weakening business.",
    "sources": [
+    [
+     "TIKR via Yahoo Finance, Dec 27 (Burry)",
+     "https://finance.yahoo.com/markets/stocks/articles/michael-burry-warns-netflix-could-132537595.html"
+    ],
     [
      "TheStreet, Dec 26",
      "https://thestreet.com/investing/netflix-subscribers-face-a-surprising-216-question"
@@ -755,7 +792,7 @@
      "https://stockanalysis.com/stocks/nflx/forecast/"
     ]
    ],
-   "written": "2026-12-28"
+   "written": "2026-12-29"
   }
  ],
  "upcoming": [

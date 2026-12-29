@@ -1,92 +1,100 @@
 {
-  "date": "2026-12-28",
-  "updated": "6:17 AM ET",
-  "mood": "Stocks are set to open a little lower after U.S. strikes on Cuba, with four trading days left in 2026",
+  "date": "2026-12-29",
+  "updated": "6:16 AM ET",
+  "mood": "Stock futures are little changed after a small dip Monday, and long-term interest rates are rising, with three trading days left in 2026",
   "plain": [
     {
-      "q": "Should I be worried about the strikes on Cuba?",
-      "a": "It’s natural to feel uneasy. Early this morning the U.S. struck military sites in Havana, and officials told CBS News that no further strikes were planned. S&P 500 futures were down about 0.6% before the open, which is a small move. News like this can change quickly, so we watch it, but it isn’t by itself a reason to change a long-term plan."
+      "q": "What happened in the market after the strikes on Cuba?",
+      "a": "Not very much so far. The S&P 500 slipped 0.2% on Monday to 7,419 and is still up about 8.4% this year. Cruise lines and airlines fell, while several big retailers rose. Cuba has cut its remaining diplomatic ties with the U.S., and the president has left more military action open, so the news could still change."
     },
     {
-      "q": "How is the stock market doing this year?",
-      "a": "The S&P 500 ended Thursday at 7,431, up about 8.5% for the year with four trading days to go. It has risen for two weeks in a row and is within 5% of its record high. Earlier this month it was nearly 12% below that high, so it has been a bumpy December."
+      "q": "Why are interest rates going up again?",
+      "a": "The 10-year Treasury yield, which helps set mortgage rates, was about 5.1% early today. Prices are still rising faster than the Fed wants, and many investors expect another Fed increase in January. Higher rates help people buying new CDs or bonds. They make borrowing more expensive and can lower the value of bond funds."
     },
     {
-      "q": "Is there still time to do anything for 2026?",
-      "a": "Yes, but not much. Thursday, December 31 is the last day for most required withdrawals, Roth conversions, gifts to charity and selling investments at a loss for this tax year. Contributions to an IRA can wait until April 15, 2027. If something is still open, today is the day to start it."
+      "q": "Is it too late to do something for this year’s taxes?",
+      "a": "Not yet, but it is very close. Thursday, December 31 is the last day for most required withdrawals, Roth conversions, gifts to charity and selling investments at a loss. Companies can set earlier cutoffs, so it’s best to call today. IRA contributions for 2026 can wait until April 15, 2027."
     },
     {
-      "q": "Are prices still going up?",
-      "a": "Yes. One main measure of inflation showed prices up 3.8% in November from a year earlier, a little slower than October’s 3.9%. The Fed’s goal is 2%. That is why the Fed raised its rate this month and why many investors expect another increase in January, though nothing is decided."
+      "q": "When will I see my Social Security raise?",
+      "a": "Most people will see the 3.6% raise in their January payment, which starts going out on January 13. The average retirement benefit goes up by about $75 a month before Medicare is taken out. People who began benefits before May 1997 and people on SSI will be paid this Thursday, December 31, because of the holiday weekend."
     },
     {
-      "q": "Will gas cost more because of the news?",
-      "a": "No one can say for sure. U.S. oil was about $81 a barrel early this morning, almost unchanged after the Cuba news. Oil is still more expensive than it was before the war with Iran began in February. If gas and heating bills are squeezing your budget, let’s look at it together."
+      "q": "Are gas prices going up because of all this?",
+      "a": "Not so far. The national average was $3.33 a gallon on Monday, the lowest since early March, though that is about 51 cents more than a year ago. Oil ended Monday slightly lower and was up about 1% early today. No one can say for sure where it goes next."
     }
   ],
   "headlines": [
     {
-      "title": "U.S. strikes military targets in Cuba, and stock futures slip",
-      "source": "Associated Press via ABC News",
-      "url": "https://abcnews.com/US/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204695",
-      "what": "The president said the strikes destroyed a military facility and a naval shipyard in Havana’s port. S&P 500 futures were down 0.6% and Dow futures 0.3% early today, while oil barely moved.",
-      "ask": "“Should we move to cash until this settles down?”",
-      "say": "“I understand why you’d ask. We don’t know how this will develop, and markets can move quickly on news like this. Your plan already sets aside money for the near term. Let’s check that it still covers what you need, and then decide if anything really has to change.”",
-      "avoid": "Predicting what happens next, promising that markets will recover, or sharing a political opinion."
+      "title": "Cuba cuts ties with the U.S., and stocks end slightly lower",
+      "source": "Associated Press via AOL",
+      "url": "https://www.aol.com/articles/us-stocks-slip-following-us-214226000.html",
+      "what": "Cuba ended its remaining diplomatic ties with the U.S. after Monday’s strikes in Havana. The S&P 500 fell 0.2% and the Dow 0.1%. Cruise lines dropped about 2% to 3%.",
+      "ask": "“The president said more could be coming. Shouldn’t we get out now?”",
+      "say": "“It’s an unsettling thing to hear, and I don’t know what comes next either. So far the market’s reaction has been small, but that can change. Let’s make sure the money you need in the next year or two isn’t depending on what stocks do this week.”",
+      "avoid": "Saying the worst is over, guessing about more military action, or sharing a political opinion."
     },
     {
-      "title": "Limits on AI chip sales to China will become law without a signature",
-      "source": "ABC News",
-      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
-      "what": "The president changed course on Sunday and said he won’t sign the bill but will let it become law, which is expected around January 1. It blocks sales of the most advanced AI chips, including Nvidia’s Blackwell line, to companies in China.",
-      "ask": "“Is this bad for the technology stocks in my funds?”",
-      "say": "“It could reduce sales for some chip companies, and no one knows yet by how much. Your funds likely own many kinds of businesses. Let’s look at how much of your money is in technology and whether you’re comfortable with that amount.”",
-      "avoid": "Saying the news is already priced in, or that chip stocks are a bargain."
+      "title": "Long-term rates are on track to end the year above 5%, a first since 2001",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
+      "what": "The 10-year Treasury yield was about 5.07% early today, up from 4.16% at the end of 2025. It reached 5.365% earlier this year.",
+      "ask": "“Why is my bond fund down if rates are so good?”",
+      "say": "“When rates rise, older bonds that pay less become worth less, and that pulls down the fund’s price. The other side is that the fund can buy new bonds that pay more. Let’s look at when you’ll need this money and whether the fund still fits that date.”",
+      "avoid": "Saying rates have peaked, or that a bond fund can’t lose money."
     },
     {
-      "title": "Gold falls even as the news gets worse",
-      "source": "Business Recorder",
-      "url": "https://www.brecorder.com/news/40455588/gold-drops-1-as-fed-rate-hike-bets-firm-dollar-weigh",
-      "what": "Gold slipped about 1% to near $3,604 an ounce early today and is down more than 16% this year. A stronger dollar and the chance of another Fed rate increase outweighed the Cuba news.",
-      "ask": "“Isn’t gold supposed to go up when things get scary?”",
-      "say": "“Sometimes it does, but not always, and this year is a good example. Gold doesn’t pay interest, so it can be less appealing when savings and bonds pay more. If you own some, let’s talk about what job it’s doing in your plan.”",
-      "avoid": "Calling gold, or any other investment, safe."
+      "title": "A TV money expert says 401(k) withdrawals always raise Medicare costs",
+      "source": "TheStreet",
+      "url": "https://thestreet.com/retirement/suze-orman-sends-retirees-a-blunt-medicare-warning",
+      "what": "Suze Orman told a viewer there is no way to take money from a 401(k) without raising Medicare premiums. The extra charge in 2027 applies only when 2025 income was above $112,000 for a single person or $224,000 for a couple.",
+      "ask": "“Will taking money from my 401(k) make my Medicare go up?”",
+      "say": "“It can, but only if your total income goes over certain levels. Medicare looks at your tax return from two years earlier. Let’s add up your income for the year before you take more out, and bring in your tax professional if you’re close to the line.”",
+      "avoid": "Telling a client that a withdrawal or Roth conversion won’t affect Medicare before you’ve seen the full income picture."
     },
     {
-      "title": "Children who join Trump Accounts late may still get SpaceX shares",
-      "source": "The College Investor",
-      "url": "https://thecollegeinvestor.com/96998/spacex-shares-late-trump-account-claims/",
-      "what": "Elon Musk said children whose accounts were claimed after the first transfer will also get two shares, but no date has been set. The two shares were worth about $310 at Thursday’s close, and withdrawals are generally taxed as income.",
-      "ask": "“Can my grandchildren still get the free shares?”",
-      "say": "“Possibly. A parent or guardian should finish claiming the account first, because the shares only go to claimed accounts. There’s no fee, so be careful with anyone who asks for a payment or a password. And it’s one company’s stock, so its value can go up or down a lot.”",
-      "avoid": "Promising that a child will qualify or when shares will arrive, or giving an opinion on the stock."
+      "title": "Hackers take company money from Coinbase, which says customers weren’t affected",
+      "source": "Quartz",
+      "url": "https://qz.com/coinbase-hackers-deposit-bug-corporate-cash-122826",
+      "what": "Coinbase, a large cryptocurrency exchange, said hackers used a software flaw on Christmas Day to take a “small amount” of its own cash. It did not give the amount.",
+      "ask": "“My son keeps money there. Should he be worried?”",
+      "say": "“The company says customer money wasn’t touched. It’s still a good time for him to change his password, turn on two-step sign-in and ignore any call or message asking for his codes. It’s also worth knowing that crypto doesn’t have the same protections as a bank account.”",
+      "avoid": "Saying that any account can’t be hacked, or giving an opinion on whether to hold crypto."
     },
     {
-      "title": "Inflation eases slightly to 3.8%, still well above the Fed’s goal",
-      "source": "Bloomberg via Advisor Perspectives",
-      "url": "https://www.advisorperspectives.com/articles/2026/12/23/us-consumer-spending-picks-up-inflation-gauge-slows",
-      "what": "Prices rose 3.8% in the year through November. Without food and energy, the increase was 3.4%. Spending rose 0.3% after inflation, and people saved a slightly smaller share of their income, 4.2%.",
-      "ask": "“My raise from Social Security is 3.6%. Am I falling behind?”",
-      "say": "“It depends on what you spend money on, because your costs may rise faster or slower than the average. Let’s compare last year’s bills with this year’s. Then we can see whether your income is keeping up and adjust if it isn’t.”",
-      "avoid": "Saying inflation is beaten, or that Social Security will always keep up with it."
+      "title": "The U.S. trade gap in goods hits a record $162.7 billion",
+      "source": "Reuters via AOL",
+      "url": "https://www.aol.com/articles/us-goods-trade-deficit-hits-151034000.html",
+      "what": "The U.S. bought far more goods from other countries than it sold in November, largely because of equipment for artificial intelligence. One estimate from the Atlanta Fed has the economy growing at a 0.8% yearly pace this quarter, down from 4.3% last quarter.",
+      "ask": "“Does this mean a recession is coming?”",
+      "say": "“One report can’t tell us that. Growth does look slower this quarter, and part of the reason is that companies are bringing in a lot of equipment. Your plan should be able to handle slow periods, so let’s check your emergency savings and your income for the year ahead.”",
+      "avoid": "Predicting a recession or ruling one out."
     }
   ],
   "whatsnew": [
     {
+      "area": "Taxes",
+      "title": "IRS sets 2027 mileage rates",
+      "detail": "Business driving rises to 76.5 cents a mile. Driving for medical care is 22.5 cents, down from 23.5 cents since July, and driving for charity stays at 14 cents. This helps self-employed clients, and retirees who volunteer or travel often for treatment and itemize. Clients should write down their December 31 odometer reading.",
+      "effective": "January 1, 2027; reported December 28, 2026",
+      "source": "CPA Practice Advisor",
+      "url": "https://www.cpapracticeadvisor.com/2026/12/28/irs-raises-business-standard-mileage-rate-for-2027/196849/"
+    },
+    {
+      "area": "Veterans",
+      "title": "New law ends a pension cut for combat-injured veterans",
+      "detail": "Veterans who were medically retired with a combat-related injury can now receive full military retired pay and VA disability pay together, even with less than 20 years of service. About 59,000 to 60,000 people may benefit. There is no back pay. Ask clients who served whether this could apply, and send them to the VA or their military pay office for details.",
+      "effective": "Signed December 28, 2026; January 2027 is the first month covered",
+      "source": "Latin Times",
+      "url": "https://www.latintimes.com/law-ends-wounded-veteran-tax-combat-injured-retirees-603587"
+    },
+    {
       "area": "FINRA",
       "title": "You get a 30-day cushion if this year’s FINRA training runs late",
-      "detail": "Regulatory Element continuing education is still due December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status today.",
+      "detail": "Regulatory Element continuing education is still due Thursday, December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status today.",
       "effective": "January 1, 2027; covers 2026 training still unfinished on December 31",
       "source": "FINRA Regulatory Notice 26-29",
       "url": "https://www.finra.org/rules-guidance/notices/26-29"
-    },
-    {
-      "area": "Taxes",
-      "title": "IRS expects slightly fewer refunds in 2027",
-      "detail": "The IRS projects about 113 million individual refunds, roughly 900,000 fewer than its estimate for 2026. It says paycheck withholding is catching up with recent tax law changes. It did not project refund amounts, so clients should not count on a refund the size of last season’s.",
-      "effective": "2027 filing season; reported December 24, 2026",
-      "source": "CPA Practice Advisor",
-      "url": "https://cpapracticeadvisor.com/2026/12/24/irs-projects-fewer-tax-refunds-in-2027/196746"
     },
     {
       "area": "Tax credits",
@@ -103,14 +111,6 @@
       "effective": "Awaiting signature; most retirement fixes would date back to December 2022",
       "source": "Quartz",
       "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
-    },
-    {
-      "area": "FINRA",
-      "title": "Rules on showing projected returns will loosen in February",
-      "detail": "Brokerage firms will be able to share projected performance and target returns with suitable audiences if they explain the assumptions and risks and have written policies. Material meant for the general public generally will not qualify. Until your firm gives you approved material, keep projections out of client conversations.",
-      "effective": "February 1, 2027",
-      "source": "Gibson Dunn",
-      "url": "https://www.gibsondunn.com/new-broker-dealer-rules-new-opportunities-and-obligations-for-investment-advisers/"
     },
     {
       "area": "Workplace plans",
@@ -138,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Staying calm and useful when a client calls about frightening news",
+    "focus": "Explaining how income and Medicare costs are connected",
     "term": {
-      "t": "Safe haven",
-      "b": "This is an investment that people often buy when they feel worried, such as gold, U.S. Treasury bonds or the dollar. The name can mislead, because none of them goes up every time. Today gold fell while the dollar rose. It is better to describe what an investment has done and what its risks are than to call it safe."
+      "t": "IRMAA",
+      "b": "This is an extra monthly charge that higher-income people pay for Medicare Part B and Part D. The letters stand for income-related monthly adjustment amount. Medicare looks at the tax return from two years earlier, so 2025 income sets the 2027 charge. Say “the Medicare income surcharge” with clients. If income fell because of retirement or a spouse’s death, they can file Form SSA-44 to ask for a lower amount."
     },
-    "drill": "In 60 seconds, answer “Should I sell because of Cuba?” Name the feeling first, give one fact about today’s market, ask one question about when the money is needed, and make no prediction.",
-    "model": "“I can hear that this is worrying you, and I’m glad you called. So far the market’s reaction has been small, though that can change. Before we decide anything, tell me what you’ll need from this account in the next year or two. If that money is already set aside, today’s news may not change much for you. If it isn’t, that’s worth fixing no matter what happens in Cuba.”",
-    "roleplay": "A 71-year-old client says: “First Iran, now Cuba. I want everything out of stocks today.” Practice: listen without interrupting, repeat the worry back, ask what the money is for, go over how much is already in cash and bonds, explain that selling in a regular account may bring taxes, and offer smaller steps. If the client still wants to sell, respect the decision, follow your firm’s process and write down the conversation.",
+    "drill": "In 60 seconds, explain why a Roth conversion done this week could change someone’s Medicare cost in 2028. Use no initials, give one dollar figure, and finish with a question about their income this year.",
+    "model": "“Medicare looks back two years at your income. If you convert money to a Roth this week, it counts as 2026 income, and that can raise what you pay for Medicare in 2028. For 2027, the first extra charge is about $84 a month for each person. That may still be worth it to you, but you should know the cost first. Do you have a rough idea of your total income this year?”",
+    "roleplay": "A 66-year-old client says: “I heard on TV that I should move my whole 401(k) to a Roth before Thursday.” Practice: thank them for calling first, ask what they heard, explain that the full amount would be added to this year’s taxable income and can’t be undone, mention the Medicare effect two years later, and suggest speaking with their tax professional before deciding. Then ask whether a smaller amount, or next year, might suit them better.",
     "read": {
-      "title": "Investing.com: Five things to watch in markets in the week ahead",
-      "url": "https://ca.investing.com/news/economy-news/five-things-to-watch-in-markets-in-the-week-ahead-5029292"
+      "title": "TheStreet: Suze Orman sends retirees a blunt Medicare warning",
+      "url": "https://thestreet.com/retirement/suze-orman-sends-retirees-a-blunt-medicare-warning"
     }
   }
 }
