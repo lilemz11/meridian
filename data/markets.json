@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T23:17:17+00:00",
+ "generated": "2026-12-29T12:53:18+00:00",
  "source": "Federal Reserve Bank of St. Louis (FRED)",
  "errors": [],
  "requested": [
@@ -1758,10 +1758,6 @@
    "freq": "d",
    "obs": [
     [
-     "2026-06-23",
-     25587.04
-    ],
-    [
      "2026-06-24",
      25476.64
     ],
@@ -2281,9 +2277,7 @@
      "2026-12-28",
      25090.63
     ]
-   ],
-   "filled": 1,
-   "via": "Yahoo Finance"
+   ]
   },
   {
    "id": "VIXCLS",
