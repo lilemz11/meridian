@@ -1,74 +1,74 @@
 {
-  "date": "2026-12-29",
-  "updated": "6:16 AM ET",
-  "mood": "Stock futures are little changed after a small dip Monday, and long-term interest rates are rising, with three trading days left in 2026",
+  "date": "2026-12-30",
+  "updated": "6:17 AM ET",
+  "mood": "Stock futures are little changed after two small down days, with Fed notes due at 2 p.m. and one day left for 2026 tax moves",
   "plain": [
     {
-      "q": "What happened in the market after the strikes on Cuba?",
-      "a": "Not very much so far. The S&P 500 slipped 0.2% on Monday to 7,419 and is still up about 8.4% this year. Cruise lines and airlines fell, while several big retailers rose. Cuba has cut its remaining diplomatic ties with the U.S., and the president has left more military action open, so the news could still change."
+      "q": "Why did stocks fall again on Tuesday?",
+      "a": "The S&P 500 slipped 0.3% to 7,393, its second small drop in a row. Big technology and chip companies led the way down, and long-term interest rates rose. Energy companies did well. The index is still up 8% this year."
     },
     {
-      "q": "Why are interest rates going up again?",
-      "a": "The 10-year Treasury yield, which helps set mortgage rates, was about 5.1% early today. Prices are still rising faster than the Fed wants, and many investors expect another Fed increase in January. Higher rates help people buying new CDs or bonds. They make borrowing more expensive and can lower the value of bond funds."
+      "q": "What do I still need to finish by tomorrow?",
+      "a": "Thursday, December 31 is the last day for most 2026 required withdrawals, Roth conversions, gifts to charity and selling investments at a loss. Companies can set their own cutoff times, so please call today. IRA and HSA contributions for 2026 can wait until April 15, 2027."
     },
     {
-      "q": "Is it too late to do something for this year’s taxes?",
-      "a": "Not yet, but it is very close. Thursday, December 31 is the last day for most required withdrawals, Roth conversions, gifts to charity and selling investments at a loss. Companies can set earlier cutoffs, so it’s best to call today. IRA contributions for 2026 can wait until April 15, 2027."
+      "q": "What are these Fed notes everyone is waiting for?",
+      "a": "At 2:00 PM ET today the Fed releases a written summary of its December meeting, when it raised rates by a quarter point. People will read it for clues about January. It won't change your savings rate today, but it can move bond and stock prices for a few hours."
     },
     {
-      "q": "When will I see my Social Security raise?",
-      "a": "Most people will see the 3.6% raise in their January payment, which starts going out on January 13. The average retirement benefit goes up by about $75 a month before Medicare is taken out. People who began benefits before May 1997 and people on SSI will be paid this Thursday, December 31, because of the holiday weekend."
+      "q": "Will my prescriptions cost less in January?",
+      "a": "Maybe. Medicare drug plans get lower prices on 15 more drugs starting Friday, including Ozempic and Trelegy. What you pay depends on your plan, and a flat copay may not change. The plan deductible also starts over in January, so your first refill could cost more."
     },
     {
-      "q": "Are gas prices going up because of all this?",
-      "a": "Not so far. The national average was $3.33 a gallon on Monday, the lowest since early March, though that is about 51 cents more than a year ago. Oil ended Monday slightly lower and was up about 1% early today. No one can say for sure where it goes next."
+      "q": "Can I still get a good rate on a CD?",
+      "a": "Some banks are still paying well. Bankrate listed one-year CDs as high as 4.90% this week, while the national average was 2.18%. It pays to compare, check that the bank or credit union is federally insured, and only lock up money you won't need before the CD ends."
     }
   ],
   "headlines": [
     {
-      "title": "Cuba cuts ties with the U.S., and stocks end slightly lower",
-      "source": "Associated Press via AOL",
-      "url": "https://www.aol.com/articles/us-stocks-slip-following-us-214226000.html",
-      "what": "Cuba ended its remaining diplomatic ties with the U.S. after Monday’s strikes in Havana. The S&P 500 fell 0.2% and the Dow 0.1%. Cruise lines dropped about 2% to 3%.",
-      "ask": "“The president said more could be coming. Shouldn’t we get out now?”",
-      "say": "“It’s an unsettling thing to hear, and I don’t know what comes next either. So far the market’s reaction has been small, but that can change. Let’s make sure the money you need in the next year or two isn’t depending on what stocks do this week.”",
-      "avoid": "Saying the worst is over, guessing about more military action, or sharing a political opinion."
+      "title": "The S&P 500 and the Dow both show a “death cross”",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/news/sp-500-dow-death-crosses-first-since-april-2025/",
+      "what": "This chart signal appears when the average price over the last 50 days drops below the average over the last 200 days. It is the first since April 2025, when the market had already reached its low for the year. After the last 20, the S&P 500 usually fell further over the next month but did much better over longer periods.",
+      "ask": "“I saw the words ‘death cross’ on TV. Should I sell?”",
+      "say": "“It’s a scary name for a simple thing: prices have been weaker lately than they were earlier in the year. Sometimes more declines follow, and sometimes they don’t. I wouldn’t change a long-term plan because of one chart. Let’s check that the money you need soon is in safer places.”",
+      "avoid": "Saying the signal means nothing, or that it tells us what stocks will do next."
     },
     {
-      "title": "Long-term rates are on track to end the year above 5%, a first since 2001",
-      "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
-      "what": "The 10-year Treasury yield was about 5.07% early today, up from 4.16% at the end of 2025. It reached 5.365% earlier this year.",
-      "ask": "“Why is my bond fund down if rates are so good?”",
-      "say": "“When rates rise, older bonds that pay less become worth less, and that pulls down the fund’s price. The other side is that the fund can buy new bonds that pay more. Let’s look at when you’ll need this money and whether the fund still fits that date.”",
-      "avoid": "Saying rates have peaked, or that a bond fund can’t lose money."
+      "title": "The president says the U.S. has given Cuba its terms",
+      "source": "ABC News",
+      "url": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514",
+      "what": "President Trump said Tuesday that Secretary of State Marco Rubio has delivered U.S. terms and is talking with Cuban officials daily. Cuba’s ambassador to the United Nations says there have been no talks since the strikes.",
+      "ask": "“Is this going to turn into a bigger war, and what happens to my money?”",
+      "say": "“I don’t know how this will turn out, and the two sides are describing it differently. The market’s reaction has been small so far, but that could change. What we can control is your cash cushion and how your money is spread out, so let’s look at both.”",
+      "avoid": "Guessing how the talks will end, or sharing a political opinion."
     },
     {
-      "title": "A TV money expert says 401(k) withdrawals always raise Medicare costs",
-      "source": "TheStreet",
-      "url": "https://thestreet.com/retirement/suze-orman-sends-retirees-a-blunt-medicare-warning",
-      "what": "Suze Orman told a viewer there is no way to take money from a 401(k) without raising Medicare premiums. The extra charge in 2027 applies only when 2025 income was above $112,000 for a single person or $224,000 for a couple.",
-      "ask": "“Will taking money from my 401(k) make my Medicare go up?”",
-      "say": "“It can, but only if your total income goes over certain levels. Medicare looks at your tax return from two years earlier. Let’s add up your income for the year before you take more out, and bring in your tax professional if you’re close to the line.”",
-      "avoid": "Telling a client that a withdrawal or Roth conversion won’t affect Medicare before you’ve seen the full income picture."
+      "title": "New limits on selling AI chips to China start Friday",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
+      "what": "The law bars licenses for selling the most powerful U.S. artificial intelligence chips to China. President Trump said he would let it take effect without his signature. A widely followed index of chip companies fell about 1.9% Tuesday.",
+      "ask": "“Do I own any of these chip companies?”",
+      "say": "“You may, even if you never bought one yourself. Many index funds and technology funds hold them. Let’s look at your funds together and see how much of your money depends on a few big technology companies.”",
+      "avoid": "Suggesting a client buy or sell a particular chip stock."
     },
     {
-      "title": "Hackers take company money from Coinbase, which says customers weren’t affected",
-      "source": "Quartz",
-      "url": "https://qz.com/coinbase-hackers-deposit-bug-corporate-cash-122826",
-      "what": "Coinbase, a large cryptocurrency exchange, said hackers used a software flaw on Christmas Day to take a “small amount” of its own cash. It did not give the amount.",
-      "ask": "“My son keeps money there. Should he be worried?”",
-      "say": "“The company says customer money wasn’t touched. It’s still a good time for him to change his password, turn on two-step sign-in and ignore any call or message asking for his codes. It’s also worth knowing that crypto doesn’t have the same protections as a bank account.”",
-      "avoid": "Saying that any account can’t be hacked, or giving an opinion on whether to hold crypto."
+      "title": "Google says a hacker copied code from two of its AI models",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/",
+      "what": "Google’s parent company, Alphabet, said the break-in happened on December 24 and 25. It found no sign that customer or user information was reached. It also said its products are running normally.",
+      "ask": "“I use Gmail. Is my information safe?”",
+      "say": "“Google says it found no sign that customer information was touched. It’s still smart to use a strong password and two-step sign-in, especially for email, because email is how many other accounts get reset. And if anyone calls saying they’re from Google, hang up.”",
+      "avoid": "Promising that a client’s accounts are safe, or guessing who was behind it."
     },
     {
-      "title": "The U.S. trade gap in goods hits a record $162.7 billion",
-      "source": "Reuters via AOL",
-      "url": "https://www.aol.com/articles/us-goods-trade-deficit-hits-151034000.html",
-      "what": "The U.S. bought far more goods from other countries than it sold in November, largely because of equipment for artificial intelligence. One estimate from the Atlanta Fed has the economy growing at a 0.8% yearly pace this quarter, down from 4.3% last quarter.",
-      "ask": "“Does this mean a recession is coming?”",
-      "say": "“One report can’t tell us that. Growth does look slower this quarter, and part of the reason is that companies are bringing in a lot of equipment. Your plan should be able to handle slow periods, so let’s check your emergency savings and your income for the year ahead.”",
-      "avoid": "Predicting a recession or ruling one out."
+      "title": "Safety review of Tesla door handles grows to 3.7 million cars",
+      "source": "Insurance Journal",
+      "url": "https://www.insurancejournal.com/news/national/2026/12/29/897292.htm",
+      "what": "Federal regulators are looking at electronic door handles that can stop working when the car’s small 12-volt battery loses power. They have 34 complaints, and 29 say someone was trapped. This step could lead to a recall, but none has been ordered.",
+      "ask": "“My daughter drives one. And should I be worried about the stock?”",
+      "say": "“For the car, she should learn where the manual door releases are, front and back, and show anyone who rides with her. As for the stock, news like this can move one company quickly. That’s why we look at how much of your savings sits in any single name.”",
+      "avoid": "Giving an opinion on where the stock is going, or saying the cars are safe or unsafe."
     }
   ],
   "whatsnew": [
@@ -91,18 +91,18 @@
     {
       "area": "FINRA",
       "title": "You get a 30-day cushion if this year’s FINRA training runs late",
-      "detail": "Regulatory Element continuing education is still due Thursday, December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status today.",
+      "detail": "Regulatory Element continuing education is still due tomorrow, Thursday, December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status today.",
       "effective": "January 1, 2027; covers 2026 training still unfinished on December 31",
       "source": "FINRA Regulatory Notice 26-29",
       "url": "https://www.finra.org/rules-guidance/notices/26-29"
     },
     {
       "area": "Tax credits",
-      "title": "IRS issues first guidance on the new scholarship donation credit",
-      "detail": "Starting in 2027, a person who gives cash to an approved scholarship group can claim a federal credit of up to $1,700, or up to $3,400 for a couple if each spouse gives. States decide whether to take part. A donor can give to a group in another state. Notice 2027-3 can be relied on until proposed rules come out.",
-      "effective": "Guidance issued December 23, 2026; credit begins in 2027",
-      "source": "IRS",
-      "url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-the-education-freedom-tax-credit"
+      "title": "The Saver’s Match replaces the Saver’s Credit on Friday",
+      "detail": "The government will match 50% of the first $2,000 a person saves for retirement, up to $1,000 a year. Income must be below $35,500 for a single person or $71,000 for a couple. The match can’t go into a Roth account, so a traditional IRA or eligible workplace plan is needed. It mostly helps clients’ adult children and part-time workers.",
+      "effective": "January 1, 2027; claimed on the 2027 tax return",
+      "source": "Kiplinger",
+      "url": "https://www.kiplinger.com/taxes/big-federal-tax-changes-to-know-for-2027"
     },
     {
       "area": "Retirement",
@@ -113,12 +113,20 @@
       "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
     },
     {
-      "area": "Workplace plans",
-      "title": "New DOL rule on how 401(k) investments are chosen",
-      "detail": "The rule gives employers an optional process for choosing plan investments, based on performance, fees, liquidity, valuation, benchmarks and complexity. Following it helps show they acted with care. It does not require any plan to add private investments or digital assets. Clients who see new choices should look at costs and how easily they can get money out.",
-      "effective": "February 16, 2027",
-      "source": "Eversheds Sutherland",
-      "url": "https://www.eversheds-sutherland.com/en/united-states/insights/dol-issues-final-rule-on-401k-investment-selection-and-alternative-assets"
+      "area": "SEC",
+      "title": "SEC proposes new rules on keeping client messages",
+      "detail": "The proposal would give investment advisers with strong written policies some protection when an employee texts a client from an unapproved app. It is not in force, and similar changes are proposed for brokers. Nothing changes for you today: keep client messages on the systems your firm approves.",
+      "effective": "Proposed December 10, 2026; comments due February 12, 2027",
+      "source": "Mayer Brown",
+      "url": "https://www.mayerbrown.com/en/insights/publications/2026/12/sec-proposes-off-channel-communications-safe-harbor-and-modernization-of-investment-adviser-recordkeeping-rule"
+    },
+    {
+      "area": "Brokerage fees",
+      "title": "Schwab raises an advice fee for its largest accounts",
+      "detail": "In Schwab Wealth Advisory, the rate on money between $10 million and $25 million rises from 0.30% to 0.45%, and between $5 million and $10 million from 0.50% to 0.55%. Rates below $5 million do not change, and TheStreet reports most existing clients will see no overall change. Prospects who compare costs may bring it up.",
+      "effective": "January 1, 2027",
+      "source": "TheStreet",
+      "url": "https://www.thestreet.com/personal-finance/charles-schwab-wealth-advisory-fee-hike-2027"
     },
     {
       "area": "Retirement",
@@ -127,28 +135,20 @@
       "effective": "January 1, 2027",
       "source": "IRS",
       "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
-    },
-    {
-      "area": "Estate and gifts",
-      "title": "2027 estate exemption rises to $15.48 million",
-      "detail": "That is per person, or $30.96 million for a married couple. The annual gift exclusion rises to $20,000 per recipient, or $40,000 when a married couple splits gifts. Clients who plan to use this year’s annual exclusion should finish those gifts by December 31.",
-      "effective": "January 1, 2027",
-      "source": "Buchanan Ingersoll & Rooney",
-      "url": "https://www.bipc.com/irs-publishes-increases-to-exemptions-and-exclusions-for-2027"
     }
   ],
   "training": {
-    "focus": "Explaining how income and Medicare costs are connected",
+    "focus": "Helping a client see how much they have in a few big companies",
     "term": {
-      "t": "IRMAA",
-      "b": "This is an extra monthly charge that higher-income people pay for Medicare Part B and Part D. The letters stand for income-related monthly adjustment amount. Medicare looks at the tax return from two years earlier, so 2025 income sets the 2027 charge. Say “the Medicare income surcharge” with clients. If income fell because of retirement or a spouse’s death, they can file Form SSA-44 to ask for a lower amount."
+      "t": "Concentration risk",
+      "b": "This is the danger of having too much money in one stock, one industry or one idea. If that one thing falls, a large part of the savings falls with it. It can hide inside funds, because several funds may own the same big technology companies. Say “a lot of eggs in one basket” with clients, and then show them the number."
     },
-    "drill": "In 60 seconds, explain why a Roth conversion done this week could change someone’s Medicare cost in 2028. Use no initials, give one dollar figure, and finish with a question about their income this year.",
-    "model": "“Medicare looks back two years at your income. If you convert money to a Roth this week, it counts as 2026 income, and that can raise what you pay for Medicare in 2028. For 2027, the first extra charge is about $84 a month for each person. That may still be worth it to you, but you should know the cost first. Do you have a rough idea of your total income this year?”",
-    "roleplay": "A 66-year-old client says: “I heard on TV that I should move my whole 401(k) to a Roth before Thursday.” Practice: thank them for calling first, ask what they heard, explain that the full amount would be added to this year’s taxable income and can’t be undone, mention the Medicare effect two years later, and suggest speaking with their tax professional before deciding. Then ask whether a smaller amount, or next year, might suit them better.",
+    "drill": "In 60 seconds, explain to a client how they can own Nvidia or Alphabet without ever buying either one. Use one everyday comparison, avoid the words “exposure” and “allocation,” and finish by offering to review their funds.",
+    "model": "“Think of a fund as a grocery basket someone else packed for you. You may have three baskets, and it feels like variety, but all three could have the same few items on top. A lot of popular funds hold the same large technology companies. That’s worked well at times, and it also means they can drop together, like some did this week. Would you like me to add up how much you have in those companies across all your accounts?”",
+    "roleplay": "A 68-year-old client says: “The TV said ‘death cross,’ and I have a big gain in one tech stock. Should I sell it all before tomorrow?” Practice: thank them for calling, ask what the money is for and when they need it, explain that selling this year adds the gain to 2026 income and that selling next year would count for 2027, and don’t predict the stock. Then suggest looking at the size of the holding with their tax professional before choosing an amount or a date.",
     "read": {
-      "title": "TheStreet: Suze Orman sends retirees a blunt Medicare warning",
-      "url": "https://thestreet.com/retirement/suze-orman-sends-retirees-a-blunt-medicare-warning"
+      "title": "StockAnalysis: S&P 500 and Dow hit death crosses",
+      "url": "https://stockanalysis.com/news/sp-500-dow-death-crosses-first-since-april-2025/"
     }
   }
 }

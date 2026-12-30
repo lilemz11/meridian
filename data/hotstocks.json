@@ -1,7 +1,7 @@
 {
  "asOf": "2026-12-28",
  "note": "Write-ups are researched by hand and carry their own date. Prices and analyst targets refresh automatically on market days, are delayed, and are not live quotes. Check the source before using them with clients.",
- "market": "The S&P 500 slipped 0.2% to 7,419 on Dec. 28 after U.S. strikes on Cuba. Stock futures were little changed early on Dec. 29, while the 10-year Treasury yield rose to about 5.1%. New limits on AI chip sales to China take effect Jan. 1. Fed minutes are due Dec. 30, and markets are closed Jan. 1.",
+ "market": "The S&P 500 slipped 0.3% to 7,393 on Dec. 29 as chip and other large technology stocks fell. The 10-year Treasury yield ended at 5.07%. Stock futures were little changed early on Dec. 30. New limits on AI chip sales to China take effect Jan. 1. Fed minutes are due at 2:00 PM ET on Dec. 30, and markets are closed Jan. 1.",
  "stocks": [
   {
    "ticker": "NVDA",
@@ -12,7 +12,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Closed at $141.85 on Dec. 28, almost unchanged. AI chip limits on China take effect Jan. 1, and Singapore charged a buyer of its chips.",
+   "headline": "Closed at $140.11 on Dec. 29, down 1.2%. Reuters reported that more customers are considering chips from Google and AMD. China sales limits start Jan. 1.",
    "price": 127.53,
    "priceDate": "2026-12-11",
    "street": {
@@ -58,13 +58,13 @@
    ],
    "why": "Most analysts still rate it a Buy because of AI data-center demand and its lead in AI chips, though many cut their targets this month. The concerns are about internal controls, investigations and export rules more than demand.",
    "bull": [
-    "Still the default supplier of AI training chips; S&P Global said business fundamentals remain strong.",
+    "Nvidia says demand is greater than supply and expects revenue to rise 75% in its next fiscal year.",
     "The New York Times reported SpaceX may buy about $250 billion of its chips in 2027; neither company has confirmed it.",
     "The average analyst target is well above the current price."
    ],
    "bear": [
-    "S&P Global cited weak internal controls and gave the rating a negative outlook.",
-    "Federal and state authorities are investigating export compliance and management conduct. Singapore separately charged Megaspeed over transfers of servers with Nvidia chips; Nvidia is not charged in that case.",
+    "Reuters reported that some distributors have seen more canceled orders, and that Google expects to make roughly as many AI chips as Nvidia next year.",
+    "S&P Global cited weak internal controls and gave the rating a negative outlook. Federal and state authorities are investigating, and the CEO's future has been questioned since he resigned and was reinstated.",
     "The export law would bar licenses for its advanced Blackwell chips to companies in China. Its older H200 chips could still be sold with notice to Congress."
    ],
    "pending": [
@@ -84,12 +84,12 @@
    "client": "Many clients own a lot of this through index funds and tech ETFs without realizing it. It's a good moment to check concentration rather than react to headlines.",
    "sources": [
     [
-     "Associated Press via AOL, Dec 28",
-     "https://www.aol.com/articles/us-stocks-slip-following-us-214226000.html"
+     "Reuters via BNN Bloomberg, Dec 29",
+     "https://bnnbloomberg.ca/business/artificial-intelligence/2026/12/29/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist"
     ],
     [
-     "CBS News, Dec 28 (Singapore charges)",
-     "https://www.cbsnews.com/news/singapore-megapseed-nvidia-charged-ai-chips/"
+     "Associated Press via AOL, Dec 28",
+     "https://www.aol.com/articles/us-stocks-slip-following-us-214226000.html"
     ],
     [
      "ABC News, Dec 27 (export bill)",
@@ -112,17 +112,17 @@
      "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
     ]
    ],
-   "written": "2026-12-29"
+   "written": "2026-12-30"
   },
   {
    "ticker": "MU",
    "name": "Micron Technology",
    "sector": "Semiconductors (memory)",
    "tags": [
-    "Earnings",
-    "Analyst calls"
+    "Analyst calls",
+    "Policy"
    ],
-   "headline": "Closed at $760.19 on Dec. 24, about 39% below its 52-week high, as export limits and downgrades outweighed record results.",
+   "headline": "Closed at $712.35 on Dec. 29, down 4.5% and about 43% below its 52-week high, after the Pentagon took a Chinese rival off a restricted list.",
    "price": 859.81,
    "priceDate": "2026-12-17",
    "street": {
@@ -142,6 +142,21 @@
    "actions": [
     [
      "2026-12",
+     "Wells Fargo",
+     "Downgraded to Equal Weight, $1,400 → $860"
+    ],
+    [
+     "2026-12",
+     "Morgan Stanley",
+     "Overweight kept, $1,080 → $1,000"
+    ],
+    [
+     "2026-12",
+     "TD Cowen",
+     "Buy kept, $1,600 → $1,200"
+    ],
+    [
+     "2026-12",
      "GF Securities",
      "Downgraded to Hold, $809"
     ],
@@ -149,38 +164,23 @@
      "2026-12",
      "Argus",
      "Strong Buy kept, $1,500 → $1,200"
-    ],
-    [
-     "2026-12-10",
-     "Goldman Sachs",
-     "Upgraded to Buy, $1,100"
-    ],
-    [
-     "2026-12-10",
-     "Bernstein",
-     "Downgraded to Market Perform, $1,300 → $760"
-    ],
-    [
-     "2026-12-10",
-     "Deutsche Bank",
-     "Buy kept, $1,550 → $1,000"
     ]
    ],
    "why": "Most analysts rate it a Buy because AI servers need huge amounts of memory and results keep setting records. The debate is timing: memory is a boom-and-bust business, and some think prices peak in 2027.",
    "bull": [
     "Fiscal Q1 revenue of $63.6B and EPS of $39.93; data-center revenue up 778% year over year.",
-    "Guided next quarter to about $68B, another record, and says supply should stay tight through 2028.",
+    "Guided next quarter to about $68B, another record, and has sold out its 2027 supply of the memory used in AI chips.",
     "Buyback raised by $36B, plus an $8.5B Apple supply deal."
    ],
    "bear": [
-    "The company has flagged the export bill as a possible drag on demand.",
-    "The next-quarter forecast looked low to some investors compared with full-year estimates.",
-    "GF Securities and Huatai downgraded it, after Bernstein did on Dec. 10."
+    "The Pentagon removed Chinese memory maker CXMT from its list of companies linked to China's military. CXMT earned about $8.1 billion last quarter and is adding capacity.",
+    "Wells Fargo downgraded it this month, following GF Securities, Huatai and Bernstein.",
+    "The company has flagged the new export law as a possible drag on demand, and investors worry that memory prices are rising more slowly."
    ],
    "pending": [
     [
-     "About Jan 1, 2027",
-     "Chip export limits expected to become law without a signature"
+     "Jan 1, 2027",
+     "Chip export limits take effect"
     ],
     [
      "Mar 2027",
@@ -189,6 +189,14 @@
    ],
    "client": "The classic example of a great company in a cyclical industry. Useful for explaining why strong results don't always mean a rising stock.",
    "sources": [
+    [
+     "Invezz, Dec 29",
+     "https://invezz.com/news/2026/12/29/why-micron-shares-are-down-on-tuesday/"
+    ],
+    [
+     "Motley Fool, Dec 29",
+     "https://fool.com/coverage/stock-market-today/2026/12/29/stock-market-today-dec-29-nasdaq-slides-as-micron-leads-tech-sell-off-and-treasury-yields-rise"
+    ],
     [
      "ABC News, Dec 27 (export bill)",
      "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
@@ -210,7 +218,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"
     ]
    ],
-   "written": "2026-12-28"
+   "written": "2026-12-30"
   },
   {
    "ticker": "AVGO",
@@ -333,7 +341,7 @@
     "Index add",
     "Analyst calls"
    ],
-   "headline": "Closed at $154.16 on Dec. 28, down 1.8% from its record close. Up to 303 million more shares can be sold starting Jan. 5.",
+   "headline": "Closed at $150.34 on Dec. 29, down 2.5%, after it apologized for hidden data-collecting code in its Claude app. More shares can be sold Jan. 5.",
    "price": 126.0,
    "priceDate": "2026-12-04",
    "street": {
@@ -395,7 +403,7 @@
    ],
    "bear": [
     "The price swings are large: two days of steep losses were followed by a gain of almost 11% and then a record close.",
-    "A report by the research group METR said its internal controls were not enough to detect AI agents acting outside their limits.",
+    "It ran an undisclosed test that collected device details from fewer than 10% of personal Claude desktop accounts. It has ended the test, apologized and says it is deleting the data. A METR report also found its internal controls were not enough to catch AI agents acting outside their limits.",
     "About 303 million shares became eligible for sale on Dec. 15. Up to 303 million more follow on Jan. 5, and larger releases come later in 2027.",
     "It had a $567 million operating loss in the third quarter, and a value above $2 trillion is about 61 times its past year of revenue.",
     "Citi estimates it pays nearly three times the usual rate for computing power it rents from SpaceX, and expects its profit margin on computing to fall in 2027.",
@@ -413,10 +421,22 @@
     [
      "Early 2027",
      "First earnings report as a public company; up to 1.7 billion shares become eligible soon after"
+    ],
+    [
+     "Feb 9, 2027",
+     "CEO due to testify to a House committee on AI safety, along with four other AI company leaders"
     ]
    ],
    "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
    "sources": [
+    [
+     "Engadget, Dec 29 (device data)",
+     "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+    ],
+    [
+     "Yahoo Finance, Dec 29 (House hearing)",
+     "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+    ],
     [
      "24/7 Wall St., Dec 28 (Citi estimate)",
      "https://247wallst.com/investing/2026/12/28/citi-says-anthropic-pays-spacex-nearly-3-times-the-going-rate-for-compute/"
@@ -455,7 +475,7 @@
     ]
    ],
    "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation.",
-   "written": "2026-12-29"
+   "written": "2026-12-30"
   },
   {
    "ticker": "SPCX",
@@ -466,7 +486,7 @@
     "Policy",
     "Retail buzz"
    ],
-   "headline": "Closed at $154.47 on Dec. 28, down 0.4%. Citi questioned how long its high-priced computing rentals will last.",
+   "headline": "Closed at $154.50 on Dec. 29, almost unchanged, after asking regulators to approve a 605-satellite network linking Earth and the moon.",
    "price": 151.12,
    "priceDate": "2026-12-18",
    "street": {
@@ -518,7 +538,7 @@
    "why": "Most analysts rate it a Buy on Starlink's subscriber growth and its lead in launches. The $70 to $800 target range shows how differently they value long-dated businesses like satellite broadband and space infrastructure.",
    "bull": [
     "Third-quarter revenue rose 161% to $14.6B, with a $4.4B profit compared with a loss a year earlier.",
-    "Recovering both rocket stages is a step toward reusing them, which could lower launch costs.",
+    "It asked the FCC to approve Lunarlink, a moon communications network. Approval, cost and timing are not known.",
     "Starlink is a growing, recurring-revenue business; its segment's revenue rose about 70%."
    ],
    "bear": [
@@ -552,6 +572,10 @@
    "client": "A household name many younger clients want to own, and some children now hold donated shares in Trump Accounts. Useful for discussing how much to hold in one high-expectation stock.",
    "sources": [
     [
+     "Quartz, Dec 29 (Lunarlink)",
+     "https://qz.com/spacex-fcc-lunarlink-moon-satellite-network-122926"
+    ],
+    [
      "24/7 Wall St., Dec 28 (Citi estimate)",
      "https://247wallst.com/investing/2026/12/28/citi-says-anthropic-pays-spacex-nearly-3-times-the-going-rate-for-compute/"
     ],
@@ -580,17 +604,18 @@
      "https://stockanalysis.com/stocks/spcx/forecast/"
     ]
    ],
-   "written": "2026-12-29"
+   "written": "2026-12-30"
   },
   {
    "ticker": "TSLA",
    "name": "Tesla",
    "sector": "Autos & energy",
    "tags": [
+    "Safety review",
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Closed at $385.83 on Dec. 28, down 2%. Large banks expect between about 482,500 and 510,000 fourth-quarter deliveries.",
+   "headline": "Closed at $384.24 on Dec. 29, down 0.4%. Regulators widened a door-handle safety review to about 3.7 million cars. Delivery figures are due soon.",
    "price": 345.0,
    "priceDate": "2026-12-11",
    "street": {
@@ -644,7 +669,7 @@
    "bear": [
     "It needs about 483,900 deliveries this quarter to match its 2023 record, slightly more than the 479,600 average forecast.",
     "It built 464,391 vehicles in the third quarter and said battery supply limited sales.",
-    "Federal safety regulators ordered it to explain how a car with no steering wheel or pedals meets safety standards.",
+    "Federal regulators moved their review of electronic door handles to a more serious stage, which could lead to a recall. A separate review covers the Cybercab, which has no steering wheel or pedals.",
     "SpaceX merger talks ended over valuation, and BNP Paribas sees downside to $268."
    ],
    "pending": [
@@ -658,11 +683,19 @@
     ],
     [
      "Ongoing",
-     "Federal safety review of the Cybercab"
+     "Federal safety reviews of door handles and the Cybercab"
     ]
    ],
    "client": "Often a big single-stock position for younger clients. A natural opening for a conversation about concentration and diversification.",
    "sources": [
+    [
+     "Reuters via Insurance Journal, Dec 29",
+     "https://www.insurancejournal.com/news/national/2026/12/29/897292.htm"
+    ],
+    [
+     "Electrek, Dec 29 (models covered)",
+     "https://electrek.co/2026/12/29/nhtsa-tesla-door-handle-probe-3-7-million-cars/"
+    ],
     [
      "Electrek, Dec 28",
      "https://electrek.co/2026/12/28/tesla-q4-2026-deliveries-483900-record/?extended-comments=1"
@@ -689,7 +722,7 @@
     ]
    ],
    "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below.",
-   "written": "2026-12-29"
+   "written": "2026-12-30"
   },
   {
    "ticker": "NFLX",

@@ -7,13 +7,8 @@
   },
   {
    "date": "2026-12-31",
-   "note": "A Roth conversion can't be undone. Stock gifts count when they reach the charity's account",
+   "note": "A Roth conversion can't be undone. Workplace plan contributions for 2026 end too",
    "what": "Last day for 2026 Roth conversions, charitable gifts and tax-loss sales"
-  },
-  {
-   "date": "2026-12-31",
-   "note": "401(k), 403(b) and governmental 457 plans. IRA contributions can wait until April 15, 2027",
-   "what": "Last day for 2026 paycheck contributions"
   },
   {
    "date": "2026-12-31",
@@ -31,6 +26,11 @@
    "what": "Minutes from the Fed's December meeting"
   },
   {
+   "date": "2026-12-31",
+   "note": "8:30 AM ET. Last week's count was 181,000",
+   "what": "Weekly count of new unemployment claims"
+  },
+  {
    "date": "2027-01-01",
    "note": "Stocks trade a full day Thursday; bond trading ends early, at 2:00 PM ET. Both reopen Monday, January 4",
    "what": "US markets closed for New Year's Day"
@@ -41,20 +41,16 @@
    "what": "Monthly jobs report for December"
   }
  ],
- "date": "2026-12-29",
- "gaps": "No confirmed signing of the retirement corrections bill (H.R. 11373) was found as of this morning, and sources differ slightly on early 10-year yields, from 5.07% to 5.10%.",
+ "date": "2026-12-30",
+ "gaps": "No confirmed signing of the retirement corrections bill (H.R. 11373) was found as of this morning, and sources disagree on whether U.S. oil is just below or just above $80 a barrel today.",
  "learn": {
-  "b": "The U.S. government borrows money by selling notes and bonds at auctions. Buyers bid, and the bids set the interest rate. When fewer buyers show up, the government has to pay more. On Monday it sold two-year notes at 4.864%, and today it sells seven-year notes. Those rates influence what savers earn on CDs and what families pay on loans.",
-  "t": "Concept of the day: Treasury auction"
+  "b": "A moving average is the average price over a set number of days, updated each day. It smooths out daily ups and downs so you can see the general direction. A 50-day average shows the recent past, and a 200-day average shows a longer stretch. It only describes what has already happened, so it can’t tell anyone what comes next.",
+  "t": "Concept of the day: moving average"
  },
- "marketsAsOf": "Figures are from the last close, Monday, Dec 28. Fed rate set Dec 9.",
+ "marketsAsOf": "Figures are from the last close, Tuesday, Dec 29. Fed rate set Dec 9.",
  "sectorNote": "",
  "sectors": [],
  "sp5": [
-  {
-   "n": "Mon Dec 21",
-   "v": 0.66
-  },
   {
    "n": "Tue Dec 22",
    "v": -0.42
@@ -70,141 +66,145 @@
   {
    "n": "Mon Dec 28",
    "v": -0.16
+  },
+  {
+   "n": "Tue Dec 29",
+   "v": -0.34
   }
  ],
  "stories": [
   {
    "art": "sail",
-   "body": "People who turned 73 this year may wait until April 1, 2027 for their first required withdrawal, but they would then take two in 2027. Investment losses can offset up to $3,000 of other income. Money left in a flexible spending account is usually lost unless the employer allows extra time.",
-   "date": "2026-12-20",
+   "body": "People who turned 73 this year may wait until April 1, 2027 for their first required withdrawal. Some people who inherited an IRA also have a withdrawal due tomorrow. Workplace plan contributions and spending from many flexible spending accounts end tomorrow too. IRA and HSA contributions can wait until April 15, 2027.",
+   "date": "2026-12-30",
    "dept": "benefits",
    "lead": true,
-   "short": "Required withdrawals, Roth conversions, gifts to charity and tax-loss sales must be done by Thursday. Unused flexible spending money may be lost too.",
-   "source": "TheStreet via Yahoo Finance",
-   "title": "Three working days are left for 2026 tax moves",
-   "url": "https://finance.yahoo.com/economy/policy/articles/fidelitys-final-2026-warning-anyone-184700467.html",
-   "why": "A missed withdrawal can bring a 25% tax penalty, or 10% if fixed within two years. Call anyone with something open today, because many companies stop taking requests early."
+   "short": "Required withdrawals, Roth conversions, charitable gifts and tax-loss sales must be finished by Thursday. Some companies stop taking requests earlier in the day.",
+   "source": "Fidelity",
+   "title": "Tomorrow is the last day for 2026 withdrawals, conversions and gifts",
+   "url": "https://www.fidelity.com/learning-center/personal-finance/year-end-money-checklist",
+   "why": "Missing a required withdrawal can bring a tax penalty of up to 25%. Call anyone with something unfinished this morning, and ask about inherited IRAs, because those are easy to forget."
   },
   {
    "art": "market",
-   "body": "The Fed raised its rate to a range of 4% to 4.25% on December 9 in a unanimous vote and said more increases may be needed. The odds come from market prices and change every day. The Fed’s next decision is on January 27.",
-   "date": "2026-12-29",
+   "body": "The Fed has raised rates twice this year, most recently on December 9, to a range of 4% to 4.25%. The 10-year Treasury yield ended Tuesday at 5.07%. The odds come from market prices and change every day. The next decision is January 27.",
+   "date": "2026-12-30",
    "dept": "markets",
    "lead": true,
-   "short": "The notes explain December’s rate increase. Early today, investors saw about an 82% chance of another quarter-point increase in January.",
-   "source": "Investing.com",
-   "title": "Fed notes come out tomorrow at 2 p.m.",
-   "url": "https://in.investing.com/news/economy-news/cuba-tensions-higher-oil-prices-and-fed-rate-bets--whats-moving-markets-5774597",
-   "why": "Savers may see better rates on new CDs and money market funds. Retirees who own bond funds could see prices dip, and younger clients may pay more to borrow."
+   "short": "Investors now see a nearly 90% chance of another quarter-point increase in January, according to a Bloomberg report published this morning.",
+   "source": "Bloomberg via Swissinfo",
+   "title": "The Fed explains its December rate increase at 2 p.m. today",
+   "url": "https://www.swissinfo.ch/eng/treasuries-and-dollar-steady-ahead-of-fed-minutes:-markets-wrap/92612489",
+   "why": "Higher rates can help retirees who are buying CDs or new bonds. They can also lower the price of bond funds clients already own and raise borrowing costs for younger families."
   },
   {
    "art": "dome",
-   "body": "January 1 is a holiday and January 2 and 3 fall on a weekend, so these payments come early. Everyone else is paid on the usual Wednesday, based on the worker’s birthday: January 13, 20 or 27.",
-   "date": "2026-12-29",
+   "body": "The new prices are 38% to 85% below 2024 list prices. About 5.3 million people with Medicare drug coverage used one of these drugs in 2024. Medicare expects people to save about $685 million out of pocket in 2027. The yearly limit on drug spending rises from $2,100 to $2,400.",
+   "date": "2026-12-30",
    "dept": "benefits",
    "lead": true,
-   "short": "SSI recipients and people who began Social Security before May 1997 will be paid December 31 because of the holiday weekend.",
-   "source": "FinanceBuzz",
-   "title": "Some January benefits arrive this Thursday",
-   "url": "https://financebuzz.com/millions-wont-get-social-security-payment",
-   "why": "Your oldest clients may think they received an extra check. It is January’s money, so it needs to last through the month."
+   "short": "The list includes Ozempic, Trelegy and several cancer drugs. What a person pays at the pharmacy still depends on their own plan.",
+   "source": "Medicare (CMS fact sheet)",
+   "title": "Medicare gets lower prices on 15 more drugs starting Friday",
+   "url": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf",
+   "why": "Clients may expect every refill to be cheaper. A flat copay may not change, and the deductible starts over in January. Suggest they call their plan before the first refill."
+  },
+  {
+   "art": "dome",
+   "body": "The HealthCare.gov deadline was extended in mid-December from January 15. The cutoff for coverage starting January 1 has passed there, but several states, including California and New Jersey, accept sign-ups through tomorrow for a January 1 start. Dates vary, so check the state’s own site.",
+   "date": "2026-12-29",
+   "dept": "benefits",
+   "short": "HealthCare.gov sign-up now runs through January 31. Many states with their own sites close on January 15, and some differ.",
+   "source": "healthinsurance.org",
+   "title": "There is still time to get 2027 health insurance in many states",
+   "url": "https://www.healthinsurance.org/faqs/what-are-the-deadlines-for-the-acas-open-enrollment-period/",
+   "why": "This matters most to people who retired before 65, and to adult children or self-employed clients without a workplace plan. Ask whether anyone in the family is uninsured."
+  },
+  {
+   "art": "dome",
+   "body": "Under a law signed November 20, age 62 becomes the “minimum monthly benefit age” and age 70 the “maximum monthly benefit age.” Social Security has time to update its materials, so clients may see old and new names side by side during 2027.",
+   "date": "2026-11-24",
+   "dept": "policy",
+   "short": "Social Security will call it the “standard monthly benefit age.” The ages and the benefit amounts do not change.",
+   "source": "Kiplinger",
+   "title": "“Full retirement age” is getting a new name",
+   "url": "https://www.kiplinger.com/retirement/social-security/the-claiming-age-clarity-act-plain-english-social-security-terms-arrive-in-2027",
+   "why": "Pre-retirees may think the rules changed when they see new words in a letter. You can tell them it is only a label, and then review when claiming makes sense for them."
   },
   {
    "art": "sail",
-   "body": "The deduction shrinks once income passes $75,000 for a single person or $150,000 for a couple, and ends at $175,000 and $250,000. It works with or without itemizing and runs through 2028. Up to 85% of Social Security benefits can still be taxable.",
-   "date": "2026-12-29",
+   "body": "A tax break that covered 2021 through 2025 was not extended. Forgiveness for public service work, death or total disability is still free of federal tax. People whose debts were larger than what they owned may be able to leave out some or all of the amount.",
+   "date": "2026-12-15",
    "dept": "policy",
-   "short": "A couple can deduct up to $12,000 if both qualify. Social Security itself can still be taxed.",
-   "source": "The Motley Fool",
-   "title": "People 65 and older can claim an extra deduction of up to $6,000",
-   "url": "https://fool.com/retirement/2026/12/29/trump-promised-no-tax-on-social-security-here-s-what-retirees-will-actually-get-when-they-file-in-2027",
-   "why": "Many retirees believe their benefits are now tax-free. Extra income this week, such as a Roth conversion, could also shrink this deduction."
-  },
-  {
-   "art": "dome",
-   "body": "It generally applies to people who expect to owe at least $1,000 after withholding and credits, and whose withholding falls short of IRS limits. Anyone who files their 2026 return and pays in full by January 31 can skip it.",
-   "date": "2026-12-29",
-   "dept": "policy",
-   "short": "It covers income from September through December that did not have enough tax taken out.",
-   "source": "Kiplinger",
-   "title": "The last 2026 estimated tax payment is due January 15",
-   "url": "https://kiplinger.com/taxes/tax-deadline/602538/when-estimated-tax-payments-due",
-   "why": "Retirees who took large withdrawals or sold investments this year may owe it without knowing. The same goes for young professionals with stock pay or side income."
+   "short": "Balances forgiven in 2026 under income-based repayment plans generally count as income. Tax forms can arrive in January.",
+   "source": "Savingforcollege.com",
+   "title": "Some student loan forgiveness is taxable again",
+   "url": "https://www.savingforcollege.com/article/when-are-student-loan-discharges-taxable",
+   "why": "Young professionals and clients’ adult children could face a tax bill they didn’t plan for. Suggest they speak with a tax professional before they file."
   },
   {
    "art": "shop",
-   "body": "The average slipped a penny in the past week. Diesel fell 12 cents to $4.90 a gallon but remains about $1.34 higher than last year. Diesel powers many delivery trucks, so its price can affect what stores pay to stock their shelves.",
-   "date": "2026-12-28",
+   "body": "Oil jumped briefly after Monday’s strikes on Cuba and then gave up the gain. The conflict with Iran is seen as the larger risk to energy supplies. Energy companies were still the best-performing part of the stock market Tuesday, up about 1.3%.",
+   "date": "2026-12-29",
    "dept": "economy",
-   "short": "AAA’s national average was $3.33 a gallon Monday, still about 51 cents higher than a year ago.",
-   "source": "Oswego County Today",
-   "title": "Gas falls to its lowest price since early March",
-   "url": "https://oswegocountytoday.com/news/aaa-gas-prices-december-28-2026-syracuse/",
-   "why": "Lower gas prices help retirees on a fixed income and commuters. Costs are still above last year, so review the driving and grocery lines in a client’s budget."
-  },
-  {
-   "art": "dome",
-   "body": "The deduction stays at up to $2,500. It starts to shrink at $90,000 of income for a single person and $180,000 for a couple, and ends at $105,000 and $210,000. The employer limit rises from $5,250, though companies do not have to offer it.",
-   "date": "2026-12-26",
-   "dept": "benefits",
-   "short": "Income limits rise by $5,000, and employers can give up to $5,400 a year in tax-free education help.",
-   "source": "Kiplinger",
-   "title": "More borrowers can deduct student loan interest in 2027",
-   "url": "https://www.kiplinger.com/taxes/education-tax-changes-hitting-your-wallet",
-   "why": "This matters to young professionals and to clients’ adult children. Ask whether their employer offers help with education costs, because many people never check."
+   "short": "Oil fell about 1% Tuesday to around $79 a barrel. Attacks near the Strait of Hormuz continue to disrupt a major shipping route.",
+   "source": "Yahoo Finance",
+   "title": "U.S. oil slips below $80 even as ships are attacked",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+   "why": "Oil prices reach clients through gas, heating and travel costs. Retirees on a fixed income feel changes first, so leave some room in the monthly budget."
   },
   {
    "art": "market",
-   "body": "The figures cover October, so they look back about two months. A separate government report on home prices comes out at the same time.",
+   "body": "Prices rose most in Chicago, at 6.5%, and fell 2.8% in Seattle. After inflation, U.S. home values have fallen for 17 months in a row. The average 30-year mortgage rate was 7.21% last week, according to Freddie Mac.",
    "date": "2026-12-29",
    "dept": "trades",
-   "short": "Economists expect prices in 20 large cities to be up 2.4% from a year earlier, a little slower than last month’s 2.6%.",
-   "source": "XTB",
-   "title": "A home price report is due at 9 a.m.",
-   "url": "https://xtb.com/int/market-analysis/news-and-research/economic-calendar-us-housing-market-data-in-focus-29-12-2026",
-   "why": "Retirees thinking about downsizing and young families hoping to buy both watch this. National figures can look very different from a client’s own neighborhood."
+   "short": "National home prices were up 1.9% in October from a year earlier, down from 2.1% in September.",
+   "source": "RISMedia",
+   "title": "Home prices are rising more slowly than other costs",
+   "url": "https://www.rismedia.com/2026/12/29/rates-slow-home-price-growth-elevated-inflation-lingers/",
+   "why": "Clients counting on a home sale to help pay for retirement should use a local estimate, not a national one. High mortgage rates also keep many young buyers waiting."
   }
  ],
  "talk": {
-  "q": "Do you have a rough idea of your total income for this year?",
-  "why": "Income affects taxes, the new deduction for people 65 and older, and Medicare costs two years from now. Knowing the number helps a client decide by Thursday whether a conversion, gift or sale makes sense."
+  "q": "Is there anything you meant to finish this year that we haven’t done yet?",
+  "why": "Tomorrow is the last day for most 2026 withdrawals, conversions and gifts. The question also brings up inherited IRAs, unspent flexible spending money and gifts to family that a client may have forgotten."
  },
  "ticks": [
   {
-   "c": "-0.16%",
-   "d": -1,
-   "n": "S&P 500",
-   "v": "7,418.97"
-  },
-  {
-   "c": "-0.11%",
-   "d": -1,
-   "n": "Dow",
-   "v": "50,481.92"
-  },
-  {
-   "c": "-0.38%",
-   "d": -1,
-   "n": "Nasdaq",
-   "v": "25,090.63"
-  },
-  {
    "c": "-0.34%",
    "d": -1,
-   "n": "Russell 2000",
-   "v": "2,692.19"
+   "n": "S&P 500",
+   "v": "7,393.40"
   },
   {
-   "c": "unchanged",
+   "c": "-0.05%",
+   "d": -1,
+   "n": "Dow",
+   "v": "50,455.94"
+  },
+  {
+   "c": "-0.61%",
+   "d": -1,
+   "n": "Nasdaq",
+   "v": "24,936.33"
+  },
+  {
+   "c": "-0.22%",
+   "d": -1,
+   "n": "Russell 2000",
+   "v": "2,686.33"
+  },
+  {
+   "c": "up from 5.04%",
    "d": 0,
    "n": "10-year yield",
-   "v": "5.04%"
+   "v": "5.07%"
   },
   {
-   "c": "up from 14.82",
+   "c": "up from 15.43",
    "d": 0,
    "n": "VIX",
-   "v": "15.43"
+   "v": "15.55"
   },
   {
    "c": "raised 0.25 on Dec 9",
@@ -213,5 +213,5 @@
    "v": "4–4.25%"
   }
  ],
- "updated": "6:16 AM ET"
+ "updated": "6:17 AM ET"
 }
