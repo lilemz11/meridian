@@ -1,77 +1,109 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "updated": "6:17 AM ET",
-  "mood": "Stock futures are little changed after two small down days, with Fed notes due at 2 p.m. and one day left for 2026 tax moves",
+  "mood": "Stock futures are lower and oil is up sharply on the last trading day of 2026, which is also the last day for most 2026 tax moves",
   "plain": [
     {
-      "q": "Why did stocks fall again on Tuesday?",
-      "a": "The S&P 500 slipped 0.3% to 7,393, its second small drop in a row. Big technology and chip companies led the way down, and long-term interest rates rose. Energy companies did well. The index is still up 8% this year."
+      "q": "How did the stock market do this year?",
+      "a": "Pretty well overall, with a lot of ups and downs. The S&P 500 was up about 7% for 2026 through Wednesday, even after three down days in a row. Energy companies led the way, up about 40%. One trading day is left, so the final number will be a little different."
     },
     {
-      "q": "What do I still need to finish by tomorrow?",
-      "a": "Thursday, December 31 is the last day for most 2026 required withdrawals, Roth conversions, gifts to charity and selling investments at a loss. Companies can set their own cutoff times, so please call today. IRA and HSA contributions for 2026 can wait until April 15, 2027."
+      "q": "Is it too late to do anything for 2026?",
+      "a": "Not quite, but today is the last day for most of it. That includes required withdrawals, Roth conversions, gifts to charity and selling investments at a loss. Companies set their own cutoff times, so please call this morning. IRA and HSA contributions for 2026 can still be made until April 15, 2027."
     },
     {
-      "q": "What are these Fed notes everyone is waiting for?",
-      "a": "At 2:00 PM ET today the Fed releases a written summary of its December meeting, when it raised rates by a quarter point. People will read it for clues about January. It won't change your savings rate today, but it can move bond and stock prices for a few hours."
+      "q": "Will interest rates keep going up?",
+      "a": "Fed officials think more increases are likely. Notes from their December meeting, released Wednesday, say almost all of them expect it would be appropriate if the economy goes as they think. Nothing is decided yet. Their next decision is January 27."
     },
     {
-      "q": "Will my prescriptions cost less in January?",
-      "a": "Maybe. Medicare drug plans get lower prices on 15 more drugs starting Friday, including Ozempic and Trelegy. What you pay depends on your plan, and a flat copay may not change. The plan deductible also starts over in January, so your first refill could cost more."
+      "q": "Why didn’t my bond funds do better this year?",
+      "a": "When interest rates rise, the prices of older bonds usually fall, and rates rose this year. The interest those funds pay made up for much of that. J.P. Morgan’s year-end review said core bonds had a slightly negative return through November. The good news is that new bonds now pay more."
     },
     {
-      "q": "Can I still get a good rate on a CD?",
-      "a": "Some banks are still paying well. Bankrate listed one-year CDs as high as 4.90% this week, while the national average was 2.18%. It pays to compare, check that the bank or credit union is federally insured, and only lock up money you won't need before the CD ends."
+      "q": "Is gas about to get more expensive?",
+      "a": "It could, but nobody knows. Oil jumped about 5% early this morning on worries about Iran. Regular gas averaged $3.33 a gallon Wednesday, down from $3.50 a month ago, according to AAA. Gas prices often take some time to follow oil, and they don’t always move by the same amount."
     }
   ],
   "headlines": [
     {
-      "title": "The S&P 500 and the Dow both show a “death cross”",
-      "source": "StockAnalysis",
-      "url": "https://stockanalysis.com/news/sp-500-dow-death-crosses-first-since-april-2025/",
-      "what": "This chart signal appears when the average price over the last 50 days drops below the average over the last 200 days. It is the first since April 2025, when the market had already reached its low for the year. After the last 20, the S&P 500 usually fell further over the next month but did much better over longer periods.",
-      "ask": "“I saw the words ‘death cross’ on TV. Should I sell?”",
-      "say": "“It’s a scary name for a simple thing: prices have been weaker lately than they were earlier in the year. Sometimes more declines follow, and sometimes they don’t. I wouldn’t change a long-term plan because of one chart. Let’s check that the money you need soon is in safer places.”",
-      "avoid": "Saying the signal means nothing, or that it tells us what stocks will do next."
+      "title": "Report: the president is weighing new strikes on Iran, and oil jumps",
+      "source": "Investing.com via Yahoo Finance",
+      "url": "https://ca.finance.yahoo.com/news/trump-weighs-fresh-iran-strikes-030412231.html",
+      "what": "The New York Times reported that President Trump is considering another round of major strikes, and that no final decision has been made. Oil rose about 5% early Thursday, with the main world price near $89 a barrel.",
+      "ask": "“Should I move to cash before something happens?”",
+      "say": "“I understand why this is worrying. No decision has been announced, and I can’t tell you what markets will do if one is. What I can do is make sure the money you need for the next year or two isn’t riding on it. Let’s look at that together.”",
+      "avoid": "Predicting whether strikes will happen, or telling a client that war is good or bad for stocks."
     },
     {
-      "title": "The president says the U.S. has given Cuba its terms",
-      "source": "ABC News",
-      "url": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514",
-      "what": "President Trump said Tuesday that Secretary of State Marco Rubio has delivered U.S. terms and is talking with Cuban officials daily. Cuba’s ambassador to the United Nations says there have been no talks since the strikes.",
-      "ask": "“Is this going to turn into a bigger war, and what happens to my money?”",
-      "say": "“I don’t know how this will turn out, and the two sides are describing it differently. The market’s reaction has been small so far, but that could change. What we can control is your cash cushion and how your money is spread out, so let’s look at both.”",
-      "avoid": "Guessing how the talks will end, or sharing a political opinion."
+      "title": "The Dow drops nearly 500 points as stocks fall a third day",
+      "source": "Zacks via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-31-072000614.html",
+      "what": "The Dow lost 493 points on Wednesday, or about 1%, and the S&P 500 fell 0.8% to 7,331. All 11 parts of the market finished lower.",
+      "ask": "“Five hundred points sounds terrible. What happened?”",
+      "say": "“It sounds bigger than it is. With the Dow near 50,000, 500 points is about 1%. Investors are worried about higher interest rates. Days like this are a normal part of owning stocks. Has anything changed about when you need this money?”",
+      "avoid": "Calling it a buying opportunity, or promising that prices will bounce back."
     },
     {
-      "title": "New limits on selling AI chips to China start Friday",
-      "source": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
-      "what": "The law bars licenses for selling the most powerful U.S. artificial intelligence chips to China. President Trump said he would let it take effect without his signature. A widely followed index of chip companies fell about 1.9% Tuesday.",
-      "ask": "“Do I own any of these chip companies?”",
-      "say": "“You may, even if you never bought one yourself. Many index funds and technology funds hold them. Let’s look at your funds together and see how much of your money depends on a few big technology companies.”",
-      "avoid": "Suggesting a client buy or sell a particular chip stock."
+      "title": "A new health law affects Medicare doctors and hospital prices",
+      "source": "The White House",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/",
+      "what": "The president has signed the Health Care Extenders and Improvement Act. It raises what Medicare pays doctors in 2027. Hospitals must post their standard prices starting in 2028.",
+      "ask": "“Does this change my Medicare?”",
+      "say": "“Not your card, your plan or your 2027 Part B premium. It mostly changes how doctors and hospitals are paid, and some parts don’t start until 2028 or 2029. If you have a question about a certain doctor, call the office and ask whether they take your plan.”",
+      "avoid": "Saying the law will lower a client’s medical bills, or giving a political view of it."
     },
     {
-      "title": "Google says a hacker copied code from two of its AI models",
-      "source": "StockAnalysis",
-      "url": "https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/",
-      "what": "Google’s parent company, Alphabet, said the break-in happened on December 24 and 25. It found no sign that customer or user information was reached. It also said its products are running normally.",
-      "ask": "“I use Gmail. Is my information safe?”",
-      "say": "“Google says it found no sign that customer information was touched. It’s still smart to use a strong password and two-step sign-in, especially for email, because email is how many other accounts get reset. And if anyone calls saying they’re from Google, hang up.”",
-      "avoid": "Promising that a client’s accounts are safe, or guessing who was behind it."
+      "title": "A chip maker may lend Oracle up to $15.7 billion to buy its chips",
+      "source": "Quartz",
+      "url": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026",
+      "what": "Oracle’s filing shows a supplier loan of up to $15.7 billion, with nothing borrowed as of November 30. The Information reported that the lender is Broadcom and that the chips are for OpenAI.",
+      "ask": "“Are these AI companies just paying each other? Is this a bubble?”",
+      "say": "“It’s a fair question. When a seller lends money to its buyer, sales can look stronger, and the seller takes on more risk if the buyer struggles. That doesn’t tell us what the stocks will do. It’s a good reason to check how much of your money is in a few technology companies.”",
+      "avoid": "Calling AI a bubble, or saying that it isn’t one."
     },
     {
-      "title": "Safety review of Tesla door handles grows to 3.7 million cars",
-      "source": "Insurance Journal",
-      "url": "https://www.insurancejournal.com/news/national/2026/12/29/897292.htm",
-      "what": "Federal regulators are looking at electronic door handles that can stop working when the car’s small 12-volt battery loses power. They have 34 complaints, and 29 say someone was trapped. This step could lead to a recall, but none has been ordered.",
-      "ask": "“My daughter drives one. And should I be worried about the stock?”",
-      "say": "“For the car, she should learn where the manual door releases are, front and back, and show anyone who rides with her. As for the stock, news like this can move one company quickly. That’s why we look at how much of your savings sits in any single name.”",
-      "avoid": "Giving an opinion on where the stock is going, or saying the cars are safe or unsafe."
+      "title": "Nearly two in three voters over 50 worry about their finances",
+      "source": "InvestmentNews",
+      "url": "https://www.investmentnews.com/retirement-planning/retirement-cost-fears-grip-older-americans-ahead-of-new-congress/269606",
+      "what": "In an AARP poll of 1,200 registered voters age 50 and older, 64% said they worry about their personal finances. Protecting Social Security was the top priority, rated most important by 89%.",
+      "ask": "“Am I behind everyone else?”",
+      "say": "“You’re not alone in worrying. Comparing yourself with other people doesn’t tell us much, though. What matters is your own spending, your income and how long the money needs to last. Let’s write those three things down and see where you stand.”",
+      "avoid": "Telling a client they are fine before you have looked at their numbers."
     }
   ],
   "whatsnew": [
+    {
+      "area": "Retirement",
+      "title": "The SECURE 2.0 corrections are now law",
+      "detail": "H.R. 11373 was signed this week. Required withdrawals start at 73 for people born from 1951 through 1959, and at 75 for those born in 1960 or later. It also fixes wording on 529-to-Roth rollovers, catch-up contributions and the new Saver’s Match. The 2027 dollar limits do not change. Older notes that say it is awaiting a signature are out of date.",
+      "effective": "Signed the week of December 28, 2026; most fixes date back to December 2022",
+      "source": "Plan Sponsor Council of America",
+      "url": "https://www.psca.org/news/psca-news/2026/12/secure-2.0-technical-corrections-signed-into-law"
+    },
+    {
+      "area": "IRS",
+      "title": "The same law gives taxpayers new rights with the IRS",
+      "detail": "The IRS will have to decide a refund claim within 12 months, and a person who is turned down will have 30 days to appeal. Penalties for paid preparers who skip required checks double to $1,000 for each failure, starting now. This is background for you. Send clients with a refund dispute to their tax professional.",
+      "effective": "Refund claim rules start December 28, 2027",
+      "source": "Current Federal Tax Developments",
+      "url": "https://www.currentfederaltaxdevelopments.com/blog/2026/12/30/secure-20-corrections-and-a-major-tax-administration-overhaul-become-law"
+    },
+    {
+      "area": "Medicare",
+      "title": "Medicare doctors avoid a pay cut in 2027",
+      "detail": "The new health law replaces a planned 2.3% cut with a 2.365% raise for most doctors through 2027. It does not change telehealth, which stays covered under current rules through December 31, 2027. Medicare will start paying pharmacists to test for and treat flu, COVID-19, RSV and strep in January 2029, where states allow it.",
+      "effective": "Doctor pay: January 1, 2027",
+      "source": "Physicians Practice",
+      "url": "https://www.physicianspractice.com/view/health-care-extenders-bill-passed-7-things-practices-should-do-next"
+    },
+    {
+      "area": "FINRA",
+      "title": "You get a 30-day cushion if this year’s FINRA training runs late",
+      "detail": "Regulatory Element continuing education is due today, Thursday, December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status this morning.",
+      "effective": "January 1, 2027; covers 2026 training still unfinished on December 31",
+      "source": "FINRA Regulatory Notice 26-29",
+      "url": "https://www.finra.org/rules-guidance/notices/26-29"
+    },
     {
       "area": "Taxes",
       "title": "IRS sets 2027 mileage rates",
@@ -89,44 +121,12 @@
       "url": "https://www.latintimes.com/law-ends-wounded-veteran-tax-combat-injured-retirees-603587"
     },
     {
-      "area": "FINRA",
-      "title": "You get a 30-day cushion if this year’s FINRA training runs late",
-      "detail": "Regulatory Element continuing education is still due tomorrow, Thursday, December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status today.",
-      "effective": "January 1, 2027; covers 2026 training still unfinished on December 31",
-      "source": "FINRA Regulatory Notice 26-29",
-      "url": "https://www.finra.org/rules-guidance/notices/26-29"
-    },
-    {
       "area": "Tax credits",
-      "title": "The Saver’s Match replaces the Saver’s Credit on Friday",
+      "title": "The Saver’s Match replaces the Saver’s Credit tomorrow",
       "detail": "The government will match 50% of the first $2,000 a person saves for retirement, up to $1,000 a year. Income must be below $35,500 for a single person or $71,000 for a couple. The match can’t go into a Roth account, so a traditional IRA or eligible workplace plan is needed. It mostly helps clients’ adult children and part-time workers.",
       "effective": "January 1, 2027; claimed on the 2027 tax return",
       "source": "Kiplinger",
       "url": "https://www.kiplinger.com/taxes/big-federal-tax-changes-to-know-for-2027"
-    },
-    {
-      "area": "Retirement",
-      "title": "SECURE 2.0 corrections still await a signature",
-      "detail": "H.R. 11373 has passed both chambers. It would settle the RMD starting age at 73 for people born in 1959 and 75 for those born in 1960 or later, and fix wording on 529-to-Roth rollovers. No report of a signature was found as of this morning, so check its status before discussing it as law.",
-      "effective": "Awaiting signature; most retirement fixes would date back to December 2022",
-      "source": "Quartz",
-      "url": "https://qz.com/what-the-secure-2-0-fix-bill-changes-for-retirement-savers-taxpayers"
-    },
-    {
-      "area": "SEC",
-      "title": "SEC proposes new rules on keeping client messages",
-      "detail": "The proposal would give investment advisers with strong written policies some protection when an employee texts a client from an unapproved app. It is not in force, and similar changes are proposed for brokers. Nothing changes for you today: keep client messages on the systems your firm approves.",
-      "effective": "Proposed December 10, 2026; comments due February 12, 2027",
-      "source": "Mayer Brown",
-      "url": "https://www.mayerbrown.com/en/insights/publications/2026/12/sec-proposes-off-channel-communications-safe-harbor-and-modernization-of-investment-adviser-recordkeeping-rule"
-    },
-    {
-      "area": "Brokerage fees",
-      "title": "Schwab raises an advice fee for its largest accounts",
-      "detail": "In Schwab Wealth Advisory, the rate on money between $10 million and $25 million rises from 0.30% to 0.45%, and between $5 million and $10 million from 0.50% to 0.55%. Rates below $5 million do not change, and TheStreet reports most existing clients will see no overall change. Prospects who compare costs may bring it up.",
-      "effective": "January 1, 2027",
-      "source": "TheStreet",
-      "url": "https://www.thestreet.com/personal-finance/charles-schwab-wealth-advisory-fee-hike-2027"
     },
     {
       "area": "Retirement",
@@ -138,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Helping a client see how much they have in a few big companies",
+    "focus": "Reviewing the year with a client without comparing them to the S&P 500",
     "term": {
-      "t": "Concentration risk",
-      "b": "This is the danger of having too much money in one stock, one industry or one idea. If that one thing falls, a large part of the savings falls with it. It can hide inside funds, because several funds may own the same big technology companies. Say “a lot of eggs in one basket” with clients, and then show them the number."
+      "t": "Total return",
+      "b": "This is everything an investment earned: the change in its price plus the interest or dividends it paid. A bond fund can drop in price and still come close to breaking even once its interest is counted. With clients, say “what you earned in all, including the income.” When you compare two investments, make sure both numbers count the income."
     },
-    "drill": "In 60 seconds, explain to a client how they can own Nvidia or Alphabet without ever buying either one. Use one everyday comparison, avoid the words “exposure” and “allocation,” and finish by offering to review their funds.",
-    "model": "“Think of a fund as a grocery basket someone else packed for you. You may have three baskets, and it feels like variety, but all three could have the same few items on top. A lot of popular funds hold the same large technology companies. That’s worked well at times, and it also means they can drop together, like some did this week. Would you like me to add up how much you have in those companies across all your accounts?”",
-    "roleplay": "A 68-year-old client says: “The TV said ‘death cross,’ and I have a big gain in one tech stock. Should I sell it all before tomorrow?” Practice: thank them for calling, ask what the money is for and when they need it, explain that selling this year adds the gain to 2026 income and that selling next year would count for 2027, and don’t predict the stock. Then suggest looking at the size of the holding with their tax professional before choosing an amount or a date.",
+    "drill": "In 60 seconds, explain why a client’s account may have grown less than the S&P 500 this year. Use one everyday comparison, don’t apologize for the bonds and cash, and finish with a question about what the money is for.",
+    "model": "“The S&P 500 is all stocks. Your account is more like a car with good brakes: some of it is built to grow, and some of it is there so you never have to sell stocks at a bad time. The stock part went up this year. The bond part had a slow year because interest rates rose, but it kept paying you income. So the question I’d ask isn’t whether we beat the S&P. It’s whether your money did the job you needed it to do. What were you hoping it would do for you this year?”",
+    "roleplay": "A 71-year-old client calls at 10 a.m.: “I just heard about Iran, and my neighbor made more than I did this year. Move everything to cash today.” Practice: thank them for calling, ask what worries them most, and ask what money they need in the next two years. Explain that selling today could add gains to their 2026 income, which can also affect 2028 Medicare premiums. Don’t predict the news. Offer to review the size of their cash cushion first.",
     "read": {
-      "title": "StockAnalysis: S&P 500 and Dow hit death crosses",
-      "url": "https://stockanalysis.com/news/sp-500-dow-death-crosses-first-since-april-2025/"
+      "title": "J.P. Morgan: 2026 market recap for stocks, bonds, gold and oil",
+      "url": "https://www.chase.com/personal/investments/learning-and-insights/article/2026-market-recap-stocks-bonds-gold-oil"
     }
   }
 }

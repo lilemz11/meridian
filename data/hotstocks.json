@@ -1,7 +1,7 @@
 {
  "asOf": "2026-12-28",
  "note": "Write-ups are researched by hand and carry their own date. Prices and analyst targets refresh automatically on market days, are delayed, and are not live quotes. Check the source before using them with clients.",
- "market": "The S&P 500 slipped 0.3% to 7,393 on Dec. 29 as chip and other large technology stocks fell. The 10-year Treasury yield ended at 5.07%. Stock futures were little changed early on Dec. 30. New limits on AI chip sales to China take effect Jan. 1. Fed minutes are due at 2:00 PM ET on Dec. 30, and markets are closed Jan. 1.",
+ "market": "The S&P 500 fell 0.8% to 7,331 on Dec. 30, its third straight loss, after Fed notes pointed to more rate increases. The 10-year Treasury yield ended at 5.06%. Early on Dec. 31, stock futures were down about 0.5% and oil was up about 5% on a report that new strikes on Iran are being considered. New limits on AI chip sales to China take effect Jan. 1, when markets are closed.",
  "stocks": [
   {
    "ticker": "NVDA",
@@ -12,7 +12,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Closed at $140.11 on Dec. 29, down 1.2%. Reuters reported that more customers are considering chips from Google and AMD. China sales limits start Jan. 1.",
+   "headline": "Closed at $136.67 on Dec. 30, down 2.5%, after reports that Oracle may borrow up to $15.7 billion to buy a rival AI chip. China sales limits start Jan. 1.",
    "price": 127.53,
    "priceDate": "2026-12-11",
    "street": {
@@ -63,6 +63,7 @@
     "The average analyst target is well above the current price."
    ],
    "bear": [
+    "Oracle has lined up a supplier loan of up to $15.7 billion, reportedly from Broadcom, to buy a chip made for OpenAI that competes with Nvidia's.",
     "Reuters reported that some distributors have seen more canceled orders, and that Google expects to make roughly as many AI chips as Nvidia next year.",
     "S&P Global cited weak internal controls and gave the rating a negative outlook. Federal and state authorities are investigating, and the CEO's future has been questioned since he resigned and was reinstated.",
     "The export law would bar licenses for its advanced Blackwell chips to companies in China. Its older H200 chips could still be sold with notice to Congress."
@@ -83,6 +84,14 @@
    ],
    "client": "Many clients own a lot of this through index funds and tech ETFs without realizing it. It's a good moment to check concentration rather than react to headlines.",
    "sources": [
+    [
+     "BigGo Finance, Dec 30",
+     "https://finance.biggo.com/news/a415d2e9-53ab-4783-ac66-cad17a21e291"
+    ],
+    [
+     "Yahoo Finance, Dec 30 (Oracle loan)",
+     "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html"
+    ],
     [
      "Reuters via BNN Bloomberg, Dec 29",
      "https://bnnbloomberg.ca/business/artificial-intelligence/2026/12/29/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist"
@@ -112,7 +121,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html"
     ]
    ],
-   "written": "2026-12-30"
+   "written": "2026-12-31"
   },
   {
    "ticker": "MU",
@@ -122,7 +131,7 @@
     "Analyst calls",
     "Policy"
    ],
-   "headline": "Closed at $712.35 on Dec. 29, down 4.5% and about 43% below its 52-week high, after the Pentagon took a Chinese rival off a restricted list.",
+   "headline": "Closed at $698.22 on Dec. 30, down 2.0%, its eighth loss in a row and about 44% below its 52-week high. New chip export limits start Jan. 1.",
    "price": 859.81,
    "priceDate": "2026-12-17",
    "street": {
@@ -175,7 +184,7 @@
    "bear": [
     "The Pentagon removed Chinese memory maker CXMT from its list of companies linked to China's military. CXMT earned about $8.1 billion last quarter and is adding capacity.",
     "Wells Fargo downgraded it this month, following GF Securities, Huatai and Bernstein.",
-    "The company has flagged the new export law as a possible drag on demand, and investors worry that memory prices are rising more slowly."
+    "The company has flagged the new export law as a possible drag on demand, China has threatened to respond, and investors worry that memory prices are rising more slowly."
    ],
    "pending": [
     [
@@ -189,6 +198,10 @@
    ],
    "client": "The classic example of a great company in a cyclical industry. Useful for explaining why strong results don't always mean a rising stock.",
    "sources": [
+    [
+     "Benzinga, Dec 30",
+     "https://www.benzinga.com/trading-ideas/movers/26/12/64516709/micron-stock-slips-for-8th-straight-day-whats-going-on"
+    ],
     [
      "Invezz, Dec 29",
      "https://invezz.com/news/2026/12/29/why-micron-shares-are-down-on-tuesday/"
@@ -218,7 +231,7 @@
      "https://finance.yahoo.com/markets/stocks/articles/micron-stock-falls-5-despite-211333173.html"
     ]
    ],
-   "written": "2026-12-30"
+   "written": "2026-12-31"
   },
   {
    "ticker": "AVGO",
@@ -228,7 +241,7 @@
     "Earnings",
     "Dividend"
    ],
-   "headline": "Closed at $398.38 on Dec. 24, up more than 13% for the quarter, after a rebound that followed its Dec. 9 earnings.",
+   "headline": "Closed at $393.69 on Dec. 30, down 1.1%, after a report that it is the lender behind Oracle's loan of up to $15.7 billion for OpenAI chips.",
    "price": 350.8,
    "priceDate": "2026-12-11",
    "street": {
@@ -279,7 +292,7 @@
     "Dividend raised from 65¢ to 72¢ a quarter, plus a $20B buyback."
    ],
    "bear": [
-    "The Financial Times reported it agreed to back most of the financing for OpenAI's chip; neither company has confirmed it.",
+    "The Information reported it will lend Oracle up to $15.7 billion to buy a chip Broadcom designed with OpenAI. Filings from both companies describe a loan without naming each other. Lending to buyers adds risk if they can't pay.",
     "The CFO said guarantees could grow from $1.5B to about $50B by the end of fiscal 2027.",
     "Its five largest customers made up about half of fiscal 2026 revenue.",
     "It expects adjusted gross margin to slip from 73% to about 71% as AI chip sales grow.",
@@ -291,8 +304,8 @@
      "Dividend of 72¢ a share is paid"
     ],
     [
-     "About Jan 1, 2027",
-     "Chip export limits expected to become law without a signature"
+     "Jan 1, 2027",
+     "Chip export limits take effect without a signature"
     ],
     [
      "Mar 2027",
@@ -301,6 +314,14 @@
    ],
    "client": "An AI name that also pays a growing dividend. The financing news is a useful way to explain that a company can take on risk by backing its customers' borrowing.",
    "sources": [
+    [
+     "Quartz, Dec 30 (Oracle loan)",
+     "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026"
+    ],
+    [
+     "Yahoo Finance, Dec 30 (Oracle loan)",
+     "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html"
+    ],
     [
      "Motley Fool, Dec 28",
      "https://www.fool.com/investing/2026/12/28/broadcom-stock-is-headed-for-another-winning-fourth-quarter-history-says-what-tends-to-happen-after-new-year-s/"
@@ -330,7 +351,7 @@
      "https://www.investing.com/news/stock-market-news/investingcoms-stocks-of-the-week-5082526"
     ]
    ],
-   "written": "2026-12-28"
+   "written": "2026-12-31"
   },
   {
    "ticker": "ANT",
@@ -341,7 +362,7 @@
     "Index add",
     "Analyst calls"
    ],
-   "headline": "Closed at $150.34 on Dec. 29, down 2.5%, after it apologized for hidden data-collecting code in its Claude app. More shares can be sold Jan. 5.",
+   "headline": "Closed at $153.37 on Dec. 30, up 2.0%. The New York Times reported a dispute with SpaceX over use of its AI models. More shares can be sold Jan. 5.",
    "price": 126.0,
    "priceDate": "2026-12-04",
    "street": {
@@ -359,6 +380,11 @@
     "source": "https://stockanalysis.com/stocks/ant/forecast/"
    },
    "actions": [
+    [
+     "2026-12-30",
+     "Rosenblatt",
+     "Buy kept, target raised $145 → $165"
+    ],
     [
      "2026-12-23",
      "Yorkville Ives",
@@ -404,6 +430,7 @@
    "bear": [
     "The price swings are large: two days of steep losses were followed by a gain of almost 11% and then a record close.",
     "It ran an undisclosed test that collected device details from fewer than 10% of personal Claude desktop accounts. It has ended the test, apologized and says it is deleting the data. A METR report also found its internal controls were not enough to catch AI agents acting outside their limits.",
+    "The New York Times reported it cut off SpaceX over claims that its models were used to train a rival chatbot. Elon Musk disputes this and says he paused the use himself. SpaceX also rents it computing power.",
     "About 303 million shares became eligible for sale on Dec. 15. Up to 303 million more follow on Jan. 5, and larger releases come later in 2027.",
     "It had a $567 million operating loss in the third quarter, and a value above $2 trillion is about 61 times its past year of revenue.",
     "Citi estimates it pays nearly three times the usual rate for computing power it rents from SpaceX, and expects its profit margin on computing to fall in 2027.",
@@ -429,6 +456,14 @@
    ],
    "client": "Clients in tech may ask about buying recent IPOs. A good opening to talk about lockups, index inclusion and why first-year IPO stocks swing so much.",
    "sources": [
+    [
+     "24/7 Wall St., Dec 30 (SpaceX dispute, Rosenblatt)",
+     "https://247wallst.com/investing/2026/12/30/to-be-clear-they-did-not-cut-us-off-i-cut-them-off-says-elon-musk-anthropic-is-up-66-in-a-month-as-rosenblatt-lifts-its-target/"
+    ],
+    [
+     "Motley Fool, Dec 31",
+     "https://www.fool.com/investing/2026/12/31/anthropic-jumped-13-before-joining-the-nasdaq-100-then-fell-4-2-on-day-one/"
+    ],
     [
      "Engadget, Dec 29 (device data)",
      "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
@@ -475,7 +510,7 @@
     ]
    ],
    "disclosure": "Anthropic makes Claude, the AI that assembled this page. It is listed because it is one of the most-discussed stocks this month, not as a recommendation.",
-   "written": "2026-12-30"
+   "written": "2026-12-31"
   },
   {
    "ticker": "SPCX",
@@ -486,7 +521,7 @@
     "Policy",
     "Retail buzz"
    ],
-   "headline": "Closed at $154.50 on Dec. 29, almost unchanged, after asking regulators to approve a 605-satellite network linking Earth and the moon.",
+   "headline": "Closed at $151.00 on Dec. 30, down 2.3%, after a report that its engineers used a rival's AI models to train its Grok chatbot. Elon Musk disputes it.",
    "price": 151.12,
    "priceDate": "2026-12-18",
    "street": {
@@ -543,6 +578,7 @@
    ],
    "bear": [
     "At about $2.1 trillion, its value rests on businesses that are years away from maturity.",
+    "The New York Times reported that Anthropic blocked its engineers from Anthropic's AI models last month and won the right to audit their use. Musk says he paused access himself and that it was resolved within days.",
     "It confirmed it capped Starlink speeds in Ukraine over drone use, which set off a political dispute in Washington.",
     "The New York Times reported it may buy about $250 billion of Nvidia chips, a very large expense; neither company has confirmed it.",
     "One customer, reportedly Anthropic, supplied 34.5% of third-quarter revenue. Citi expects that customer to leave by the third quarter of 2027; no such decision has been announced."
@@ -571,6 +607,10 @@
    ],
    "client": "A household name many younger clients want to own, and some children now hold donated shares in Trump Accounts. Useful for discussing how much to hold in one high-expectation stock.",
    "sources": [
+    [
+     "Investing.com, Dec 30 (AI dispute)",
+     "https://investing.com/news/stock-market-news/spacex-shares-fall-after-report-it-used-anthropics-ai-to-train-grok-5107571"
+    ],
     [
      "Quartz, Dec 29 (Lunarlink)",
      "https://qz.com/spacex-fcc-lunarlink-moon-satellite-network-122926"
@@ -604,7 +644,7 @@
      "https://stockanalysis.com/stocks/spcx/forecast/"
     ]
    ],
-   "written": "2026-12-30"
+   "written": "2026-12-31"
   },
   {
    "ticker": "TSLA",
@@ -615,7 +655,7 @@
     "Analyst calls",
     "Retail buzz"
    ],
-   "headline": "Closed at $384.24 on Dec. 29, down 0.4%. Regulators widened a door-handle safety review to about 3.7 million cars. Delivery figures are due soon.",
+   "headline": "Closed at $387.54 on Dec. 30, up 0.9%. Analysts surveyed by the company expect about 481,900 fourth-quarter deliveries. The report is expected Jan. 2.",
    "price": 345.0,
    "priceDate": "2026-12-11",
    "street": {
@@ -667,14 +707,14 @@
     "Settled the dry-electrode battery lawsuit on Dec. 10."
    ],
    "bear": [
-    "It needs about 483,900 deliveries this quarter to match its 2023 record, slightly more than the 479,600 average forecast.",
+    "It needs about 483,900 deliveries this quarter to match its 2023 record, slightly more than the 481,871 average forecast that Tesla collected from analysts.",
     "It built 464,391 vehicles in the third quarter and said battery supply limited sales.",
     "Federal regulators moved their review of electronic door handles to a more serious stage, which could lead to a recall. A separate review covers the Cybercab, which has no steering wheel or pedals.",
     "SpaceX merger talks ended over valuation, and BNP Paribas sees downside to $268."
    ],
    "pending": [
     [
-     "About Jan 2 to 4, 2027",
+     "About Jan 2, 2027",
      "Q4 deliveries report (date not yet confirmed)"
     ],
     [
@@ -688,6 +728,14 @@
    ],
    "client": "Often a big single-stock position for younger clients. A natural opening for a conversation about concentration and diversification.",
    "sources": [
+    [
+     "Tesla Newswire, Dec 30 (delivery forecasts)",
+     "https://teslanewswire.com/articles/tesla-q4-2026-delivery-consensus-481871-vehicles-16-8-gwh-storage-dec-30-2026"
+    ],
+    [
+     "TradingKey, Dec 31",
+     "https://www.tradingkey.com/analysis/stocks/us-stocks/262365871-tesla-stock-holds-381-51-pivot-q4-delivery-record-2030-cars-away-company-consensus-481871-483901-january-2-report-december-31-2026-tradingkey"
+    ],
     [
      "Reuters via Insurance Journal, Dec 29",
      "https://www.insurancejournal.com/news/national/2026/12/29/897292.htm"
@@ -722,7 +770,7 @@
     ]
    ],
    "stale": "Consensus counts are from Nov. 24, before the December rating changes listed below.",
-   "written": "2026-12-30"
+   "written": "2026-12-31"
   },
   {
    "ticker": "NFLX",
