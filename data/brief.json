@@ -1,60 +1,56 @@
 {
  "calendar": [
   {
-   "date": "2026-12-31",
-   "note": "Call this morning, because companies may stop taking requests early. Clients who turned 73 this year may wait until April 1, 2027",
-   "what": "Last day for 2026 required withdrawals"
-  },
-  {
-   "date": "2026-12-31",
-   "note": "Workplace plan contributions for 2026 end too. IRA and HSA contributions can wait until April 15, 2027",
-   "what": "Last day for 2026 Roth conversions, charitable gifts and tax-loss sales"
-  },
-  {
-   "date": "2026-12-31",
-   "note": "For SSI and for people who began Social Security before May 1997. Everyone else starts January 13",
-   "what": "Early payment day for some January benefits"
-  },
-  {
    "date": "2027-01-01",
    "note": "One change allowed through March 31, only for people already in Medicare Advantage",
    "what": "First day to switch Medicare Advantage plans"
   },
   {
-   "date": "2026-12-31",
-   "note": "8:30 AM ET. Forecast is 188,000, up from 181,000",
-   "what": "Weekly count of new unemployment claims"
+   "date": "2027-01-01",
+   "note": "Runs through March 31. Coverage starts the month after signing up, and a late penalty may apply",
+   "what": "First day to sign up for Medicare Part B if you missed it earlier"
   },
   {
    "date": "2027-01-01",
-   "note": "Stocks trade a full day today; bond trading ends early, at 2:00 PM ET. Both reopen Monday, January 4",
+   "note": "2026 IRA and HSA contributions are still allowed until April 15. Label the year clearly",
+   "what": "First day for 2027 IRA, HSA and workplace plan contributions"
+  },
+  {
+   "date": "2027-01-04",
+   "note": "Take it soon and ask a tax professional about Form 5329",
+   "what": "First business day to fix a missed 2026 required withdrawal"
+  },
+  {
+   "date": "2027-01-01",
+   "note": "Stocks and bonds reopen Monday, January 4",
    "what": "US markets closed for New Year's Day"
   },
   {
    "date": "2027-01-05",
-   "note": "10:00 AM ET",
+   "note": "10:00 AM ET. Job openings were 7.74 million in October",
    "what": "Reports on job openings and factory activity"
   },
   {
+   "date": "2027-01-07",
+   "note": "8:30 and 10:00 AM ET. Claims were 188,000 last week",
+   "what": "Weekly unemployment claims and a report on service businesses"
+  },
+  {
    "date": "2027-01-08",
-   "note": "8:30 AM ET. Employers cut 6,000 jobs in November",
+   "note": "8:30 AM ET. An early forecast is for 70,000 new jobs, after a loss of 6,000 in November",
    "what": "Monthly jobs report for December"
   }
  ],
- "date": "2026-12-31",
- "gaps": "Sources differ on whether the retirement corrections law was signed on December 28 or 29, and full-year 2026 returns won’t be final until after today’s close.",
+ "date": "2027-01-01",
+ "gaps": "No stock futures are quoted here because markets are closed for the holiday, and sources differ on whether the new chip export law takes effect January 1 or 2.",
  "learn": {
-  "b": "A basis point is one hundredth of a percentage point. So 25 basis points is 0.25%, and 100 basis points is 1%. People use the term for interest rates and fees because it avoids confusion about small changes. With clients, just say “a quarter of a percent.” On $100,000, one basis point is $10 a year.",
-  "t": "Concept of the day: basis point"
+  "b": "The yield curve compares what Treasury bonds pay for different lengths of time. Usually, longer bonds pay more because your money is tied up longer. On Thursday the two-year paid 4.98% and the 10-year paid 5.21%. With clients, just say “you’re paid a little extra for waiting longer,” then ask if that extra is worth it for them.",
+  "t": "Concept of the day: yield curve"
  },
- "marketsAsOf": "Figures are from the last close, Wednesday, Dec 30. Fed rate set Dec 9.",
+ "marketsAsOf": "Figures are from the last close, Thursday, Dec 31. Markets are closed today. Fed rate set Dec 9.",
  "sectorNote": "",
  "sectors": [],
  "sp5": [
-  {
-   "n": "Wed Dec 23",
-   "v": 0.82
-  },
   {
    "n": "Thu Dec 24",
    "v": 0.71
@@ -70,141 +66,145 @@
   {
    "n": "Wed Dec 30",
    "v": -0.84
+  },
+  {
+   "n": "Thu Dec 31",
+   "v": -0.9
   }
  ],
  "stories": [
   {
+   "art": "market",
+   "body": "Higher oil prices and the Fed’s plans for more increases were the main reasons given. The two-year yield also rose, from 4.83% to 4.98%. Rates were slightly higher for a short time in early October. The Fed’s next decision is January 27.",
+   "date": "2026-12-31",
+   "dept": "markets",
+   "lead": true,
+   "short": "The 10-year Treasury yield jumped to 5.21% on Thursday. It began the year at 4.18%.",
+   "source": "Stock Titan",
+   "title": "Treasury yields finish at their highest year-end level since 1999",
+   "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026",
+   "why": "New CDs and bonds may pay retirees more, but bond funds they already own probably slipped on Thursday. Clients may notice when they check year-end balances this weekend."
+  },
+  {
    "art": "sail",
-   "body": "Medicare will use 2026 income to set 2028 premiums. For 2027, a single person pays extra once income passes $112,000. The 2028 cutoffs are not known yet. Clients who turned 73 this year may wait until April 1, 2027 for their first required withdrawal.",
+   "body": "This window is only for people who already have a Medicare Advantage plan. The change takes effect on the first day of the month after the plan gets the request. Someone who returns to Original Medicare can also join a separate drug plan.",
+   "date": "2027-01-01",
+   "dept": "benefits",
+   "lead": true,
+   "short": "They may switch to another Medicare Advantage plan or return to Original Medicare through March 31.",
+   "source": "Medicare.gov",
+   "title": "People in Medicare Advantage can change plans starting today",
+   "url": "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan",
+   "why": "January is when clients find out that a doctor or drug isn’t covered. Anyone thinking of leaving should first check whether they can get a Medigap policy, because approval isn’t guaranteed in most states."
+  },
+  {
+   "art": "sail",
+   "body": "The client should take the missed amount as soon as possible and file IRS Form 5329. Correcting it within about two years lowers the penalty to 10%. The IRS may waive it for a good reason, such as illness. The 2027 withdrawal is separate and is still due.",
+   "date": "2026-06-29",
+   "dept": "benefits",
+   "lead": true,
+   "short": "The penalty is 25% of the missed amount. It can fall to 10%, or be waived, if the client acts.",
+   "source": "Fidelity",
+   "title": "A missed 2026 required withdrawal can still be fixed",
+   "url": "https://www.fidelity.com/learning-center/personal-finance/missed-rmd-how-to-fix",
+   "why": "Yesterday was the deadline for most clients 73 and older. A quick check of your list on Monday could save someone real money. Send penalty questions to their tax professional."
+  },
+  {
+   "art": "sail",
+   "body": "The 3.6% raise shows up in payments on January 13, 20 and 27. An average retired couple goes from $3,238 to $3,355 a month before Medicare is taken out. Clients with higher incomes may pay more for Medicare, so their increase could be smaller.",
    "date": "2026-12-31",
    "dept": "benefits",
-   "lead": true,
-   "short": "Required withdrawals, Roth conversions, charitable gifts and tax-loss sales must be finished today. Income added today can also raise Medicare premiums in 2028.",
-   "source": "International Business Times UK",
-   "title": "Today is the final day for 2026 withdrawals, conversions and gifts",
-   "url": "https://ibtimes.co.uk/december-2026-medicare-premium-surcharges-1841337",
-   "why": "A missed required withdrawal can bring a tax penalty of up to 25%. Before a last-minute Roth conversion, check the client’s income, because a conversion can’t be undone."
-  },
-  {
-   "art": "dome",
-   "body": "The president signed the SECURE 2.0 corrections this week. The law also repairs mistakes in the rules for catch-up contributions, 529-to-Roth rollovers and the new Saver’s Match. Most fixes count as if they had been in place since December 2022.",
-   "date": "2026-12-30",
-   "dept": "policy",
-   "lead": true,
-   "short": "Withdrawals must start at 73 for people born in 1959, and at 75 for those born later. An earlier error left this unclear.",
-   "source": "Current Federal Tax Developments",
-   "title": "The retirement law fixes are signed",
-   "url": "https://www.currentfederaltaxdevelopments.com/blog/2026/12/30/secure-20-corrections-and-a-major-tax-administration-overhaul-become-law",
-   "why": "Clients born in 1959 now have a clear answer: their first withdrawal year is 2032. Those born later get two more years, which may leave more room for Roth conversions."
-  },
-  {
-   "art": "market",
-   "body": "A couple of officials were ready for a larger move if inflation doesn’t improve. Many now blame a strong economy, including heavy spending on artificial intelligence, more than oil or tariffs. The Fed’s rate is 4% to 4.25%, and the next decision is January 27.",
-   "date": "2026-12-30",
-   "dept": "markets",
-   "lead": true,
-   "short": "Notes from the December meeting show most think progress on inflation has stalled. Investors see about an 85% chance of an increase in January.",
-   "source": "Reuters via WHBL",
-   "title": "Almost all Fed officials expect more rate increases",
-   "url": "https://whbl.com/2026/12/30/fed-minutes-to-detail-debate-over-inflation-longer-term-economic-changes/",
-   "why": "Retirees may keep finding good rates on CDs and new bonds. Bond funds they already own could lose value if rates rise again, and mortgages and other loans could stay expensive for younger families."
-  },
-  {
-   "art": "dome",
-   "body": "The 6.2% rate does not change. An employee who earns $192,300 or more will pay about $484 more over the year, and the employer pays the same. Self-employed people pay both halves. The new amount starts with the first paycheck of 2027.",
-   "date": "2026-12-30",
-   "dept": "policy",
-   "short": "The tax will apply to the first $192,300 of pay in 2027, up from $184,500.",
-   "source": "Government Executive",
-   "title": "Higher earners will pay Social Security tax on more of their pay",
-   "url": "https://www.govexec.com/pay-benefits/2026/12/social-security-changes-retirement-plans/417706/",
-   "why": "High-earning young professionals may see Social Security tax come out of their pay for longer next year. It is a simple reason to call and review their 401(k) savings rate at the same time."
-  },
-  {
-   "art": "sail",
-   "body": "Retirees should wait for all of their forms before filing. The last estimated tax payment for 2026 is due January 15. The IRS has not announced when it will begin accepting returns.",
-   "date": "2026-12-30",
-   "dept": "benefits",
-   "short": "Forms for retirement withdrawals and Social Security are due by February 1. Combined brokerage forms are due by February 16.",
-   "source": "Kiplinger",
-   "title": "Tax forms will arrive on different dates in early 2027",
-   "url": "https://www.kiplinger.com/retirement/retirement-planning/2027-retiree-calendar-social-security-medicare-taxes-and-market-holidays",
-   "why": "Clients who file too early may have to correct their return when a brokerage form shows up later. Telling them the dates now can prevent worried calls in January."
-  },
-  {
-   "art": "market",
-   "body": "Stocks gained and oil rose sharply over the same months. Gold fell even in a year with war in the news, which surprised many people who think of it as a safe place. These figures come from J.P. Morgan and do not include December.",
-   "date": "2026-12-14",
-   "dept": "markets",
-   "short": "Through November, cash returned about 3.4%, core bonds were slightly negative and gold was down nearly 17%.",
-   "source": "J.P. Morgan (Chase)",
-   "title": "Cash beat core bonds in 2026, and gold lost ground",
-   "url": "https://www.chase.com/personal/investments/learning-and-insights/article/2026-market-recap-stocks-bonds-gold-oil",
-   "why": "It is a clear example of why clients hold several kinds of investments. No one knew in January which would do best, and last year’s winner isn’t a guide to next year’s."
+   "short": "The average benefit rises $75 a month to $2,170. The standard Medicare Part B premium rises $6.50 to $209.40.",
+   "source": "WEIS Radio",
+   "title": "Most retirees keep about $68 of the average Social Security raise",
+   "url": "https://weisradio.com/2026/12/31/social-security-increase-2027-ssi-payment-dates",
+   "why": "Retirees who budget by the month need the amount that reaches their bank account. Their letter or online account from Social Security shows the exact number."
   },
   {
    "art": "shop",
-   "body": "An early forecast is for about 70,000 new jobs and a 4.1% unemployment rate. Before that, reports on job openings and factories arrive Tuesday, January 5. The Fed will see all of them before its January 27 decision.",
-   "date": "2026-12-25",
+   "body": "The average 15-year rate is 6.63%, up from 5.44% a year ago. These averages are for buyers with a 20% down payment and excellent credit, so many people will be offered something different. Thursday’s jump in bond yields came after the survey.",
+   "date": "2026-12-31",
    "dept": "economy",
-   "short": "Employers cut 6,000 jobs in November, while unemployment stayed at 4%. December figures come out January 8.",
-   "source": "Admiral Markets",
-   "title": "Next Friday’s jobs report will be the first big test of 2027",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
-   "why": "Hiring is slow even though few people are losing jobs. That matters for clients’ adult children looking for work, and for pre-retirees who hope to work a few more years."
+   "short": "The average 30-year rate rose from 7.21% last week. A year ago it was 6.15%.",
+   "source": "Freddie Mac via GlobeNewswire",
+   "title": "Mortgage rates finish the year at 7.25%",
+   "url": "https://www.globenewswire.com/news-release/2026/12/31/3428921/0/en/mortgage-rates-average-7-25.html",
+   "why": "Young buyers may need a larger down payment or more time. Retirees hoping to downsize may find fewer buyers, and may not want to give up a low rate they already have."
+  },
+  {
+   "art": "market",
+   "body": "A stronger dollar makes trips abroad and imported goods cheaper for Americans. It also lowers what foreign investments are worth when they are changed back into dollars, and it can hurt American companies that sell a lot overseas.",
+   "date": "2026-12-31",
+   "dept": "markets",
+   "short": "A common measure of the dollar against other major currencies rose about 9% in 2026.",
+   "source": "Yahoo Finance",
+   "title": "The dollar has its best year since 2015",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html",
+   "why": "It is good news for retirees planning a trip abroad. It can also explain why an international fund did worse than news about foreign markets suggested."
+  },
+  {
+   "art": "dome",
+   "body": "New York’s general minimum did not change, but home care aides there must earn at least $20 an hour in New York City, Long Island and Westchester, and $19 elsewhere. Maryland workers will see a new paycheck deduction for paid family and medical leave.",
+   "date": "2026-12-31",
+   "dept": "policy",
+   "short": "Michigan rises to $15 an hour, New Jersey to $16.48, California to $17.40 and Washington to $17.73.",
+   "source": "Yahoo News",
+   "title": "Minimum pay goes up in several states today",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-2027-changing-paychecks-renters-132533404.html",
+   "why": "Families who pay for home care may see higher bills this year. Clients who own small businesses should check that their January payroll uses the new rates."
   },
   {
    "art": "shop",
-   "body": "The increases were first planned for last January and were delayed a year during trade talks. A tariff is paid by the company that brings the goods into the country. Stores and builders may pass on some or all of the cost.",
-   "date": "2026-12-29",
+   "body": "Copper prices in New York jumped on Thursday after the announcement. One analyst said a 15% tax does not mean prices will rise by 15%, and large supplies already in the country may soften the effect at first.",
+   "date": "2026-12-31",
    "dept": "trades",
-   "short": "The tariff on cabinets and vanities rises from 25% to 50%. The one on upholstered furniture rises from 25% to 30%.",
-   "source": "Newsweek via AOL",
-   "title": "Import taxes on kitchen cabinets double tomorrow",
-   "url": "https://www.aol.com/articles/major-tax-tariff-changes-coming-171044000.html",
-   "why": "Clients planning to remodel, or to make a home safer to grow older in, should ask for an updated written quote before setting aside money for the project."
+   "short": "It covers refined copper, which is used in homes, cars and power lines. The rate goes to 30% in 2028.",
+   "source": "Latin Times",
+   "title": "A new 15% import tax on copper begins today",
+   "url": "https://www.latintimes.com/us-refined-copper-tariff-2027-603735",
+   "why": "Clients planning a remodel or a new home should ask whether their written quote covers changes in wiring and plumbing costs."
   }
  ],
  "talk": {
-  "q": "Looking back at 2026, did your money do what you needed it to do?",
-  "why": "Clients will hear stock market totals on the news today and compare themselves. This question brings the talk back to their own spending, income and goals, and it leads naturally to a review in January."
+  "q": "What is one thing you would like your money to do for you in 2027?",
+  "why": "A new year is an easy, friendly reason to call. The answer shows you what to review first, such as income, a big purchase, helping family or a gift to charity, and it moves the talk away from Thursday’s market."
  },
  "ticks": [
   {
-   "c": "-0.84%",
+   "c": "-0.90%",
    "d": -1,
    "n": "S&P 500",
-   "v": "7,331.44"
+   "v": "7,265.61"
   },
   {
-   "c": "-0.98%",
+   "c": "-0.88%",
    "d": -1,
    "n": "Dow",
-   "v": "49,962.51"
+   "v": "49,520.78"
   },
   {
-   "c": "-0.83%",
+   "c": "-0.96%",
    "d": -1,
    "n": "Nasdaq",
-   "v": "24,729.82"
+   "v": "24,493.17"
   },
   {
-   "c": "-1.53%",
+   "c": "-0.90%",
    "d": -1,
    "n": "Russell 2000",
-   "v": "2,645.17"
+   "v": "2,621.44"
   },
   {
-   "c": "down from 5.07%",
+   "c": "up from 5.06%",
    "d": 0,
    "n": "10-year yield",
-   "v": "5.06%"
+   "v": "5.21%"
   },
   {
-   "c": "up from 15.55",
+   "c": "up from 16.82",
    "d": 0,
    "n": "VIX",
-   "v": "16.82"
+   "v": "17.69"
   },
   {
    "c": "raised 0.25 on Dec 9",

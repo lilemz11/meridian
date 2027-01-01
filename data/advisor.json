@@ -1,128 +1,128 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "updated": "6:17 AM ET",
-  "mood": "Stock futures are lower and oil is up sharply on the last trading day of 2026, which is also the last day for most 2026 tax moves",
+  "mood": "Markets are closed for New Year’s Day after stocks fell four days in a row. The S&P 500 still gained about 6% in 2026, and interest rates jumped on the last day",
   "plain": [
     {
-      "q": "How did the stock market do this year?",
-      "a": "Pretty well overall, with a lot of ups and downs. The S&P 500 was up about 7% for 2026 through Wednesday, even after three down days in a row. Energy companies led the way, up about 40%. One trading day is left, so the final number will be a little different."
+      "q": "How did the stock market finish 2026?",
+      "a": "Higher for the year, but with a weak finish. The S&P 500 gained 6.1%, the Dow gained 3% and the Nasdaq gained 5.4%. That was the smallest yearly gain for the S&P 500 since 2022. It also fell in each of the last four months, so your latest statements may look less cheerful than the full year."
     },
     {
-      "q": "Is it too late to do anything for 2026?",
-      "a": "Not quite, but today is the last day for most of it. That includes required withdrawals, Roth conversions, gifts to charity and selling investments at a loss. Companies set their own cutoff times, so please call this morning. IRA and HSA contributions for 2026 can still be made until April 15, 2027."
+      "q": "Why did my bond funds drop right at the end of the year?",
+      "a": "Interest rates jumped on Thursday. The 10-year Treasury yield rose from 5.06% to 5.21%, which is a big move for one day. When new bonds pay more, older bonds are worth a little less. The other side is that money your bond funds reinvest now can earn more interest."
     },
     {
-      "q": "Will interest rates keep going up?",
-      "a": "Fed officials think more increases are likely. Notes from their December meeting, released Wednesday, say almost all of them expect it would be appropriate if the economy goes as they think. Nothing is decided yet. Their next decision is January 27."
+      "q": "I forgot something for 2026. Is it too late?",
+      "a": "It depends on what it was. You can still put money into an IRA or HSA for 2026 until April 15, if you qualify. A missed required withdrawal can often be fixed, and acting soon helps. Roth conversions, charitable gifts and selling at a loss can no longer count for 2026."
     },
     {
-      "q": "Why didn’t my bond funds do better this year?",
-      "a": "When interest rates rise, the prices of older bonds usually fall, and rates rose this year. The interest those funds pay made up for much of that. J.P. Morgan’s year-end review said core bonds had a slightly negative return through November. The good news is that new bonds now pay more."
+      "q": "Where is my Social Security raise?",
+      "a": "It is on the way. Most people get their first larger payment on January 13, 20 or 27, depending on their birthday. The average retired worker’s benefit goes up about $75 a month. The standard Medicare Part B premium also rises by $6.50, so what lands in the bank will be a bit less."
     },
     {
-      "q": "Is gas about to get more expensive?",
-      "a": "It could, but nobody knows. Oil jumped about 5% early this morning on worries about Iran. Regular gas averaged $3.33 a gallon Wednesday, down from $3.50 a month ago, according to AAA. Gas prices often take some time to follow oil, and they don’t always move by the same amount."
+      "q": "Can I move money today?",
+      "a": "Not much will happen until Monday. The stock and bond markets are closed for New Year’s Day, and so are most banks. Requests made online today will usually wait until the next business day, January 4. If something is urgent, tell me and I’ll find out what can be done."
     }
   ],
   "headlines": [
     {
-      "title": "Report: the president is weighing new strikes on Iran, and oil jumps",
-      "source": "Investing.com via Yahoo Finance",
-      "url": "https://ca.finance.yahoo.com/news/trump-weighs-fresh-iran-strikes-030412231.html",
-      "what": "The New York Times reported that President Trump is considering another round of major strikes, and that no final decision has been made. Oil rose about 5% early Thursday, with the main world price near $89 a barrel.",
-      "ask": "“Should I move to cash before something happens?”",
-      "say": "“I understand why this is worrying. No decision has been announced, and I can’t tell you what markets will do if one is. What I can do is make sure the money you need for the next year or two isn’t riding on it. Let’s look at that together.”",
-      "avoid": "Predicting whether strikes will happen, or telling a client that war is good or bad for stocks."
+      "title": "The S&P 500 gains 6% in 2026, its weakest year since 2022",
+      "source": "Associated Press via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html",
+      "what": "The S&P 500 fell 0.9% on Thursday, its fourth loss in a row, and ended the year at 7,265.61. The Dow lost about 442 points that day.",
+      "ask": "“Six percent? Is that good or bad?”",
+      "say": "“It’s a positive year, though smaller than the last few. One year’s number matters less than whether your plan is on track. Let’s compare what your whole account did with what you need it to do, and decide whether anything should change.”",
+      "avoid": "Saying that a weak year means a strong one comes next, or comparing a balanced account only with the S&P 500."
     },
     {
-      "title": "The Dow drops nearly 500 points as stocks fall a third day",
-      "source": "Zacks via Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-31-072000614.html",
-      "what": "The Dow lost 493 points on Wednesday, or about 1%, and the S&P 500 fell 0.8% to 7,331. All 11 parts of the market finished lower.",
-      "ask": "“Five hundred points sounds terrible. What happened?”",
-      "say": "“It sounds bigger than it is. With the Dow near 50,000, 500 points is about 1%. Investors are worried about higher interest rates. Days like this are a normal part of owning stocks. Has anything changed about when you need this money?”",
-      "avoid": "Calling it a buying opportunity, or promising that prices will bounce back."
+      "title": "Trump says strikes on Iran are not imminent, after oil jumps 7%",
+      "source": "The Week",
+      "url": "https://www.theweek.in/news/middle-east/2027/01/01/trump-says-fresh-strikes-on-iran-are-not-imminent-but-keeps-military-option-open.html",
+      "what": "The president said new strikes are not about to happen but did not rule them out. The main world oil price closed Thursday at about $90 a barrel, up 7% for the day.",
+      "ask": "“Will this push up gas prices and hurt my investments?”",
+      "say": "“It could affect both, and nobody knows how far it will go. Gas averaged about $3.34 a gallon on Thursday. What we can control is keeping your near-term spending money somewhere steady. Would it help to check how many months you have covered?”",
+      "avoid": "Guessing what the president will decide, or suggesting a move into oil investments because of the news."
     },
     {
-      "title": "A new health law affects Medicare doctors and hospital prices",
-      "source": "The White House",
-      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/",
-      "what": "The president has signed the Health Care Extenders and Improvement Act. It raises what Medicare pays doctors in 2027. Hospitals must post their standard prices starting in 2028.",
-      "ask": "“Does this change my Medicare?”",
-      "say": "“Not your card, your plan or your 2027 Part B premium. It mostly changes how doctors and hospitals are paid, and some parts don’t start until 2028 or 2029. If you have a question about a certain doctor, call the office and ask whether they take your plan.”",
-      "avoid": "Saying the law will lower a client’s medical bills, or giving a political view of it."
-    },
-    {
-      "title": "A chip maker may lend Oracle up to $15.7 billion to buy its chips",
+      "title": "Medicare’s lower prices on 15 drugs start today",
       "source": "Quartz",
-      "url": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026",
-      "what": "Oracle’s filing shows a supplier loan of up to $15.7 billion, with nothing borrowed as of November 30. The Information reported that the lender is Broadcom and that the chips are for OpenAI.",
-      "ask": "“Are these AI companies just paying each other? Is this a bubble?”",
-      "say": "“It’s a fair question. When a seller lends money to its buyer, sales can look stronger, and the seller takes on more risk if the buyer struggles. That doesn’t tell us what the stocks will do. It’s a good reason to check how much of your money is in a few technology companies.”",
-      "avoid": "Calling AI a bubble, or saying that it isn’t one."
+      "url": "https://qz.com/15-drugs-getting-medicare-price-cuts-2027",
+      "what": "Medicare’s price for a month of Ozempic, Wegovy or Rybelsus falls to $274, from a 2024 list price of $959. What a patient pays depends on the plan, and some people with a flat copay may see no change.",
+      "ask": "“Will my prescription cost less now?”",
+      "say": "“It might. It depends on how your drug plan charges you. People who pay a percentage of the price, or who haven’t met their deductible, are the most likely to save. Call your plan and ask for your 2027 cost before you refill.”",
+      "avoid": "Promising a lower bill, or saying that Medicare covers these drugs for weight loss alone. Standard Part D does not."
     },
     {
-      "title": "Nearly two in three voters over 50 worry about their finances",
-      "source": "InvestmentNews",
-      "url": "https://www.investmentnews.com/retirement-planning/retirement-cost-fears-grip-older-americans-ahead-of-new-congress/269606",
-      "what": "In an AARP poll of 1,200 registered voters age 50 and older, 64% said they worry about their personal finances. Protecting Social Security was the top priority, rated most important by 89%.",
-      "ask": "“Am I behind everyone else?”",
-      "say": "“You’re not alone in worrying. Comparing yourself with other people doesn’t tell us much, though. What matters is your own spending, your income and how long the money needs to last. Let’s write those three things down and see where you stand.”",
-      "avoid": "Telling a client they are fine before you have looked at their numbers."
+      "title": "Gold ends 2026 down about 17%, its worst year since 2013",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/news/gold-worst-year-since-2013-hawkish-fed/",
+      "what": "Gold set a record near $5,595 an ounce in January and traded around $3,560 early Thursday. Higher interest rates and a stronger dollar both weighed on it.",
+      "ask": "“I thought gold was the safe choice. Should I sell mine?”",
+      "say": "“Gold can help at times, but its price can swing as much as stocks, and it pays no interest. Before deciding, let’s look at how much you own, why you bought it and what selling would mean for your taxes.”",
+      "avoid": "Calling gold safe, or telling a client that it has hit bottom."
+    },
+    {
+      "title": "Virginia declares an emergency as hackers target state benefit systems",
+      "source": "WVVA",
+      "url": "https://www.wvva.com/2026/12/31/virginia-declares-state-emergency-following-unemployment-cyberattack/",
+      "what": "At least 17 states have had their unemployment systems targeted. Officials found claims filed in the names of people who had died and unusual changes to direct deposit details.",
+      "ask": "“Is my money safe? What should I do?”",
+      "say": "“These attacks were on state systems, and it’s still smart to be careful. Freeze your credit at all three credit bureaus, turn on deposit alerts and ignore surprise messages about benefits. If anyone asks you to move money, call me first at the number you already have.”",
+      "avoid": "Promising that an account can’t be hacked, or asking for passwords or full Social Security numbers by email."
     }
   ],
   "whatsnew": [
     {
+      "area": "Health insurance",
+      "title": "HealthCare.gov sign-up now runs through January 31",
+      "detail": "Clients under 65 who need their own coverage have until January 31 to pick a plan, and it will start February 1. Older articles that say January 15 are out of date. States with their own marketplaces set their own dates. This matters for people who retire before Medicare starts and for adult children who have left a parent’s plan.",
+      "effective": "Enroll by January 31, 2027 for February 1 coverage",
+      "source": "CMS bulletin to agents and brokers",
+      "url": "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295"
+    },
+    {
+      "area": "FINRA",
+      "title": "The FINRA training cushion starts today",
+      "detail": "If you did not finish your 2026 Regulatory Element training by yesterday, you can keep working through January 31 while you complete it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter. If you already finished, there is nothing to do.",
+      "effective": "January 1 to January 31, 2027",
+      "source": "FINRA Regulatory Notice 26-29",
+      "url": "https://www.finra.org/rules-guidance/notices/26-29"
+    },
+    {
+      "area": "FINRA",
+      "title": "Shorter waits to retake a failed exam begin January 19",
+      "detail": "The waiting periods after a failed FINRA exam, including the SIE, drop to 15 or 60 days. This is useful if you or a teammate has another license test coming up. Check FINRA’s notice or ask your firm’s licensing team which wait applies before you book a date.",
+      "effective": "January 19, 2027",
+      "source": "Keiter CPA",
+      "url": "https://keitercpa.com/blog/key-considerations-introducing-broker-dealers-heading-into-2027/"
+    },
+    {
+      "area": "FINRA",
+      "title": "New rule on projected returns starts February 1, but not for general clients",
+      "detail": "Firms will be able to show projected or target returns in some materials if they meet strict conditions. FINRA says these generally should not go to ordinary retail investors. In everyday client talks, nothing changes: don’t project returns, and use only materials your firm has approved.",
+      "effective": "February 1, 2027",
+      "source": "FINRA Regulatory Notice 26-24",
+      "url": "https://www.finra.org/rules-guidance/notices/26-24"
+    },
+    {
       "area": "Retirement",
       "title": "The SECURE 2.0 corrections are now law",
-      "detail": "H.R. 11373 was signed this week. Required withdrawals start at 73 for people born from 1951 through 1959, and at 75 for those born in 1960 or later. It also fixes wording on 529-to-Roth rollovers, catch-up contributions and the new Saver’s Match. The 2027 dollar limits do not change. Older notes that say it is awaiting a signature are out of date.",
+      "detail": "The correction law was signed this week. Required withdrawals start at 73 for people born from 1951 through 1959, and at 75 for those born in 1960 or later. It also fixes wording on 529-to-Roth rollovers, catch-up contributions and the new Saver’s Match. The 2027 dollar limits do not change.",
       "effective": "Signed the week of December 28, 2026; most fixes date back to December 2022",
       "source": "Plan Sponsor Council of America",
       "url": "https://www.psca.org/news/psca-news/2026/12/secure-2.0-technical-corrections-signed-into-law"
     },
     {
-      "area": "IRS",
-      "title": "The same law gives taxpayers new rights with the IRS",
-      "detail": "The IRS will have to decide a refund claim within 12 months, and a person who is turned down will have 30 days to appeal. Penalties for paid preparers who skip required checks double to $1,000 for each failure, starting now. This is background for you. Send clients with a refund dispute to their tax professional.",
-      "effective": "Refund claim rules start December 28, 2027",
-      "source": "Current Federal Tax Developments",
-      "url": "https://www.currentfederaltaxdevelopments.com/blog/2026/12/30/secure-20-corrections-and-a-major-tax-administration-overhaul-become-law"
-    },
-    {
-      "area": "Medicare",
-      "title": "Medicare doctors avoid a pay cut in 2027",
-      "detail": "The new health law replaces a planned 2.3% cut with a 2.365% raise for most doctors through 2027. It does not change telehealth, which stays covered under current rules through December 31, 2027. Medicare will start paying pharmacists to test for and treat flu, COVID-19, RSV and strep in January 2029, where states allow it.",
-      "effective": "Doctor pay: January 1, 2027",
-      "source": "Physicians Practice",
-      "url": "https://www.physicianspractice.com/view/health-care-extenders-bill-passed-7-things-practices-should-do-next"
-    },
-    {
-      "area": "FINRA",
-      "title": "You get a 30-day cushion if this year’s FINRA training runs late",
-      "detail": "Regulatory Element continuing education is due today, Thursday, December 31. Under the new rule, a representative who misses it can keep working through January 31 while finishing it. After that, registration limits apply unless FINRA grants an extension. Your firm may be stricter, so check your own training status this morning.",
-      "effective": "January 1, 2027; covers 2026 training still unfinished on December 31",
-      "source": "FINRA Regulatory Notice 26-29",
-      "url": "https://www.finra.org/rules-guidance/notices/26-29"
-    },
-    {
-      "area": "Taxes",
-      "title": "IRS sets 2027 mileage rates",
-      "detail": "Business driving rises to 76.5 cents a mile. Driving for medical care is 22.5 cents, down from 23.5 cents since July, and driving for charity stays at 14 cents. This helps self-employed clients, and retirees who volunteer or travel often for treatment and itemize. Clients should write down their December 31 odometer reading.",
-      "effective": "January 1, 2027; reported December 28, 2026",
-      "source": "CPA Practice Advisor",
-      "url": "https://www.cpapracticeadvisor.com/2026/12/28/irs-raises-business-standard-mileage-rate-for-2027/196849/"
-    },
-    {
-      "area": "Veterans",
-      "title": "New law ends a pension cut for combat-injured veterans",
-      "detail": "Veterans who were medically retired with a combat-related injury can now receive full military retired pay and VA disability pay together, even with less than 20 years of service. About 59,000 to 60,000 people may benefit. There is no back pay. Ask clients who served whether this could apply, and send them to the VA or their military pay office for details.",
-      "effective": "Signed December 28, 2026; January 2027 is the first month covered",
-      "source": "Latin Times",
-      "url": "https://www.latintimes.com/law-ends-wounded-veteran-tax-combat-injured-retirees-603587"
+      "area": "Children’s accounts",
+      "title": "The Trump Account contribution limit resets today",
+      "detail": "Family and friends can put in up to $5,000 for 2027. Children born from 2025 through 2028 who qualify can also get $1,000 from the Treasury. A family that has not claimed an account yet can still do so. Grandparents may ask about this, so be ready to compare it with a 529 plan.",
+      "effective": "January 1, 2027",
+      "source": "USA TODAY via Yahoo Finance",
+      "url": "https://finance.yahoo.com/small-business/articles/deadline-claim-trump-accounts-know-155856652.html"
     },
     {
       "area": "Tax credits",
-      "title": "The Saver’s Match replaces the Saver’s Credit tomorrow",
+      "title": "The Saver’s Match replaces the Saver’s Credit today",
       "detail": "The government will match 50% of the first $2,000 a person saves for retirement, up to $1,000 a year. Income must be below $35,500 for a single person or $71,000 for a couple. The match can’t go into a Roth account, so a traditional IRA or eligible workplace plan is needed. It mostly helps clients’ adult children and part-time workers.",
       "effective": "January 1, 2027; claimed on the 2027 tax return",
       "source": "Kiplinger",
@@ -130,7 +130,7 @@
     },
     {
       "area": "Retirement",
-      "title": "2027 401(k) limit rises to $25,500",
+      "title": "The 2027 401(k) limit of $25,500 is now in effect",
       "detail": "Catch-up for 50 and older rises to $8,500, and the ages 60–63 catch-up is $11,750. The IRA limit stays $7,500, with a $1,100 catch-up. Roth IRA phase-outs rise to $158,000–$173,000 (single) and $250,000–$260,000 (joint). New for planning: workers age 50 and older whose 2026 wages from that employer topped $155,000 must make 401(k) catch-up contributions as Roth in 2027.",
       "effective": "January 1, 2027",
       "source": "IRS",
@@ -138,17 +138,17 @@
     }
   ],
   "training": {
-    "focus": "Reviewing the year with a client without comparing them to the S&P 500",
+    "focus": "Explaining why bonds can lose value when interest rates rise",
     "term": {
-      "t": "Total return",
-      "b": "This is everything an investment earned: the change in its price plus the interest or dividends it paid. A bond fund can drop in price and still come close to breaking even once its interest is counted. With clients, say “what you earned in all, including the income.” When you compare two investments, make sure both numbers count the income."
+      "t": "Duration",
+      "b": "Duration shows how sensitive a bond or bond fund is to interest rates. As a rough guide, if rates rise by one percentage point, a fund with a duration of 6 may lose about 6% in price, before counting the interest it pays. With clients, skip the word. Say “this fund moves more, or less, when rates change.”"
     },
-    "drill": "In 60 seconds, explain why a client’s account may have grown less than the S&P 500 this year. Use one everyday comparison, don’t apologize for the bonds and cash, and finish with a question about what the money is for.",
-    "model": "“The S&P 500 is all stocks. Your account is more like a car with good brakes: some of it is built to grow, and some of it is there so you never have to sell stocks at a bad time. The stock part went up this year. The bond part had a slow year because interest rates rose, but it kept paying you income. So the question I’d ask isn’t whether we beat the S&P. It’s whether your money did the job you needed it to do. What were you hoping it would do for you this year?”",
-    "roleplay": "A 71-year-old client calls at 10 a.m.: “I just heard about Iran, and my neighbor made more than I did this year. Move everything to cash today.” Practice: thank them for calling, ask what worries them most, and ask what money they need in the next two years. Explain that selling today could add gains to their 2026 income, which can also affect 2028 Medicare premiums. Don’t predict the news. Offer to review the size of their cash cushion first.",
+    "drill": "In 60 seconds, explain to a retiree why their bond fund fell this week even though bonds are supposed to be steady. Use one everyday comparison, mention the income they still receive, and end with a question about when they need the money.",
+    "model": "“Think of a bond like a rental home with a fixed rent. If new homes down the street start renting for more, yours is worth a little less to a buyer, but your rent still comes in. That’s what happened Thursday. New bonds now pay more, so older ones slipped in price. Your fund is still paying you, and over time it can buy bonds that pay more. How much the dip matters depends on when you’ll need this money. When do you expect to use it?”",
+    "roleplay": "A 68-year-old client emails on the holiday: “My bond fund lost money again. I want out of bonds and into a 5% CD on Monday.” Practice: thank them for writing, ask what the bond money is for and when they need it. Compare the two fairly: a CD has a fixed rate and deposit insurance up to the limits, but usually charges for early withdrawal. Ask whether selling would create taxes. Don’t predict rates.",
     "read": {
-      "title": "J.P. Morgan: 2026 market recap for stocks, bonds, gold and oil",
-      "url": "https://www.chase.com/personal/investments/learning-and-insights/article/2026-market-recap-stocks-bonds-gold-oil"
+      "title": "Schwab: 2027 outlook for Treasury bonds and other fixed income",
+      "url": "https://www.schwab.com/learn/story/fixed-income-outlook"
     }
   }
 }
